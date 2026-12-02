@@ -10,7 +10,7 @@ from tqdm import tqdm
 from .build_model_input import city_input, write_input
 from .model import OUTPUT_DIR, Network, gravity, run
 from .transport_demand.build_periods import (
-    GATEWAYS, HOURS, INTERNAL_TRIPS, build_periods, load_demand_inputs, period_demand,
+    GATEWAYS, HOURS, INTERNAL_TRIPS, build_calibration_periods, load_demand_inputs, period_demand,
 )
 
 
@@ -118,7 +118,7 @@ def main():
     original, best = trials[BASELINE], trials[selected]
     if "mae_vph" not in original:
         raise RuntimeError(f"Базовый сценарий не сошёлся: {original['error']}")
-    calibrated = {**baseline, "periods": build_periods(
+    calibrated = {**baseline, "periods": build_calibration_periods(
         selected.internal_trips(), calibration, weights, **selected.external_scales(),
     )}
 

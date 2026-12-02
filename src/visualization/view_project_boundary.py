@@ -9,7 +9,7 @@ from pathlib import Path
 
 import networkx as nx
 
-from ..build_model_input import DISTRICT_NODES, GRAPH
+GRAPH = Path(__file__).resolve().parents[2] / "data/osm/roads.graphml"
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_DIR = PROJECT_ROOT / "data" / "input"
@@ -226,10 +226,11 @@ def assignment_points():
 
 def district_nodes():
     graph = nx.read_graphml(GRAPH, force_multigraph=True)
+    zones = json.loads((PROCESSED_DIR / "model_input.json").read_text(encoding="utf-8"))["zones"]
     return [
-        {"district": district, "node": node,
-         "coordinates": [float(graph.nodes[node][axis]) for axis in ("y", "x")]}
-        for district, node in DISTRICT_NODES.items()
+        {"district": district, "node": zone["departure"],
+         "coordinates": [float(graph.nodes[zone["departure"]][axis]) for axis in ("y", "x")]}
+        for district, zone in zones.items() if not zone.get("external")
     ]
 
 
