@@ -197,3 +197,24 @@ P14B около 1315 и 1753 при замерах 718 и 1100. Калибров
 
 При изменении модели, данных или запуска обновляются `README.md`, этот файл
 и `ROADMAP.md`.
+
+
+## Калибровка и карты
+
+Добавлены src.calibrate, tqdm и трёхмерный перебор масштабов внутренних
+поездок, внешнего въезда и выезда. Запуск:
+uv run --locked python -m src.calibrate.
+Калибровка использует сборку сети команды, сохраняет выбранный
+вход в data/processed/model_input_calibrated.json и прогноз в outputs/flows.csv.
+Базовый прогноз восстанавливается запуском:
+uv run python -m src.model data/processed/model_input.json.
+
+В outputs/model_atlas.html сохранён учебный разбор первоначальной модели.
+Карта outputs/project_boundary_map.html показывает основные районы, узлы
+районов, точки задания и потоки. Пересборка:
+uv run python -m src.visualization.view_project_boundary --export-only.
+
+Сохранённые outputs/calibration.json и outputs/flows_baseline.csv относятся
+к первоначальной сети из 434 рёбер. Для обновлённой сети команды из 440 рёбер
+калибровку нужно выполнить заново. Текущий outputs/flows.csv содержит
+базовый прогноз команды.

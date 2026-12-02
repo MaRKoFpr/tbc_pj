@@ -14,10 +14,12 @@ from shapely.geometry import LineString, Point
 from shapely.ops import substring
 
 from src.model import Network, gravity
-from src.transport_demand.build_periods import GATEWAYS, INTERNAL_TRIPS, build_periods
+from src.transport_demand.build_periods import GATEWAYS, INTERNAL_TRIPS, build_periods, build_calibration_periods
 
 ROOT = Path(__file__).resolve().parents[1]
 METRIC_CRS = "EPSG:32637"
+GRAPH = ROOT / "data/osm/roads.graphml"
+
 
 
 def tag_values(value):
@@ -262,6 +264,30 @@ def write_csv(path, rows):
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def city_input(internal_trips, calibration, weights):
+    """Собрать сеть команды для калибровки."""
+    config = json.loads((ROOT / "data/input/model_config.json").read_text(encoding="utf-8"))
+    _, nodes, edges, geometries = load_roads(GRAPH, config)
+    point_geometries, _ = bind_points(
+        ROOT / "data/input/points.csv", ROOT / "data/osm/boundary.geojson",
+        config, edges, geometries,
+    )
+    external, terminal_nodes = split_gateways(edges, geometries, point_geometries, config)
+    nodes.update(terminal_nodes)
+    zones, _ = connect_zones(ROOT / "data/processed/zones_primary.geojson", edges, nodes, config)
+    zones.update(external)
+    data = {"edges": edges, "zones": zones, "periods": build_calibration_periods(internal_trips, calibration, weights),
+            "point_edges": config["point_edges"]}
+    validate(data)
+    return data
+
+
+def write_input(data):
+    """Сохранить выбранный вход отдельно от базового."""
+    path = ROOT / "data/processed/model_input_calibrated.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + chr(10), encoding="utf-8")
 
 
 def main():

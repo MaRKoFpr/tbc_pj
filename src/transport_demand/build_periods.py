@@ -20,6 +20,60 @@ HALF_HOURS = [("07:00", 0), ("07:30", 0), ("08:00", 1), ("08:30", 1)]
 HOURS = ["07:00-08:00", "08:00-09:00"]
 
 
+def load_demand_inputs():
+    with (INPUT_DIR / "calibration.csv").open(encoding="utf-8-sig", newline="") as stream:
+        calibration = {
+            row["id"]: [float(row[hour]) for hour in HOURS]
+            for row in csv.DictReader(stream)
+        }
+    with (PROCESSED_DIR / "zone_stats.csv").open(encoding="utf-8-sig", newline="") as stream:
+        weights = {
+            row["zone"]: (float(row["res_share"]), float(row["work_share"]))
+            for row in csv.DictReader(stream)
+        }
+    return calibration, weights
+
+
+def period_demand(hour_index, internal_vph, calibration, weights, *, external_in_scale=1.0, external_out_scale=1.0):
+    """Рассчитать машины за полчаса без округления долей по районам."""
+    departures = {}
+    arrivals = {}
+    for gate, flows in GATEWAYS.items():
+        out_flow, in_flow = flows["OUT"], flows["IN"]
+        if isinstance(out_flow, str):
+            out_flow, in_flow = calibration[out_flow], calibration[in_flow]
+            departures[gate] = in_flow[hour_index] / 2
+            arrivals[gate] = out_flow[hour_index] / 2
+        else:
+            departures[gate] = in_flow[hour_index] * external_in_scale / 2
+            arrivals[gate] = out_flow[hour_index] * external_out_scale / 2
+
+    internal_departures = internal_vph / 2 + sum(arrivals.values())
+    internal_arrivals = internal_vph / 2 + sum(departures.values())
+    res_total = sum(res for res, _ in weights.values())
+    work_total = sum(work for _, work in weights.values())
+    for district, (res, work) in weights.items():
+        departures[district] = internal_departures * res / res_total
+        arrivals[district] = internal_arrivals * work / work_total
+    if not math.isclose(sum(departures.values()), sum(arrivals.values()), rel_tol=1e-9):
+        raise ValueError(f"Спрос за {HOURS[hour_index]} не сбалансирован")
+    return {"departures": departures, "arrivals": arrivals}
+
+
+def build_calibration_periods(internal_trips, calibration, weights, *,
+                              external_in_scale=1.0, external_out_scale=1.0):
+    periods = {}
+    for index, hour in enumerate(HOURS):
+        demand = period_demand(
+            index, internal_trips[hour], calibration, weights,
+            external_in_scale=external_in_scale, external_out_scale=external_out_scale,
+        )
+        for name, hour_index in HALF_HOURS:
+            if hour_index == index:
+                periods[name] = demand
+    return periods
+
+
 def build_periods(stats_path=None, calibration_path=None):
     stats_path = stats_path or PROCESSED_DIR / "zone_stats.csv"
     calibration_path = calibration_path or INPUT_DIR / "calibration.csv"

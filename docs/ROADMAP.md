@@ -81,3 +81,24 @@ P02 = 1,00, P03 = 0,15, P06 = 1,92. Пока она не используетс�
 После изменения модели, данных или запуска нужно обновить `README.md`,
 `PROJECT_STATUS.md` и этот файл. Затем пересобрать вход и результаты, чтобы
 сохраненные файлы совпадали с текущим кодом.
+
+
+## Калибровка и карты
+
+Добавлены src.calibrate, tqdm и трёхмерный перебор масштабов внутренних
+поездок, внешнего въезда и выезда. Запуск:
+uv run --locked python -m src.calibrate.
+Калибровка использует сборку сети команды, сохраняет выбранный
+вход в data/processed/model_input_calibrated.json и прогноз в outputs/flows.csv.
+Базовый прогноз восстанавливается запуском:
+uv run python -m src.model data/processed/model_input.json.
+
+В outputs/model_atlas.html сохранён учебный разбор первоначальной модели.
+Карта outputs/project_boundary_map.html показывает основные районы, узлы
+районов, точки задания и потоки. Пересборка:
+uv run python -m src.visualization.view_project_boundary --export-only.
+
+Сохранённые outputs/calibration.json и outputs/flows_baseline.csv относятся
+к первоначальной сети из 434 рёбер. Для обновлённой сети команды из 440 рёбер
+калибровку нужно выполнить заново. Текущий outputs/flows.csv содержит
+базовый прогноз команды.

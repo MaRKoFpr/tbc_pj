@@ -138,7 +138,7 @@ class Network:
         raise RuntimeError(f"Равновесие не достигнуто, relative gap = {gap:.6g}")
 
 
-def run(data, output):
+def run(data, output, *, progress=False):
     network = Network(data["edges"], data["zones"])
     times = network.free_times()
     edge_index = {edge["id"]: index for index, edge in enumerate(network.edges)}
@@ -148,11 +148,20 @@ def run(data, output):
         reader = csv.DictReader(stream)
         columns = reader.fieldnames
         rows = list(reader)
-    for period in columns[1:]:
+    periods = columns[1:]
+    if progress:
+        from tqdm import tqdm
+
+        periods = tqdm(periods, desc="Городской расчёт", unit="получас")
+    for period in periods:
         demand = data["periods"][period]
         matrix = gravity(network.zones, times, demand["departures"], demand["arrivals"])
         flows, gap, iterations = network.equilibrium(matrix)
-        print(f"{period}: {iterations} iterations, relative gap={gap:.6g}")
+        message = f"{period}: {iterations} iterations, relative gap={gap:.6g}"
+        if progress:
+            tqdm.write(message)
+        else:
+            print(message)
         for row in rows:
             edges = data["point_edges"][row["id"]]
             if not edges or len(edges) != len(set(edges)):
@@ -167,4 +176,4 @@ def run(data, output):
 if __name__ == "__main__":
     path = Path(sys.argv[1])
     OUTPUT_DIR.mkdir(exist_ok=True)
-    run(json.loads(path.read_text(encoding="utf-8-sig")), OUTPUT_DIR / "flows.csv")
+    run(json.loads(path.read_text(encoding="utf-8-sig")), OUTPUT_DIR / "flows.csv", progress=True)
