@@ -1,10 +1,8 @@
-"""
-Считает, сколько машин отправляется и прибывает в каждой зоне
-за каждые полчаса. Результат пишется в periods.json (блок `periods` для model.py).
+"""Рассчитать спрос по получасам для заданных объёмов внутренних поездок."""
 
-"""
 import csv
 import json
+import math
 from pathlib import Path
 
 
@@ -12,90 +10,75 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_DIR = PROJECT_ROOT / "data" / "input"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
-
-
-# Поездки внутри города (из одной внутренней зоны в другую), авто в час.
-# ЗАГЛУШКА: подбирается калибровкой.
-INTERNAL_TRIPS = {"07:00-08:00": 4000, "08:00-09:00": 4000}
-
-# Внешние ворота: сколько машин в час выезжает из города (OUT) и въезжает (IN).
-# Первое число - час 07-08, второе - час 08-09.
-# Для EXT_P02 числа взяты из calibration.csv (точки P02A и P02B).
-# Для EXT_P03 и EXT_P06 чисел нет, поэтому ЗАГЛУШКА: 30% от P02.
+HOURS = ("07:00-08:00", "08:00-09:00")
+HALF_HOURS = (("07:00", "07:30"), ("08:00", "08:30"))
+INTERNAL_TRIPS = dict.fromkeys(HOURS, 4000)
 GATEWAYS = {
-    "EXT_P02": {"OUT": "P02A", "IN": "P02B"},        # берём из calibration.csv
-    "EXT_P03": {"OUT": [956, 1042], "IN": [400, 563]},  # ЗАГЛУШКА
-    "EXT_P06": {"OUT": [956, 1042], "IN": [400, 563]},  # ЗАГЛУШКА
+    "EXT_P02": {"OUT": "P02A", "IN": "P02B"},
+    "EXT_P03": {"OUT": (956, 1042), "IN": (400, 563)},
+    "EXT_P06": {"OUT": (956, 1042), "IN": (400, 563)},
 }
 
-# ---------------- РАСЧЁТ ----------------
 
-# 1. Читаем замеры: calibration[точка] = [поток 07-08, поток 08-09]
-calibration = {}
-with (INPUT_DIR / "calibration.csv").open(encoding="utf-8-sig") as f:
-    for row in csv.DictReader(f):
-        calibration[row["id"]] = [float(row["07:00-08:00"]), float(row["08:00-09:00"])]
+def load_demand_inputs():
+    with (INPUT_DIR / "calibration.csv").open(encoding="utf-8-sig", newline="") as stream:
+        calibration = {
+            row["id"]: [float(row[hour]) for hour in HOURS]
+            for row in csv.DictReader(stream)
+        }
+    with (PROCESSED_DIR / "zone_stats.csv").open(encoding="utf-8-sig", newline="") as stream:
+        weights = {
+            row["zone"]: (float(row["res_share"]), float(row["work_share"]))
+            for row in csv.DictReader(stream)
+        }
+    return calibration, weights
 
-# 2. Читаем доли зон: (зона, доля жителей, доля рабочих мест)
-zones = []
-with (PROCESSED_DIR / "zone_stats.csv").open(encoding="utf-8-sig") as f:
-    for row in csv.DictReader(f):
-        zones.append((row["zone"], float(row["res_share"]), float(row["work_share"])))
 
-# чтобы доли в сумме давали ровно 1
-sum_res = sum(z[1] for z in zones)
-sum_work = sum(z[2] for z in zones)
-
-# 3. Для каждых полчаса считаем отправления и прибытия
-# (название периода, какой это час: 0 = 07-08, 1 = 08-09)
-half_hours = [("07:00", 0), ("07:30", 0), ("08:00", 1), ("08:30", 1)]
-hour_names = ["07:00-08:00", "08:00-09:00"]
-
-periods = {}
-for name, hour in half_hours:
-    # Поток в час делим пополам: получасы считаем одинаковыми
-    def half(value_per_hour):
-        return value_per_hour / 2
-
-    # Сколько ездит внутри города за получас
-    internal = half(INTERNAL_TRIPS[hour_names[hour]])
-
+def period_demand(hour_index, internal_vph, calibration, weights, *, external_in_scale=1.0, external_out_scale=1.0):
+    """Рассчитать машины за полчаса без округления долей по районам."""
     departures = {}
     arrivals = {}
-    total_in = 0
-    total_out = 0
-
-    # Внешние ворота: въезд = отправления ворот, выезд = прибытия ворот
     for gate, flows in GATEWAYS.items():
-        out_flow = flows["OUT"]
-        in_flow = flows["IN"]
-        if isinstance(out_flow, str):   # название точки -> берём замер
-            out_flow = calibration[out_flow]
-            in_flow = calibration[in_flow]
-        departures[gate] = half(in_flow[hour])
-        arrivals[gate] = half(out_flow[hour])
-        total_in += departures[gate]
-        total_out += arrivals[gate]
+        out_flow, in_flow = flows["OUT"], flows["IN"]
+        if isinstance(out_flow, str):
+            out_flow, in_flow = calibration[out_flow], calibration[in_flow]
+            departures[gate] = in_flow[hour_index] / 2
+            arrivals[gate] = out_flow[hour_index] / 2
+        else:
+            departures[gate] = in_flow[hour_index] * external_in_scale / 2
+            arrivals[gate] = out_flow[hour_index] * external_out_scale / 2
 
-    # Внутренние зоны:
-    #   отправляются: поездки внутри города + все, кто уезжает наружу
-    #   прибывают:    поездки внутри города + все, кто приезжает снаружи
-    all_departures = internal + total_out
-    all_arrivals = internal + total_in
-    for zone, res_share, work_share in zones:
-        departures[zone] = all_departures * res_share / sum_res
-        arrivals[zone] = all_arrivals * work_share / sum_work
+    internal_departures = internal_vph / 2 + sum(arrivals.values())
+    internal_arrivals = internal_vph / 2 + sum(departures.values())
+    res_total = sum(res for res, _ in weights.values())
+    work_total = sum(work for _, work in weights.values())
+    for district, (res, work) in weights.items():
+        departures[district] = internal_departures * res / res_total
+        arrivals[district] = internal_arrivals * work / work_total
+    if not math.isclose(sum(departures.values()), sum(arrivals.values()), rel_tol=1e-9):
+        raise ValueError(f"Спрос за {HOURS[hour_index]} не сбалансирован")
+    return {"departures": departures, "arrivals": arrivals}
 
-    # Округляем до сотых
-    departures = {k: round(v, 2) for k, v in departures.items()}
-    arrivals = {k: round(v, 2) for k, v in arrivals.items()}
-    periods[name] = {"departures": departures, "arrivals": arrivals}
 
-# 4. Сохраняем и проверяем баланс (суммы должны почти совпадать)
-with (PROCESSED_DIR / "periods.json").open("w", encoding="utf-8") as f:
-    json.dump(periods, f, ensure_ascii=False, indent=2)
+def build_periods(internal_trips, calibration, weights, *, external_in_scale=1.0, external_out_scale=1.0):
+    periods = {}
+    for index, hour in enumerate(HOURS):
+        demand = period_demand(
+            index, internal_trips[hour], calibration, weights,
+            external_in_scale=external_in_scale, external_out_scale=external_out_scale,
+        )
+        periods.update(dict.fromkeys(HALF_HOURS[index], demand))
+    return periods
 
-print("Готово: periods.json")
-for name, p in periods.items():
-    print(name, "отправления:", round(sum(p["departures"].values()), 1),
-          "прибытия:", round(sum(p["arrivals"].values()), 1))
+
+def main():
+    periods = build_periods(INTERNAL_TRIPS, *load_demand_inputs())
+    path = PROCESSED_DIR / "periods.json"
+    path.write_text(json.dumps(periods, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for name, demand in periods.items():
+        print(name, "отправления:", round(sum(demand["departures"].values()), 2),
+              "прибытия:", round(sum(demand["arrivals"].values()), 2))
+
+
+if __name__ == "__main__":
+    main()
