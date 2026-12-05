@@ -8,6 +8,9 @@ __pycache__/
 *.tmp
 *.zip
 /data/osm/cache/
-/data/osm/roads_source.osm
+/data/osm/*_source.osm
+/data/processed/*_backup.geojson
+/data/processed/*_before_*.geojson
+/data/processed/*.qmd
 /outputs/osm_map.html
 /outputs/osm_map_wide.html

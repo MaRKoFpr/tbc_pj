@@ -7,7 +7,7 @@ from itertools import product
 
 from tqdm import tqdm
 
-from .build_model_input import city_input, write_input
+from .build_model_input import city_input, expand_demand, expand_periods, write_input
 from .model import OUTPUT_DIR, Network, gravity, run
 from .transport_demand.build_periods import (
     GATEWAYS, HOURS, INTERNAL_TRIPS, build_calibration_periods, load_demand_inputs, period_demand,
@@ -40,11 +40,14 @@ class Parameters:
 BASELINE = Parameters(1.0, 1.0, 1.0)
 
 
-def evaluate(network, times, point_indices, params, calibration, weights):
+def evaluate(network, times, point_indices, params, calibration, weights, access_weights):
     result = {"parameters": asdict(params), "hours": {}}
     internal = params.internal_trips()
     for index, hour in enumerate(HOURS):
-        demand = period_demand(index, internal[hour], calibration, weights, **params.external_scales())
+        demand = expand_demand(
+            period_demand(index, internal[hour], calibration, weights, **params.external_scales()),
+            access_weights,
+        )
         try:
             matrix = gravity(network.zones, times, **demand)
             flows, gap, iterations = network.equilibrium(matrix)
@@ -114,13 +117,15 @@ def main():
     edge_indices = {edge["id"]: index for index, edge in enumerate(network.edges)}
     point_indices = {point: [edge_indices[edge] for edge in baseline["point_edges"][point]]
                      for point in FIT_POINTS + DIAGNOSTIC_POINTS}
-    selected, trials = search(lambda params: evaluate(network, times, point_indices, params, calibration, weights))
+    selected, trials = search(lambda params: evaluate(
+        network, times, point_indices, params, calibration, weights, baseline["access_weights"]
+    ))
     original, best = trials[BASELINE], trials[selected]
     if "mae_vph" not in original:
         raise RuntimeError(f"Базовый сценарий не сошёлся: {original['error']}")
-    calibrated = {**baseline, "periods": build_calibration_periods(
+    calibrated = {**baseline, "periods": expand_periods(build_calibration_periods(
         selected.internal_trips(), calibration, weights, **selected.external_scales(),
-    )}
+    ), baseline["access_weights"])}
 
     print(f"Выбрано: {selected.label()} · MAE {original['mae_vph']:.1f} → {best['mae_vph']:.1f} авто/ч", flush=True)
     report = {

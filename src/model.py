@@ -32,6 +32,7 @@ def shortest_paths(start, adjacency, costs):
 
 def gravity(zones, times, departures, arrivals, gamma=2):
     """Обратная степень времени и попеременная балансировка."""
+    zone_ids = list(zones)
     rows = [float(departures.get(zone, 0)) for zone in zones]
     cols = [float(arrivals.get(zone, 0)) for zone in zones]
     if any(not math.isfinite(x) or x < 0 for x in rows + cols):
@@ -48,13 +49,13 @@ def gravity(zones, times, departures, arrivals, gamma=2):
         for i, target in enumerate(rows):
             total = sum(matrix[i])
             if target and not total:
-                raise ValueError(f"Нет допустимых назначений из {zones[i]}")
+                raise ValueError(f"Нет допустимых назначений из {zone_ids[i]}")
             if total:
                 matrix[i] = [x * (target / total) for x in matrix[i]]
         for j, target in enumerate(cols):
             total = sum(row[j] for row in matrix)
             if target and not total:
-                raise ValueError(f"Нет допустимых отправлений в {zones[j]}")
+                raise ValueError(f"Нет допустимых отправлений в {zone_ids[j]}")
             if total:
                 for row in matrix:
                     row[j] *= target / total
@@ -83,7 +84,8 @@ class Network:
             result.append([
                 distances.get(end["arrival"], math.inf)
                 + start.get("departure_s", 0) + end.get("arrival_s", 0)
-                if origin != destination and not (start.get("external") and end.get("external"))
+                if origin != destination
+                and not (start.get("external") and end.get("external"))
                 else math.inf
                 for destination, end in self.zones.items()
             ])

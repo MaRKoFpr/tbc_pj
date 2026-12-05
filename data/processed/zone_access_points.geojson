@@ -1,0 +1,2323 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z01_A01",
+        "zone_id": "Z01",
+        "zone_name": "Водники — Речная и Корабельная",
+        "name": "смешанный доступ: Якорная улица",
+        "role": "mixed",
+        "departure_weight": 1.0,
+        "arrival_weight": 0.897787,
+        "res_weight_m2": 93030.2,
+        "work_weight_m2": 11858.7,
+        "source_count": 41,
+        "res_sources": 23,
+        "work_sources": 18,
+        "work_buildings": 14,
+        "work_pois": 4,
+        "edge_id": "256594162:256594165:0",
+        "edge_u": "256594162",
+        "edge_v": "256594165",
+        "edge_key": "0",
+        "road_name": "Якорная улица",
+        "highway": "unclassified",
+        "mean_snap_m": 40.2,
+        "max_snap_m": 126.1,
+        "coverage_radius_m": 306.8,
+        "coverage_p90_m": 296.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.503035909702625,
+          55.95928173379774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z01_A02",
+        "zone_id": "Z01",
+        "zone_name": "Водники — Речная и Корабельная",
+        "name": "рабочий въезд: Парковая улица",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.102213,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 1350.1,
+        "source_count": 6,
+        "res_sources": 0,
+        "work_sources": 6,
+        "work_buildings": 6,
+        "work_pois": 0,
+        "edge_id": "1301897003:27783013:0",
+        "edge_u": "1301897003",
+        "edge_v": "27783013",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "unclassified",
+        "mean_snap_m": 174.4,
+        "max_snap_m": 368.6,
+        "coverage_radius_m": 59.4,
+        "coverage_p90_m": 59.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4863861,
+          55.95494409999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z02_A01",
+        "zone_id": "Z02",
+        "zone_name": "Бригантина — Молодёжная улица",
+        "name": "смешанный доступ: Гранитный тупик",
+        "role": "mixed",
+        "departure_weight": 0.584637,
+        "arrival_weight": 0.804582,
+        "res_weight_m2": 92064.8,
+        "work_weight_m2": 5109.0,
+        "source_count": 30,
+        "res_sources": 15,
+        "work_sources": 15,
+        "work_buildings": 8,
+        "work_pois": 7,
+        "edge_id": "1301903958:254402186:0",
+        "edge_u": "1301903958",
+        "edge_v": "254402186",
+        "edge_key": "0",
+        "road_name": "Гранитный тупик",
+        "highway": "residential",
+        "mean_snap_m": 36.8,
+        "max_snap_m": 87.4,
+        "coverage_radius_m": 293.2,
+        "coverage_p90_m": 221.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.48982744242216,
+          55.9445893472598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z02_A02",
+        "zone_id": "Z02",
+        "zone_name": "Бригантина — Молодёжная улица",
+        "name": "смешанный доступ: Молодёжная улица",
+        "role": "mixed",
+        "departure_weight": 0.415363,
+        "arrival_weight": 0.195418,
+        "res_weight_m2": 65408.7,
+        "work_weight_m2": 1240.9,
+        "source_count": 18,
+        "res_sources": 14,
+        "work_sources": 4,
+        "work_buildings": 1,
+        "work_pois": 3,
+        "edge_id": "1301903958:610939969:0",
+        "edge_u": "1301903958",
+        "edge_v": "610939969",
+        "edge_key": "0",
+        "road_name": "Молодёжная улица",
+        "highway": "residential",
+        "mean_snap_m": 36.0,
+        "max_snap_m": 60.1,
+        "coverage_radius_m": 283.0,
+        "coverage_p90_m": 232.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.48513617005581,
+          55.945352263509314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z03_A01",
+        "zone_id": "Z03",
+        "zone_name": "Лихачёво — набережная канала",
+        "name": "смешанный доступ: Лихачёвский проспект",
+        "role": "mixed",
+        "departure_weight": 0.990548,
+        "arrival_weight": 1.0,
+        "res_weight_m2": 126192.7,
+        "work_weight_m2": 6962.5,
+        "source_count": 52,
+        "res_sources": 37,
+        "work_sources": 15,
+        "work_buildings": 1,
+        "work_pois": 14,
+        "edge_id": "4398670561:3226356159:0",
+        "edge_u": "4398670561",
+        "edge_v": "3226356159",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проспект",
+        "highway": "secondary",
+        "mean_snap_m": 71.3,
+        "max_snap_m": 140.7,
+        "coverage_radius_m": 780.0,
+        "coverage_p90_m": 236.7,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49190706596178,
+          55.93670047799761
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z03_A02",
+        "zone_id": "Z03",
+        "zone_name": "Лихачёво — набережная канала",
+        "name": "жилой выезд: Лихачёвский проспект",
+        "role": "residential",
+        "departure_weight": 0.009452,
+        "arrival_weight": 0.0,
+        "res_weight_m2": 1204.2,
+        "work_weight_m2": 0.0,
+        "source_count": 6,
+        "res_sources": 6,
+        "work_sources": 0,
+        "work_buildings": 0,
+        "work_pois": 0,
+        "edge_id": "3894566202:3904042517:0",
+        "edge_u": "3894566202",
+        "edge_v": "3904042517",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проспект",
+        "highway": "secondary",
+        "mean_snap_m": 83.4,
+        "max_snap_m": 121.5,
+        "coverage_radius_m": 453.8,
+        "coverage_p90_m": 453.8,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.493792432648576,
+          55.91964449736927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z04_A01",
+        "zone_id": "Z04",
+        "zone_name": "Лихачи — Парковая и Заводская",
+        "name": "смешанный доступ: Заводская улица",
+        "role": "mixed",
+        "departure_weight": 0.490516,
+        "arrival_weight": 0.820104,
+        "res_weight_m2": 241230.5,
+        "work_weight_m2": 15869.1,
+        "source_count": 33,
+        "res_sources": 10,
+        "work_sources": 23,
+        "work_buildings": 3,
+        "work_pois": 20,
+        "edge_id": "254401355:254401358:0",
+        "edge_u": "254401355",
+        "edge_v": "254401358",
+        "edge_key": "0",
+        "road_name": "Заводская улица",
+        "highway": "residential",
+        "mean_snap_m": 106.9,
+        "max_snap_m": 186.7,
+        "coverage_radius_m": 311.7,
+        "coverage_p90_m": 306.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.48731765309634,
+          55.949182946258674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z04_A02",
+        "zone_id": "Z04",
+        "zone_name": "Лихачи — Парковая и Заводская",
+        "name": "смешанный доступ: Парковая улица",
+        "role": "mixed",
+        "departure_weight": 0.274445,
+        "arrival_weight": 0.141136,
+        "res_weight_m2": 134969.0,
+        "work_weight_m2": 2731.0,
+        "source_count": 17,
+        "res_sources": 12,
+        "work_sources": 5,
+        "work_buildings": 2,
+        "work_pois": 3,
+        "edge_id": "1301897003:27783013:0",
+        "edge_u": "1301897003",
+        "edge_v": "27783013",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "unclassified",
+        "mean_snap_m": 95.5,
+        "max_snap_m": 179.0,
+        "coverage_radius_m": 296.0,
+        "coverage_p90_m": 224.8,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4880765,
+          55.9533678
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z04_A03",
+        "zone_id": "Z04",
+        "zone_name": "Лихачи — Парковая и Заводская",
+        "name": "смешанный доступ: residential",
+        "role": "mixed",
+        "departure_weight": 0.235039,
+        "arrival_weight": 0.03876,
+        "res_weight_m2": 115589.9,
+        "work_weight_m2": 750.0,
+        "source_count": 10,
+        "res_sources": 7,
+        "work_sources": 3,
+        "work_buildings": 0,
+        "work_pois": 3,
+        "edge_id": "11296053260:11926899472:0",
+        "edge_u": "11296053260",
+        "edge_v": "11926899472",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "residential",
+        "mean_snap_m": 96.8,
+        "max_snap_m": 177.4,
+        "coverage_radius_m": 98.4,
+        "coverage_p90_m": 61.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4835303,
+          55.95191059999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z05_A01",
+        "zone_id": "Z05",
+        "zone_name": "Котово — станция Водники",
+        "name": "смешанный доступ: 1-я Школьная улица",
+        "role": "mixed",
+        "departure_weight": 0.821562,
+        "arrival_weight": 0.994016,
+        "res_weight_m2": 33940.3,
+        "work_weight_m2": 3133.0,
+        "source_count": 97,
+        "res_sources": 92,
+        "work_sources": 5,
+        "work_buildings": 4,
+        "work_pois": 1,
+        "edge_id": "369222335:369222338:0",
+        "edge_u": "369222335",
+        "edge_v": "369222338",
+        "edge_key": "0",
+        "road_name": "1-я Школьная улица",
+        "highway": "residential",
+        "mean_snap_m": 35.5,
+        "max_snap_m": 83.4,
+        "coverage_radius_m": 278.6,
+        "coverage_p90_m": 223.2,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.504497636514884,
+          55.94977002695117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z05_A02",
+        "zone_id": "Z05",
+        "zone_name": "Котово — станция Водники",
+        "name": "смешанный доступ: 1-я Станционная улица",
+        "role": "mixed",
+        "departure_weight": 0.178438,
+        "arrival_weight": 0.005984,
+        "res_weight_m2": 7371.6,
+        "work_weight_m2": 18.9,
+        "source_count": 25,
+        "res_sources": 24,
+        "work_sources": 1,
+        "work_buildings": 1,
+        "work_pois": 0,
+        "edge_id": "1233852275:1233858615:0",
+        "edge_u": "1233852275",
+        "edge_v": "1233858615",
+        "edge_key": "0",
+        "road_name": "1-я Станционная улица",
+        "highway": "residential",
+        "mean_snap_m": 33.7,
+        "max_snap_m": 82.3,
+        "coverage_radius_m": 367.0,
+        "coverage_p90_m": 321.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50980939718537,
+          55.953376893321405
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z06_A01",
+        "zone_id": "Z06",
+        "zone_name": "Парк культуры — Лаврентьева",
+        "name": "смешанный доступ: Спортивная улица",
+        "role": "mixed",
+        "departure_weight": 0.787759,
+        "arrival_weight": 0.409682,
+        "res_weight_m2": 99436.9,
+        "work_weight_m2": 14365.3,
+        "source_count": 26,
+        "res_sources": 8,
+        "work_sources": 18,
+        "work_buildings": 2,
+        "work_pois": 16,
+        "edge_id": "243320101:254400355:0",
+        "edge_u": "243320101",
+        "edge_v": "254400355",
+        "edge_key": "0",
+        "road_name": "Спортивная улица",
+        "highway": "tertiary",
+        "mean_snap_m": 53.8,
+        "max_snap_m": 139.1,
+        "coverage_radius_m": 214.7,
+        "coverage_p90_m": 163.1,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50003931062617,
+          55.947146501312254
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z06_A02",
+        "zone_id": "Z06",
+        "zone_name": "Парк культуры — Лаврентьева",
+        "name": "смешанный доступ: secondary_link",
+        "role": "mixed",
+        "departure_weight": 0.212241,
+        "arrival_weight": 0.438794,
+        "res_weight_m2": 26790.7,
+        "work_weight_m2": 15386.1,
+        "source_count": 8,
+        "res_sources": 2,
+        "work_sources": 6,
+        "work_buildings": 4,
+        "work_pois": 2,
+        "edge_id": "5139438811:725229112:0",
+        "edge_u": "5139438811",
+        "edge_v": "725229112",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "secondary_link",
+        "mean_snap_m": 63.6,
+        "max_snap_m": 149.2,
+        "coverage_radius_m": 385.7,
+        "coverage_p90_m": 258.5,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50581944786716,
+          55.947488012875965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z06_A03",
+        "zone_id": "Z06",
+        "zone_name": "Парк культуры — Лаврентьева",
+        "name": "рабочий въезд: Спортивная улица",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.151524,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 5313.1,
+        "source_count": 6,
+        "res_sources": 0,
+        "work_sources": 6,
+        "work_buildings": 6,
+        "work_pois": 0,
+        "edge_id": "254400355:522056980:0",
+        "edge_u": "254400355",
+        "edge_v": "522056980",
+        "edge_key": "0",
+        "road_name": "Спортивная улица",
+        "highway": "tertiary",
+        "mean_snap_m": 78.0,
+        "max_snap_m": 81.3,
+        "coverage_radius_m": 308.0,
+        "coverage_p90_m": 0.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4985191903402,
+          55.943106559680984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z07_A01",
+        "zone_id": "Z07",
+        "zone_name": "Новый бульвар — Ракетостроителей",
+        "name": "смешанный доступ: residential",
+        "role": "mixed",
+        "departure_weight": 0.401903,
+        "arrival_weight": 0.177705,
+        "res_weight_m2": 567629.3,
+        "work_weight_m2": 39616.1,
+        "source_count": 81,
+        "res_sources": 17,
+        "work_sources": 64,
+        "work_buildings": 4,
+        "work_pois": 60,
+        "edge_id": "1268060732:6419675477:0",
+        "edge_u": "1268060732",
+        "edge_v": "6419675477",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "residential",
+        "mean_snap_m": 72.3,
+        "max_snap_m": 155.5,
+        "coverage_radius_m": 484.9,
+        "coverage_p90_m": 298.9,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.504927421492155,
+          55.93625353389858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z07_A02",
+        "zone_id": "Z07",
+        "zone_name": "Новый бульвар — Ракетостроителей",
+        "name": "смешанный доступ: проспект Ракетостроителей",
+        "role": "mixed",
+        "departure_weight": 0.312746,
+        "arrival_weight": 0.247054,
+        "res_weight_m2": 441707.7,
+        "work_weight_m2": 55076.3,
+        "source_count": 81,
+        "res_sources": 16,
+        "work_sources": 65,
+        "work_buildings": 5,
+        "work_pois": 60,
+        "edge_id": "4425857150:4993602236:0",
+        "edge_u": "4425857150",
+        "edge_v": "4993602236",
+        "edge_key": "0",
+        "road_name": "проспект Ракетостроителей",
+        "highway": "secondary",
+        "mean_snap_m": 112.2,
+        "max_snap_m": 239.6,
+        "coverage_radius_m": 424.5,
+        "coverage_p90_m": 403.5,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49898887643603,
+          55.93145517012735
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z07_A03",
+        "zone_id": "Z07",
+        "zone_name": "Новый бульвар — Ракетостроителей",
+        "name": "смешанный доступ: Лихачёвский проспект",
+        "role": "mixed",
+        "departure_weight": 0.171014,
+        "arrival_weight": 0.315192,
+        "res_weight_m2": 241531.8,
+        "work_weight_m2": 70266.7,
+        "source_count": 79,
+        "res_sources": 11,
+        "work_sources": 68,
+        "work_buildings": 8,
+        "work_pois": 60,
+        "edge_id": "3226356198:3226356572:0",
+        "edge_u": "3226356198",
+        "edge_v": "3226356572",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проспект",
+        "highway": "secondary",
+        "mean_snap_m": 91.3,
+        "max_snap_m": 229.1,
+        "coverage_radius_m": 531.6,
+        "coverage_p90_m": 495.5,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.492612996704175,
+          55.93426272353887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z07_A04",
+        "zone_id": "Z07",
+        "zone_name": "Новый бульвар — Ракетостроителей",
+        "name": "смешанный доступ: Дирижабельная улица",
+        "role": "mixed",
+        "departure_weight": 0.114337,
+        "arrival_weight": 0.260049,
+        "res_weight_m2": 161484.1,
+        "work_weight_m2": 57973.3,
+        "source_count": 20,
+        "res_sources": 5,
+        "work_sources": 15,
+        "work_buildings": 4,
+        "work_pois": 11,
+        "edge_id": "1268060672:72427757:0",
+        "edge_u": "1268060672",
+        "edge_v": "72427757",
+        "edge_key": "0",
+        "road_name": "Дирижабельная улица",
+        "highway": "secondary",
+        "mean_snap_m": 87.6,
+        "max_snap_m": 138.2,
+        "coverage_radius_m": 521.7,
+        "coverage_p90_m": 412.2,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51260616862376,
+          55.93524859716881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z08_A01",
+        "zone_id": "Z08",
+        "zone_name": "ДНПП — ДКБА и стадион Салют",
+        "name": "рабочий въезд: Лётная улица",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.29346,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 79486.2,
+        "source_count": 27,
+        "res_sources": 0,
+        "work_sources": 27,
+        "work_buildings": 27,
+        "work_pois": 0,
+        "edge_id": "3055640459:4194436951:0",
+        "edge_u": "3055640459",
+        "edge_v": "4194436951",
+        "edge_key": "0",
+        "road_name": "Лётная улица",
+        "highway": "tertiary",
+        "mean_snap_m": 152.1,
+        "max_snap_m": 396.7,
+        "coverage_radius_m": 433.8,
+        "coverage_p90_m": 209.7,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.502349900000006,
+          55.93046559999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z08_A02",
+        "zone_id": "Z08",
+        "zone_name": "ДНПП — ДКБА и стадион Салют",
+        "name": "рабочий въезд: Промышленный проезд",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.265858,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 72009.8,
+        "source_count": 23,
+        "res_sources": 0,
+        "work_sources": 23,
+        "work_buildings": 23,
+        "work_pois": 0,
+        "edge_id": "1306013066:1306013068:0",
+        "edge_u": "1306013066",
+        "edge_v": "1306013068",
+        "edge_key": "0",
+        "road_name": "Промышленный проезд",
+        "highway": "unclassified",
+        "mean_snap_m": 173.1,
+        "max_snap_m": 435.6,
+        "coverage_radius_m": 695.8,
+        "coverage_p90_m": 539.6,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.5032952,
+          55.925164499999994
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z08_A03",
+        "zone_id": "Z08",
+        "zone_name": "ДНПП — ДКБА и стадион Салют",
+        "name": "рабочий въезд: проспект Ракетостроителей",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.224645,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 60846.9,
+        "source_count": 20,
+        "res_sources": 0,
+        "work_sources": 20,
+        "work_buildings": 20,
+        "work_pois": 0,
+        "edge_id": "2065626746:4194436956:0",
+        "edge_u": "2065626746",
+        "edge_v": "4194436956",
+        "edge_key": "0",
+        "road_name": "проспект Ракетостроителей",
+        "highway": "secondary",
+        "mean_snap_m": 197.7,
+        "max_snap_m": 392.5,
+        "coverage_radius_m": 435.8,
+        "coverage_p90_m": 435.8,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51015166850827,
+          55.9334054813618
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z08_A04",
+        "zone_id": "Z08",
+        "zone_name": "ДНПП — ДКБА и стадион Салют",
+        "name": "рабочий въезд: улица Жуковского",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.216037,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 58515.3,
+        "source_count": 32,
+        "res_sources": 0,
+        "work_sources": 32,
+        "work_buildings": 32,
+        "work_pois": 0,
+        "edge_id": "253368287:4753432032:0",
+        "edge_u": "253368287",
+        "edge_v": "4753432032",
+        "edge_key": "0",
+        "road_name": "улица Жуковского",
+        "highway": "unclassified",
+        "mean_snap_m": 253.4,
+        "max_snap_m": 389.5,
+        "coverage_radius_m": 492.5,
+        "coverage_p90_m": 490.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.5142982,
+          55.9246919
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z09_A01",
+        "zone_id": "Z09",
+        "zone_name": "Центральная больница — Октябрьская",
+        "name": "смешанный доступ: улица Павлова",
+        "role": "mixed",
+        "departure_weight": 0.445546,
+        "arrival_weight": 0.60968,
+        "res_weight_m2": 118048.2,
+        "work_weight_m2": 36818.0,
+        "source_count": 73,
+        "res_sources": 29,
+        "work_sources": 44,
+        "work_buildings": 14,
+        "work_pois": 30,
+        "edge_id": "178117156:60450985:0",
+        "edge_u": "178117156",
+        "edge_v": "60450985",
+        "edge_key": "0",
+        "road_name": "улица Павлова",
+        "highway": "residential",
+        "mean_snap_m": 56.2,
+        "max_snap_m": 189.1,
+        "coverage_radius_m": 421.5,
+        "coverage_p90_m": 310.7,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51569265046656,
+          55.94188248530284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z09_A02",
+        "zone_id": "Z09",
+        "zone_name": "Центральная больница — Октябрьская",
+        "name": "смешанный доступ: Октябрьская улица",
+        "role": "mixed",
+        "departure_weight": 0.289277,
+        "arrival_weight": 0.337226,
+        "res_weight_m2": 76644.5,
+        "work_weight_m2": 20364.8,
+        "source_count": 48,
+        "res_sources": 27,
+        "work_sources": 21,
+        "work_buildings": 9,
+        "work_pois": 12,
+        "edge_id": "253377825:77561417:0",
+        "edge_u": "253377825",
+        "edge_v": "77561417",
+        "edge_key": "0",
+        "road_name": "Октябрьская улица",
+        "highway": "tertiary",
+        "mean_snap_m": 62.6,
+        "max_snap_m": 195.5,
+        "coverage_radius_m": 323.2,
+        "coverage_p90_m": 191.6,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51231443107331,
+          55.943981282860776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z09_A03",
+        "zone_id": "Z09",
+        "zone_name": "Центральная больница — Октябрьская",
+        "name": "смешанный доступ: Театральная улица",
+        "role": "mixed",
+        "departure_weight": 0.265177,
+        "arrival_weight": 0.053094,
+        "res_weight_m2": 70259.0,
+        "work_weight_m2": 3206.3,
+        "source_count": 20,
+        "res_sources": 11,
+        "work_sources": 9,
+        "work_buildings": 1,
+        "work_pois": 8,
+        "edge_id": "77561417:77561422:0",
+        "edge_u": "77561417",
+        "edge_v": "77561422",
+        "edge_key": "0",
+        "road_name": "Театральная улица",
+        "highway": "tertiary",
+        "mean_snap_m": 56.6,
+        "max_snap_m": 117.4,
+        "coverage_radius_m": 332.5,
+        "coverage_p90_m": 309.7,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50880699756363,
+          55.94475888212225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z10_A01",
+        "zone_id": "Z10",
+        "zone_name": "МФТИ — основной кампус",
+        "name": "смешанный доступ: Первомайская улица",
+        "role": "mixed",
+        "departure_weight": 0.662635,
+        "arrival_weight": 0.619634,
+        "res_weight_m2": 60310.4,
+        "work_weight_m2": 81395.4,
+        "source_count": 20,
+        "res_sources": 7,
+        "work_sources": 13,
+        "work_buildings": 12,
+        "work_pois": 1,
+        "edge_id": "253369947:60450990:0",
+        "edge_u": "253369947",
+        "edge_v": "60450990",
+        "edge_key": "0",
+        "road_name": "Первомайская улица",
+        "highway": "secondary",
+        "mean_snap_m": 80.3,
+        "max_snap_m": 150.4,
+        "coverage_radius_m": 374.9,
+        "coverage_p90_m": 227.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.52139680190585,
+          55.9303215666749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z10_A02",
+        "zone_id": "Z10",
+        "zone_name": "МФТИ — основной кампус",
+        "name": "смешанный доступ: Первомайская улица",
+        "role": "mixed",
+        "departure_weight": 0.337365,
+        "arrival_weight": 0.380366,
+        "res_weight_m2": 30705.6,
+        "work_weight_m2": 49965.0,
+        "source_count": 22,
+        "res_sources": 3,
+        "work_sources": 19,
+        "work_buildings": 17,
+        "work_pois": 2,
+        "edge_id": "253368287:253369947:0",
+        "edge_u": "253368287",
+        "edge_v": "253369947",
+        "edge_key": "0",
+        "road_name": "Первомайская улица",
+        "highway": "secondary",
+        "mean_snap_m": 65.2,
+        "max_snap_m": 150.4,
+        "coverage_radius_m": 397.6,
+        "coverage_p90_m": 257.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.52256069609467,
+          55.92797213803419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z11_A01",
+        "zone_id": "Z11",
+        "zone_name": "Пацаева — Сельхозшкола",
+        "name": "смешанный доступ: Парковая улица",
+        "role": "mixed",
+        "departure_weight": 0.714679,
+        "arrival_weight": 0.355722,
+        "res_weight_m2": 169069.9,
+        "work_weight_m2": 6014.0,
+        "source_count": 24,
+        "res_sources": 10,
+        "work_sources": 14,
+        "work_buildings": 2,
+        "work_pois": 12,
+        "edge_id": "1255552381:27783013:0",
+        "edge_u": "1255552381",
+        "edge_v": "27783013",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "tertiary",
+        "mean_snap_m": 80.3,
+        "max_snap_m": 193.2,
+        "coverage_radius_m": 332.1,
+        "coverage_p90_m": 328.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49571965043934,
+          55.95258922139716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z11_A02",
+        "zone_id": "Z11",
+        "zone_name": "Пацаева — Сельхозшкола",
+        "name": "смешанный доступ: проспект Пацаева",
+        "role": "mixed",
+        "departure_weight": 0.285321,
+        "arrival_weight": 0.348215,
+        "res_weight_m2": 67497.7,
+        "work_weight_m2": 5887.1,
+        "source_count": 23,
+        "res_sources": 5,
+        "work_sources": 18,
+        "work_buildings": 6,
+        "work_pois": 12,
+        "edge_id": "243320101:27782989:0",
+        "edge_u": "243320101",
+        "edge_v": "27782989",
+        "edge_key": "0",
+        "road_name": "проспект Пацаева",
+        "highway": "secondary",
+        "mean_snap_m": 99.2,
+        "max_snap_m": 196.3,
+        "coverage_radius_m": 267.3,
+        "coverage_p90_m": 223.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49492924516794,
+          55.948664764440245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z11_A03",
+        "zone_id": "Z11",
+        "zone_name": "Пацаева — Сельхозшкола",
+        "name": "рабочий въезд: проспект Пацаева",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.296063,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 5005.4,
+        "source_count": 10,
+        "res_sources": 0,
+        "work_sources": 10,
+        "work_buildings": 7,
+        "work_pois": 3,
+        "edge_id": "243320101:27782989:0",
+        "edge_u": "243320101",
+        "edge_v": "27782989",
+        "edge_key": "0",
+        "road_name": "проспект Пацаева",
+        "highway": "secondary",
+        "mean_snap_m": 29.9,
+        "max_snap_m": 37.0,
+        "coverage_radius_m": 160.0,
+        "coverage_p90_m": 87.6,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49932724546562,
+          55.948375877146795
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z12_A01",
+        "zone_id": "Z12",
+        "zone_name": "Мысово — усадьба и парк",
+        "name": "смешанный доступ: Парковая улица",
+        "role": "mixed",
+        "departure_weight": 0.680697,
+        "arrival_weight": 0.302679,
+        "res_weight_m2": 7472.3,
+        "work_weight_m2": 4366.0,
+        "source_count": 31,
+        "res_sources": 26,
+        "work_sources": 5,
+        "work_buildings": 4,
+        "work_pois": 1,
+        "edge_id": "1255552381:4415741774:0",
+        "edge_u": "1255552381",
+        "edge_v": "4415741774",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "tertiary",
+        "mean_snap_m": 88.3,
+        "max_snap_m": 175.5,
+        "coverage_radius_m": 258.8,
+        "coverage_p90_m": 163.6,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50008064505096,
+          55.951404707668175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z12_A02",
+        "zone_id": "Z12",
+        "zone_name": "Мысово — усадьба и парк",
+        "name": "смешанный доступ: Парковая улица",
+        "role": "mixed",
+        "departure_weight": 0.254061,
+        "arrival_weight": 0.504221,
+        "res_weight_m2": 2788.9,
+        "work_weight_m2": 7273.1,
+        "source_count": 9,
+        "res_sources": 6,
+        "work_sources": 3,
+        "work_buildings": 3,
+        "work_pois": 0,
+        "edge_id": "1255552381:27783013:0",
+        "edge_u": "1255552381",
+        "edge_v": "27783013",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "tertiary",
+        "mean_snap_m": 71.6,
+        "max_snap_m": 150.9,
+        "coverage_radius_m": 249.1,
+        "coverage_p90_m": 237.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4936808916116,
+          55.95315149421953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z12_A03",
+        "zone_id": "Z12",
+        "zone_name": "Мысово — усадьба и парк",
+        "name": "смешанный доступ: Парковая улица",
+        "role": "mixed",
+        "departure_weight": 0.065242,
+        "arrival_weight": 0.1931,
+        "res_weight_m2": 716.2,
+        "work_weight_m2": 2785.4,
+        "source_count": 6,
+        "res_sources": 2,
+        "work_sources": 4,
+        "work_buildings": 2,
+        "work_pois": 2,
+        "edge_id": "1233858615:60452064:0",
+        "edge_u": "1233858615",
+        "edge_v": "60452064",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "residential",
+        "mean_snap_m": 31.6,
+        "max_snap_m": 68.2,
+        "coverage_radius_m": 224.0,
+        "coverage_p90_m": 223.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50722543057688,
+          55.952927978634385
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z13_A01",
+        "zone_id": "Z13",
+        "zone_name": "Гранитный — Физтех-колледж",
+        "name": "смешанный доступ: Парковая улица",
+        "role": "mixed",
+        "departure_weight": 0.431472,
+        "arrival_weight": 0.630582,
+        "res_weight_m2": 144663.7,
+        "work_weight_m2": 18466.8,
+        "source_count": 62,
+        "res_sources": 12,
+        "work_sources": 50,
+        "work_buildings": 5,
+        "work_pois": 45,
+        "edge_id": "610939969:11296053278:0",
+        "edge_u": "610939969",
+        "edge_v": "11296053278",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "residential",
+        "mean_snap_m": 38.4,
+        "max_snap_m": 108.4,
+        "coverage_radius_m": 249.0,
+        "coverage_p90_m": 217.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4830418,
+          55.94789190000001
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z13_A02",
+        "zone_id": "Z13",
+        "zone_name": "Гранитный — Физтех-колледж",
+        "name": "смешанный доступ: Центральная улица",
+        "role": "mixed",
+        "departure_weight": 0.568528,
+        "arrival_weight": 0.369418,
+        "res_weight_m2": 190615.5,
+        "work_weight_m2": 10818.6,
+        "source_count": 49,
+        "res_sources": 23,
+        "work_sources": 26,
+        "work_buildings": 4,
+        "work_pois": 22,
+        "edge_id": "254401357:254401359:0",
+        "edge_u": "254401357",
+        "edge_v": "254401359",
+        "edge_key": "0",
+        "road_name": "Центральная улица",
+        "highway": "residential",
+        "mean_snap_m": 44.0,
+        "max_snap_m": 114.4,
+        "coverage_radius_m": 224.4,
+        "coverage_p90_m": 182.9,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.48858258919981,
+          55.94773263771364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z14_A01",
+        "zone_id": "Z14",
+        "zone_name": "Молодёжная — гимназия №13",
+        "name": "смешанный доступ: Молодёжная улица",
+        "role": "mixed",
+        "departure_weight": 0.48283,
+        "arrival_weight": 0.71075,
+        "res_weight_m2": 109306.9,
+        "work_weight_m2": 18361.7,
+        "source_count": 15,
+        "res_sources": 10,
+        "work_sources": 5,
+        "work_buildings": 4,
+        "work_pois": 1,
+        "edge_id": "1301923634:1301944201:0",
+        "edge_u": "1301923634",
+        "edge_v": "1301944201",
+        "edge_key": "0",
+        "road_name": "Молодёжная улица",
+        "highway": "residential",
+        "mean_snap_m": 123.7,
+        "max_snap_m": 181.4,
+        "coverage_radius_m": 303.5,
+        "coverage_p90_m": 272.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.485951083215205,
+          55.9402805328719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z14_A02",
+        "zone_id": "Z14",
+        "zone_name": "Молодёжная — гимназия №13",
+        "name": "смешанный доступ: Лихачёвское шоссе",
+        "role": "mixed",
+        "departure_weight": 0.51717,
+        "arrival_weight": 0.28925,
+        "res_weight_m2": 117081.2,
+        "work_weight_m2": 7472.6,
+        "source_count": 34,
+        "res_sources": 8,
+        "work_sources": 26,
+        "work_buildings": 4,
+        "work_pois": 22,
+        "edge_id": "1301923634:4039199536:0",
+        "edge_u": "1301923634",
+        "edge_v": "4039199536",
+        "edge_key": "0",
+        "road_name": "Лихачёвское шоссе",
+        "highway": "secondary",
+        "mean_snap_m": 50.4,
+        "max_snap_m": 186.2,
+        "coverage_radius_m": 330.7,
+        "coverage_p90_m": 291.2,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49177493663615,
+          55.94056032529688
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z15_A01",
+        "zone_id": "Z15",
+        "zone_name": "Центральный — Спортивная и Железнякова",
+        "name": "смешанный доступ: улица Железнякова",
+        "role": "mixed",
+        "departure_weight": 0.280945,
+        "arrival_weight": 0.367015,
+        "res_weight_m2": 167382.5,
+        "work_weight_m2": 23247.7,
+        "source_count": 51,
+        "res_sources": 17,
+        "work_sources": 34,
+        "work_buildings": 14,
+        "work_pois": 20,
+        "edge_id": "1274192195:254400355:0",
+        "edge_u": "1274192195",
+        "edge_v": "254400355",
+        "edge_key": "0",
+        "road_name": "улица Железнякова",
+        "highway": "living_street",
+        "mean_snap_m": 63.5,
+        "max_snap_m": 153.3,
+        "coverage_radius_m": 320.3,
+        "coverage_p90_m": 303.2,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49676750499768,
+          55.94595854950548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z15_A02",
+        "zone_id": "Z15",
+        "zone_name": "Центральный — Спортивная и Железнякова",
+        "name": "смешанный доступ: Лихачёвское шоссе",
+        "role": "mixed",
+        "departure_weight": 0.262217,
+        "arrival_weight": 0.276411,
+        "res_weight_m2": 156224.8,
+        "work_weight_m2": 17508.6,
+        "source_count": 64,
+        "res_sources": 12,
+        "work_sources": 52,
+        "work_buildings": 4,
+        "work_pois": 48,
+        "edge_id": "1215930486:4039199536:0",
+        "edge_u": "1215930486",
+        "edge_v": "4039199536",
+        "edge_key": "0",
+        "road_name": "Лихачёвское шоссе",
+        "highway": "secondary",
+        "mean_snap_m": 78.0,
+        "max_snap_m": 210.8,
+        "coverage_radius_m": 398.5,
+        "coverage_p90_m": 350.2,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.491884436886174,
+          55.939676222314404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z15_A03",
+        "zone_id": "Z15",
+        "zone_name": "Центральный — Спортивная и Железнякова",
+        "name": "смешанный доступ: Спортивная улица",
+        "role": "mixed",
+        "departure_weight": 0.260604,
+        "arrival_weight": 0.231624,
+        "res_weight_m2": 155263.5,
+        "work_weight_m2": 14671.6,
+        "source_count": 41,
+        "res_sources": 10,
+        "work_sources": 31,
+        "work_buildings": 4,
+        "work_pois": 27,
+        "edge_id": "254400355:522056980:0",
+        "edge_u": "254400355",
+        "edge_v": "522056980",
+        "edge_key": "0",
+        "road_name": "Спортивная улица",
+        "highway": "tertiary",
+        "mean_snap_m": 112.5,
+        "max_snap_m": 193.8,
+        "coverage_radius_m": 301.4,
+        "coverage_p90_m": 232.1,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.498536976577945,
+          55.941539391343774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z15_A04",
+        "zone_id": "Z15",
+        "zone_name": "Центральный — Спортивная и Железнякова",
+        "name": "смешанный доступ: проспект Пацаева",
+        "role": "mixed",
+        "departure_weight": 0.196234,
+        "arrival_weight": 0.12495,
+        "res_weight_m2": 116912.8,
+        "work_weight_m2": 7914.6,
+        "source_count": 39,
+        "res_sources": 7,
+        "work_sources": 32,
+        "work_buildings": 4,
+        "work_pois": 28,
+        "edge_id": "27782964:27782989:0",
+        "edge_u": "27782964",
+        "edge_v": "27782989",
+        "edge_key": "0",
+        "road_name": "проспект Пацаева",
+        "highway": "secondary_link",
+        "mean_snap_m": 52.0,
+        "max_snap_m": 135.3,
+        "coverage_radius_m": 414.4,
+        "coverage_p90_m": 212.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49187679220801,
+          55.94793058477736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z16_A01",
+        "zone_id": "Z16",
+        "zone_name": "Лаврентьева — детская поликлиника",
+        "name": "смешанный доступ: Дирижабельная улица",
+        "role": "mixed",
+        "departure_weight": 0.299551,
+        "arrival_weight": 0.411225,
+        "res_weight_m2": 99775.2,
+        "work_weight_m2": 15479.0,
+        "source_count": 44,
+        "res_sources": 15,
+        "work_sources": 29,
+        "work_buildings": 3,
+        "work_pois": 26,
+        "edge_id": "253377824:60452055:0",
+        "edge_u": "253377824",
+        "edge_v": "60452055",
+        "edge_key": "0",
+        "road_name": "Дирижабельная улица",
+        "highway": "secondary",
+        "mean_snap_m": 99.3,
+        "max_snap_m": 183.9,
+        "coverage_radius_m": 386.8,
+        "coverage_p90_m": 379.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.509160020373265,
+          55.94159434409621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z16_A02",
+        "zone_id": "Z16",
+        "zone_name": "Лаврентьева — детская поликлиника",
+        "name": "смешанный доступ: улица Академика Лаврентьева",
+        "role": "mixed",
+        "departure_weight": 0.449012,
+        "arrival_weight": 0.219175,
+        "res_weight_m2": 149558.0,
+        "work_weight_m2": 8250.0,
+        "source_count": 43,
+        "res_sources": 10,
+        "work_sources": 33,
+        "work_buildings": 0,
+        "work_pois": 33,
+        "edge_id": "286659865:77561422:0",
+        "edge_u": "286659865",
+        "edge_v": "77561422",
+        "edge_key": "0",
+        "road_name": "улица Академика Лаврентьева",
+        "highway": "tertiary",
+        "mean_snap_m": 66.1,
+        "max_snap_m": 124.5,
+        "coverage_radius_m": 285.2,
+        "coverage_p90_m": 228.5,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50339151108357,
+          55.940823067191126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z16_A03",
+        "zone_id": "Z16",
+        "zone_name": "Лаврентьева — детская поликлиника",
+        "name": "смешанный доступ: Новый бульвар",
+        "role": "mixed",
+        "departure_weight": 0.251437,
+        "arrival_weight": 0.3696,
+        "res_weight_m2": 83749.3,
+        "work_weight_m2": 13912.2,
+        "source_count": 21,
+        "res_sources": 3,
+        "work_sources": 18,
+        "work_buildings": 1,
+        "work_pois": 17,
+        "edge_id": "286659865:568338475:0",
+        "edge_u": "286659865",
+        "edge_v": "568338475",
+        "edge_key": "0",
+        "road_name": "Новый бульвар",
+        "highway": "secondary",
+        "mean_snap_m": 90.2,
+        "max_snap_m": 150.7,
+        "coverage_radius_m": 261.7,
+        "coverage_p90_m": 166.6,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50745081020785,
+          55.93831074885319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z17_A01",
+        "zone_id": "Z17",
+        "zone_name": "Спортивная — Новый бульвар",
+        "name": "смешанный доступ: улица Академика Лаврентьева",
+        "role": "mixed",
+        "departure_weight": 0.661293,
+        "arrival_weight": 0.395843,
+        "res_weight_m2": 26781.5,
+        "work_weight_m2": 1304.2,
+        "source_count": 24,
+        "res_sources": 21,
+        "work_sources": 3,
+        "work_buildings": 2,
+        "work_pois": 1,
+        "edge_id": "286659865:77561422:0",
+        "edge_u": "286659865",
+        "edge_v": "77561422",
+        "edge_key": "0",
+        "road_name": "улица Академика Лаврентьева",
+        "highway": "tertiary",
+        "mean_snap_m": 63.7,
+        "max_snap_m": 141.8,
+        "coverage_radius_m": 336.6,
+        "coverage_p90_m": 295.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50339819527615,
+          55.9405961440779
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z17_A02",
+        "zone_id": "Z17",
+        "zone_name": "Спортивная — Новый бульвар",
+        "name": "смешанный доступ: Спортивная улица",
+        "role": "mixed",
+        "departure_weight": 0.338707,
+        "arrival_weight": 0.604157,
+        "res_weight_m2": 13717.2,
+        "work_weight_m2": 1990.6,
+        "source_count": 7,
+        "res_sources": 4,
+        "work_sources": 3,
+        "work_buildings": 3,
+        "work_pois": 0,
+        "edge_id": "254400355:522056980:0",
+        "edge_u": "254400355",
+        "edge_v": "522056980",
+        "edge_key": "0",
+        "road_name": "Спортивная улица",
+        "highway": "tertiary",
+        "mean_snap_m": 63.7,
+        "max_snap_m": 139.7,
+        "coverage_radius_m": 172.6,
+        "coverage_p90_m": 86.7,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49854271524177,
+          55.941105823834455
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z18_A01",
+        "zone_id": "Z18",
+        "zone_name": "МЦД Водники — школа №9",
+        "name": "смешанный доступ: living_street",
+        "role": "mixed",
+        "departure_weight": 0.512347,
+        "arrival_weight": 0.714823,
+        "res_weight_m2": 88219.2,
+        "work_weight_m2": 23993.9,
+        "source_count": 19,
+        "res_sources": 10,
+        "work_sources": 9,
+        "work_buildings": 7,
+        "work_pois": 2,
+        "edge_id": "324056568:324056572:0",
+        "edge_u": "324056568",
+        "edge_v": "324056572",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "living_street",
+        "mean_snap_m": 85.8,
+        "max_snap_m": 182.6,
+        "coverage_radius_m": 314.6,
+        "coverage_p90_m": 131.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51300636915193,
+          55.948382453973394
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z18_A02",
+        "zone_id": "Z18",
+        "zone_name": "МЦД Водники — школа №9",
+        "name": "смешанный доступ: tertiary_link",
+        "role": "mixed",
+        "departure_weight": 0.487653,
+        "arrival_weight": 0.285177,
+        "res_weight_m2": 83967.2,
+        "work_weight_m2": 9572.3,
+        "source_count": 31,
+        "res_sources": 9,
+        "work_sources": 22,
+        "work_buildings": 5,
+        "work_pois": 17,
+        "edge_id": "3206415782:3206415783:0",
+        "edge_u": "3206415782",
+        "edge_v": "3206415783",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "tertiary_link",
+        "mean_snap_m": 59.4,
+        "max_snap_m": 143.9,
+        "coverage_radius_m": 317.1,
+        "coverage_p90_m": 247.4,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50926935913933,
+          55.949871811354825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z19_A01",
+        "zone_id": "Z19",
+        "zone_name": "Старый город — Первомайская и Циолковского",
+        "name": "смешанный доступ: Советская улица",
+        "role": "mixed",
+        "departure_weight": 0.533074,
+        "arrival_weight": 0.552197,
+        "res_weight_m2": 197268.3,
+        "work_weight_m2": 51033.7,
+        "source_count": 112,
+        "res_sources": 36,
+        "work_sources": 76,
+        "work_buildings": 17,
+        "work_pois": 59,
+        "edge_id": "143561178:143561181:0",
+        "edge_u": "143561178",
+        "edge_v": "143561181",
+        "edge_key": "0",
+        "road_name": "Советская улица",
+        "highway": "tertiary",
+        "mean_snap_m": 49.7,
+        "max_snap_m": 174.3,
+        "coverage_radius_m": 364.1,
+        "coverage_p90_m": 312.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.518091752783455,
+          55.93387933547671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z19_A02",
+        "zone_id": "Z19",
+        "zone_name": "Старый город — Первомайская и Циолковского",
+        "name": "смешанный доступ: Октябрьская улица",
+        "role": "mixed",
+        "departure_weight": 0.466926,
+        "arrival_weight": 0.447803,
+        "res_weight_m2": 172790.0,
+        "work_weight_m2": 41385.6,
+        "source_count": 161,
+        "res_sources": 47,
+        "work_sources": 114,
+        "work_buildings": 42,
+        "work_pois": 72,
+        "edge_id": "178117118:77561381:0",
+        "edge_u": "178117118",
+        "edge_v": "77561381",
+        "edge_key": "0",
+        "road_name": "Октябрьская улица",
+        "highway": "tertiary",
+        "mean_snap_m": 36.4,
+        "max_snap_m": 127.5,
+        "coverage_radius_m": 360.5,
+        "coverage_p90_m": 283.6,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51538114753043,
+          55.93800923619802
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z20_A01",
+        "zone_id": "Z20",
+        "zone_name": "Новодачная — МЦД и жилой квартал",
+        "name": "смешанный доступ: улица Менделеева",
+        "role": "mixed",
+        "departure_weight": 1.0,
+        "arrival_weight": 1.0,
+        "res_weight_m2": 12223.6,
+        "work_weight_m2": 1659.4,
+        "source_count": 48,
+        "res_sources": 44,
+        "work_sources": 4,
+        "work_buildings": 2,
+        "work_pois": 2,
+        "edge_id": "663685187:663685188:0",
+        "edge_u": "663685187",
+        "edge_v": "663685188",
+        "edge_key": "0",
+        "road_name": "улица Менделеева",
+        "highway": "living_street",
+        "mean_snap_m": 20.2,
+        "max_snap_m": 39.5,
+        "coverage_radius_m": 258.6,
+        "coverage_p90_m": 201.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.52537086504685,
+          55.925269650733675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z21_A01",
+        "zone_id": "Z21",
+        "zone_name": "Лихачёво — южная промзона",
+        "name": "рабочий въезд: Промышленный проезд",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.500118,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 87103.7,
+        "source_count": 18,
+        "res_sources": 0,
+        "work_sources": 18,
+        "work_buildings": 18,
+        "work_pois": 0,
+        "edge_id": "14250080725:253367369:0",
+        "edge_u": "14250080725",
+        "edge_v": "253367369",
+        "edge_key": "0",
+        "road_name": "Промышленный проезд",
+        "highway": "unclassified",
+        "mean_snap_m": 221.6,
+        "max_snap_m": 288.4,
+        "coverage_radius_m": 351.1,
+        "coverage_p90_m": 151.9,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50403850000001,
+          55.9231175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z21_A02",
+        "zone_id": "Z21",
+        "zone_name": "Лихачёво — южная промзона",
+        "name": "рабочий въезд: Лихачёвский проспект",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.187984,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 32740.5,
+        "source_count": 36,
+        "res_sources": 0,
+        "work_sources": 36,
+        "work_buildings": 36,
+        "work_pois": 0,
+        "edge_id": "5309971811:1306013066:0",
+        "edge_u": "5309971811",
+        "edge_v": "1306013066",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проспект",
+        "highway": "secondary",
+        "mean_snap_m": 115.1,
+        "max_snap_m": 245.2,
+        "coverage_radius_m": 297.2,
+        "coverage_p90_m": 214.3,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49316350177159,
+          55.9230179638276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z21_A03",
+        "zone_id": "Z21",
+        "zone_name": "Лихачёво — южная промзона",
+        "name": "рабочий въезд: Лихачёвский проезд",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.174091,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 30320.9,
+        "source_count": 15,
+        "res_sources": 0,
+        "work_sources": 15,
+        "work_buildings": 15,
+        "work_pois": 0,
+        "edge_id": "1748352920:5309971814:0",
+        "edge_u": "1748352920",
+        "edge_v": "5309971814",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проезд",
+        "highway": "secondary",
+        "mean_snap_m": 71.3,
+        "max_snap_m": 135.9,
+        "coverage_radius_m": 295.5,
+        "coverage_p90_m": 259.7,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.497255156182604,
+          55.91920365825357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z21_A04",
+        "zone_id": "Z21",
+        "zone_name": "Лихачёво — южная промзона",
+        "name": "рабочий въезд: Промышленный проезд",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.137807,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 24001.4,
+        "source_count": 16,
+        "res_sources": 0,
+        "work_sources": 16,
+        "work_buildings": 16,
+        "work_pois": 0,
+        "edge_id": "1306013066:1306013068:0",
+        "edge_u": "1306013066",
+        "edge_v": "1306013068",
+        "edge_key": "0",
+        "road_name": "Промышленный проезд",
+        "highway": "unclassified",
+        "mean_snap_m": 101.0,
+        "max_snap_m": 212.8,
+        "coverage_radius_m": 322.6,
+        "coverage_p90_m": 163.0,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50021081096984,
+          55.925622650114434
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z22_A01",
+        "zone_id": "Z22",
+        "zone_name": "Физтех-лицей — Лётная улица",
+        "name": "рабочий въезд: Лихачёвский проспект",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.501089,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 48196.4,
+        "source_count": 4,
+        "res_sources": 0,
+        "work_sources": 4,
+        "work_buildings": 4,
+        "work_pois": 0,
+        "edge_id": "4993602244:4993602237:0",
+        "edge_u": "4993602244",
+        "edge_v": "4993602237",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проспект",
+        "highway": "secondary",
+        "mean_snap_m": 65.9,
+        "max_snap_m": 78.0,
+        "coverage_radius_m": 306.0,
+        "coverage_p90_m": 259.5,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.493107372801965,
+          55.92940059396939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z22_A02",
+        "zone_id": "Z22",
+        "zone_name": "Физтех-лицей — Лётная улица",
+        "name": "рабочий въезд: Лётная улица",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.498911,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 47987.0,
+        "source_count": 7,
+        "res_sources": 0,
+        "work_sources": 7,
+        "work_buildings": 5,
+        "work_pois": 2,
+        "edge_id": "3055640459:4194436951:0",
+        "edge_u": "3055640459",
+        "edge_v": "4194436951",
+        "edge_key": "0",
+        "road_name": "Лётная улица",
+        "highway": "tertiary",
+        "mean_snap_m": 53.5,
+        "max_snap_m": 59.8,
+        "coverage_radius_m": 131.9,
+        "coverage_p90_m": 87.8,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50165070454547,
+          55.93022525915056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z23_A01",
+        "zone_id": "Z23",
+        "zone_name": "ЦАО — Новодачная",
+        "name": "смешанный доступ: Лихачёвский проезд",
+        "role": "mixed",
+        "departure_weight": 1.0,
+        "arrival_weight": 0.089143,
+        "res_weight_m2": 33388.2,
+        "work_weight_m2": 7187.4,
+        "source_count": 14,
+        "res_sources": 2,
+        "work_sources": 12,
+        "work_buildings": 11,
+        "work_pois": 1,
+        "edge_id": "4500974327:1327575055:0",
+        "edge_u": "4500974327",
+        "edge_v": "1327575055",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проезд",
+        "highway": "secondary",
+        "mean_snap_m": 112.3,
+        "max_snap_m": 178.9,
+        "coverage_radius_m": 405.0,
+        "coverage_p90_m": 281.1,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51656908850494,
+          55.921864799368535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z23_A02",
+        "zone_id": "Z23",
+        "zone_name": "ЦАО — Новодачная",
+        "name": "рабочий въезд: улица Жуковского",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.910857,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 73439.9,
+        "source_count": 17,
+        "res_sources": 0,
+        "work_sources": 17,
+        "work_buildings": 17,
+        "work_pois": 0,
+        "edge_id": "253368287:4753432032:0",
+        "edge_u": "253368287",
+        "edge_v": "4753432032",
+        "edge_key": "0",
+        "road_name": "улица Жуковского",
+        "highway": "unclassified",
+        "mean_snap_m": 54.1,
+        "max_snap_m": 182.4,
+        "coverage_radius_m": 376.1,
+        "coverage_p90_m": 376.1,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.5225369592057,
+          55.92600006265543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z24_A01",
+        "zone_id": "Z24",
+        "zone_name": "Промзона Жуковского — Промышленный проезд",
+        "name": "рабочий въезд: Лихачёвский проезд",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.586232,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 50395.0,
+        "source_count": 20,
+        "res_sources": 0,
+        "work_sources": 20,
+        "work_buildings": 20,
+        "work_pois": 0,
+        "edge_id": "1327575055:253367369:0",
+        "edge_u": "1327575055",
+        "edge_v": "253367369",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проезд",
+        "highway": "secondary",
+        "mean_snap_m": 76.0,
+        "max_snap_m": 116.5,
+        "coverage_radius_m": 262.3,
+        "coverage_p90_m": 239.9,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51322306815369,
+          55.92116633749634
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z24_A02",
+        "zone_id": "Z24",
+        "zone_name": "Промзона Жуковского — Промышленный проезд",
+        "name": "рабочий въезд: улица Жуковского",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.413768,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 35569.3,
+        "source_count": 30,
+        "res_sources": 0,
+        "work_sources": 30,
+        "work_buildings": 30,
+        "work_pois": 0,
+        "edge_id": "253368287:4753432032:0",
+        "edge_u": "253368287",
+        "edge_v": "4753432032",
+        "edge_key": "0",
+        "road_name": "улица Жуковского",
+        "highway": "unclassified",
+        "mean_snap_m": 81.1,
+        "max_snap_m": 171.6,
+        "coverage_radius_m": 287.7,
+        "coverage_p90_m": 253.8,
+        "status": "draft",
+        "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.508762100000006,
+          55.92235949999999
+        ]
+      }
+    }
+  ]
+}

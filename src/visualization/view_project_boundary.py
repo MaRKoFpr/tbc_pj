@@ -9,7 +9,7 @@ from pathlib import Path
 
 import networkx as nx
 
-GRAPH = Path(__file__).resolve().parents[2] / "data/osm/roads.graphml"
+GRAPH = Path(__file__).resolve().parents[2] / "data/osm/roads_review.graphml"
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_DIR = PROJECT_ROOT / "data" / "input"
@@ -43,7 +43,7 @@ body { margin: 0; height: 100dvh; display: flex; flex-direction: column; font: 1
 <header>
 <label><input id="boundary" type="checkbox" checked> Граница проекта</label>
 <label><input id="districts" type="checkbox" checked> Районы</label>
-<label><input id="district-nodes" type="checkbox" checked> Узлы районов</label>
+<label><input id="district-nodes" type="checkbox" checked> Точки доступа</label>
 <label><input id="points" type="checkbox" checked> Точки</label>
 <label><input id="flows" type="checkbox" checked> Потоки</label>
 </header>
@@ -85,13 +85,13 @@ if (typeof L === "undefined") {
         }
     });
     map.createPane("districtNodes").style.zIndex = 440;
-    const districtNodes = L.layerGroup(__DISTRICT_NODES__.map(({district, node, coordinates}) => {
+    const districtNodes = L.layerGroup(__DISTRICT_NODES__.map(({access, parent, node, coordinates}) => {
         const description = document.createElement("span");
-        description.textContent = district + " · узел выезда и въезда " + node;
+        description.textContent = access + " · зона " + parent + " · дорожный узел " + node;
         return L.circleMarker(coordinates, {
             pane: "districtNodes", radius: 7, color: "#fff", weight: 2,
             fillColor: "#245d9e", fillOpacity: 1
-        }).bindTooltip(district + " · узел района").bindPopup(description);
+        }).bindTooltip(access + " · " + parent).bindPopup(description);
     }));
     map.createPane("assignmentPoints").style.zIndex = 450;
     const assignmentPoints = __POINTS__;
@@ -228,9 +228,9 @@ def district_nodes():
     graph = nx.read_graphml(GRAPH, force_multigraph=True)
     zones = json.loads((PROCESSED_DIR / "model_input.json").read_text(encoding="utf-8"))["zones"]
     return [
-        {"district": district, "node": zone["departure"],
+        {"access": access, "parent": zone.get("parent_zone"), "node": zone["departure"],
          "coordinates": [float(graph.nodes[zone["departure"]][axis]) for axis in ("y", "x")]}
-        for district, zone in zones.items() if not zone.get("external")
+        for access, zone in zones.items() if not zone.get("external")
     ]
 
 
