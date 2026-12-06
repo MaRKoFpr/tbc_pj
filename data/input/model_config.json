@@ -3,7 +3,7 @@
     "motorway": 90, "motorway_link": 40, "trunk": 70, "trunk_link": 40,
     "primary": 60, "primary_link": 40, "secondary": 60, "secondary_link": 40,
     "tertiary": 40, "tertiary_link": 30, "unclassified": 30,
-    "residential": 30, "living_street": 20, "road": 30
+    "residential": 30, "living_street": 20, "service": 15, "road": 30
   },
   "speed_codes_kph": {"RU:urban": 60, "RU:rural": 90, "RU:living_street": 20, "walk": 5},
   "capacity_per_lane_vph": 1500,

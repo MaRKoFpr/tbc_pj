@@ -15,7 +15,8 @@ from pathlib import Path
 import networkx as nx
 
 from src.build_model_input import (
-    ROOT, bind_points, load_roads, road_parameters, split_gateways, validate,
+    ROOT, bind_points, expand_periods, load_roads, resolve_point_edges,
+    road_parameters, split_gateways, validate,
 )
 from src.model import Network, gravity, run
 from src.transport_demand.build_periods import build_periods
@@ -50,12 +51,25 @@ class ModelInputTests(unittest.TestCase):
         self.assertEqual(one_way["lanes_direction"], 2)
 
     def test_periods_are_current_and_balanced(self):
-        periods = build_periods()
+        zone_periods = build_periods()
+        periods = expand_periods(zone_periods, self.data["access_weights"])
+        self.assertEqual(len(self.data["access_weights"]), 57)
+        self.assertEqual(len({item["zone_id"] for item in self.data["access_weights"].values()}), 24)
         self.assertEqual(periods, self.data["periods"])
         self.assertEqual(periods, json.loads((ROOT / "data/processed/periods.json").read_text(encoding="utf-8")))
+        self.assertEqual(zone_periods, json.loads(
+            (ROOT / "data/processed/periods_zone_level.json").read_text(encoding="utf-8")))
         for demand in periods.values():
             self.assertTrue(math.isclose(sum(demand["departures"].values()),
                                          sum(demand["arrivals"].values()), rel_tol=1e-12))
+        for period in periods:
+            for parent in {item["zone_id"] for item in self.data["access_weights"].values()}:
+                children = [key for key, item in self.data["access_weights"].items()
+                            if item["zone_id"] == parent]
+                self.assertAlmostEqual(sum(periods[period]["departures"][key] for key in children),
+                                       zone_periods[period]["departures"][parent])
+                self.assertAlmostEqual(sum(periods[period]["arrivals"][key] for key in children),
+                                       zone_periods[period]["arrivals"][parent])
 
     def test_source_hashes_are_current(self):
         for relative, expected in self.data["metadata"]["source_sha256"].items():
@@ -63,28 +77,30 @@ class ModelInputTests(unittest.TestCase):
                              f"Пересоберите model_input.json после изменения {relative}")
 
     def test_all_bindings_have_correct_geometry_and_direction(self):
-        _, _, edges, geometries = load_roads(ROOT / "data/osm/roads.graphml", self.config)
+        _, _, edges, geometries = load_roads(ROOT / "data/osm/roads_review.graphml", self.config)
+        config = resolve_point_edges(ROOT / "data/input/points.csv", self.config, edges, geometries)
         points, report = bind_points(ROOT / "data/input/points.csv",
                                      ROOT / "data/osm/boundary.geojson",
-                                     self.config, edges, geometries)
+                                     config, edges, geometries)
         self.assertEqual(len(points), 30)
         self.assertEqual(len(report), 30)
         self.assertTrue(all(row["direction_cosine"] > 0.9 for row in report))
         # Обратная привязка P03 должна быть отклонена.
-        invalid = copy.deepcopy(self.config)
+        invalid = copy.deepcopy(config)
         invalid["point_edges"]["P03A"] = invalid["point_edges"]["P03B"]
         with self.assertRaises(ValueError):
             bind_points(ROOT / "data/input/points.csv", ROOT / "data/osm/boundary.geojson",
                         invalid, edges, geometries)
 
     def test_gate_splits_preserve_physical_routes(self):
-        _, _, edges, geometries = load_roads(ROOT / "data/osm/roads.graphml", self.config)
+        _, _, edges, geometries = load_roads(ROOT / "data/osm/roads_review.graphml", self.config)
+        config = resolve_point_edges(ROOT / "data/input/points.csv", self.config, edges, geometries)
         points, _ = bind_points(ROOT / "data/input/points.csv",
-                                 ROOT / "data/osm/boundary.geojson", self.config, edges, geometries)
+                                 ROOT / "data/osm/boundary.geojson", config, edges, geometries)
         before = nx.MultiDiGraph()
         before.add_weighted_edges_from((e["u"], e["v"], e["time_s"]) for e in edges)
         originals = {e["id"]: e.copy() for e in edges}
-        split_gateways(edges, geometries, points, self.config)
+        split_gateways(edges, geometries, points, config)
         self.assertEqual(len(edges), len(originals) + 6)
         after = nx.MultiDiGraph()
         after.add_weighted_edges_from((e["u"], e["v"], e["time_s"]) for e in edges)
@@ -102,7 +118,8 @@ class ModelInputTests(unittest.TestCase):
 
     def test_model_rejects_unbalanced_demand(self):
         invalid = copy.deepcopy(self.data)
-        invalid["periods"]["07:00"]["departures"]["Z01"] += 0.01
+        internal = next(key for key, zone in invalid["zones"].items() if not zone["external"])
+        invalid["periods"]["07:00"]["departures"][internal] += 0.01
         with self.assertRaises(ValueError):
             validate(invalid)
 
@@ -113,10 +130,14 @@ class ModelInputTests(unittest.TestCase):
         for period in ["07:00", "08:00"]:
             demand = self.data["periods"][period]
             matrix = gravity(zones, network.free_times(), demand["departures"], demand["arrivals"])
+            intrazonal = 0.0
             for i, origin in enumerate(zones.values()):
                 for j, destination in enumerate(zones.values()):
                     if i == j or (origin["external"] and destination["external"]):
                         self.assertEqual(matrix[i][j], 0)
+                    elif origin.get("parent_zone") == destination.get("parent_zone"):
+                        intrazonal += matrix[i][j]
+            self.assertGreater(intrazonal, 0)
             flows, gap, _ = network.equilibrium(matrix)
             self.assertLessEqual(gap, 1e-4)
             actual, expected = defaultdict(float), defaultdict(float)

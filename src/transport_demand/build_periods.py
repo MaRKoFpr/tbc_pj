@@ -126,7 +126,8 @@ def build_periods(stats_path=None, calibration_path=None):
 def main():
     periods = build_periods()
     PROCESSED_DIR.mkdir(exist_ok=True, parents=True)
-    (PROCESSED_DIR / "periods.json").write_text(
+    # periods.json is access-point-level and is written by build_model_input.
+    (PROCESSED_DIR / "periods_zone_level.json").write_text(
         json.dumps(periods, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )

@@ -1,0 +1,2228 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z01_A01",
+        "zone_id": "Z01",
+        "zone_name": "Водники — Речная и Корабельная",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.441146,
+        "arrival_weight": 0.72014,
+        "res_weight_m2": 41039.9,
+        "work_weight_m2": 9512.2,
+        "source_count": 25,
+        "res_sources": 10,
+        "work_sources": 15,
+        "work_buildings": 11,
+        "work_pois": 4,
+        "edge_id": "1233854946:1233857796:0",
+        "edge_u": "1233854946",
+        "edge_v": "1233857796",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 20.9,
+        "max_snap_m": 54.5,
+        "coverage_radius_m": 1025.3,
+        "coverage_p90_m": 150.8,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50197999960453,
+          55.95934875320024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z01_A02",
+        "zone_id": "Z01",
+        "zone_name": "Водники — Речная и Корабельная",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.558854,
+        "arrival_weight": 0.27986,
+        "res_weight_m2": 51990.3,
+        "work_weight_m2": 3696.6,
+        "source_count": 22,
+        "res_sources": 13,
+        "work_sources": 9,
+        "work_buildings": 9,
+        "work_pois": 0,
+        "edge_id": "1303497170:4735097883:0",
+        "edge_u": "1303497170",
+        "edge_v": "4735097883",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 15.9,
+        "max_snap_m": 57.0,
+        "coverage_radius_m": 234.4,
+        "coverage_p90_m": 152.5,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50544958616445,
+          55.96018298202655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z02_A01",
+        "zone_id": "Z02",
+        "zone_name": "Бригантина — Молодёжная улица",
+        "name": "смешанный доступ: Гранитный тупик",
+        "role": "mixed",
+        "departure_weight": 0.729733,
+        "arrival_weight": 0.843952,
+        "res_weight_m2": 114913.7,
+        "work_weight_m2": 5359.0,
+        "source_count": 36,
+        "res_sources": 20,
+        "work_sources": 16,
+        "work_buildings": 8,
+        "work_pois": 8,
+        "edge_id": "1301916000:1301916009:0",
+        "edge_u": "1301916000",
+        "edge_v": "1301916009",
+        "edge_key": "0",
+        "road_name": "Гранитный тупик",
+        "highway": "living_street",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 17.8,
+        "max_snap_m": 25.3,
+        "coverage_radius_m": 251.4,
+        "coverage_p90_m": 196.6,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.48864185480413,
+          55.944464545606145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z02_A02",
+        "zone_id": "Z02",
+        "zone_name": "Бригантина — Молодёжная улица",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.270267,
+        "arrival_weight": 0.156048,
+        "res_weight_m2": 42559.9,
+        "work_weight_m2": 990.9,
+        "source_count": 12,
+        "res_sources": 9,
+        "work_sources": 3,
+        "work_buildings": 1,
+        "work_pois": 2,
+        "edge_id": "1301903954:1301903955:1",
+        "edge_u": "1301903954",
+        "edge_v": "1301903955",
+        "edge_key": "1",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 19.5,
+        "max_snap_m": 30.6,
+        "coverage_radius_m": 173.3,
+        "coverage_p90_m": 165.3,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.48550872481851,
+          55.94549853768451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z03_A01",
+        "zone_id": "Z03",
+        "zone_name": "Лихачёво — набережная канала",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.42909,
+        "arrival_weight": 0.676839,
+        "res_weight_m2": 54664.7,
+        "work_weight_m2": 4712.5,
+        "source_count": 19,
+        "res_sources": 13,
+        "work_sources": 6,
+        "work_buildings": 1,
+        "work_pois": 5,
+        "edge_id": "1301944200:1301944205:0",
+        "edge_u": "1301944200",
+        "edge_v": "1301944205",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 22.8,
+        "max_snap_m": 27.8,
+        "coverage_radius_m": 221.6,
+        "coverage_p90_m": 116.2,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49128531144833,
+          55.93667923177385
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z03_A02",
+        "zone_id": "Z03",
+        "zone_name": "Лихачёво — набережная канала",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.444812,
+        "arrival_weight": 0.323161,
+        "res_weight_m2": 56667.7,
+        "work_weight_m2": 2250.0,
+        "source_count": 10,
+        "res_sources": 1,
+        "work_sources": 9,
+        "work_buildings": 0,
+        "work_pois": 9,
+        "edge_id": "1301944206:1301944227:0",
+        "edge_u": "1301944206",
+        "edge_v": "1301944227",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 18.1,
+        "max_snap_m": 21.0,
+        "coverage_radius_m": 112.7,
+        "coverage_p90_m": 95.3,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.48859609966705,
+          55.93728736675642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z03_A03",
+        "zone_id": "Z03",
+        "zone_name": "Лихачёво — набережная канала",
+        "name": "жилой выезд: service",
+        "role": "residential",
+        "departure_weight": 0.126098,
+        "arrival_weight": 0.0,
+        "res_weight_m2": 16064.5,
+        "work_weight_m2": 0.0,
+        "source_count": 29,
+        "res_sources": 29,
+        "work_sources": 0,
+        "work_buildings": 0,
+        "work_pois": 0,
+        "edge_id": "3226356181:3226356347:0",
+        "edge_u": "3226356181",
+        "edge_v": "3226356347",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 15.8,
+        "max_snap_m": 72.8,
+        "coverage_radius_m": 1538.1,
+        "coverage_p90_m": 332.9,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4918461,
+          55.932680999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z04_A01",
+        "zone_id": "Z04",
+        "zone_name": "Лихачи — Парковая и Заводская",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.070611,
+        "arrival_weight": 0.652147,
+        "res_weight_m2": 34725.9,
+        "work_weight_m2": 12619.1,
+        "source_count": 15,
+        "res_sources": 5,
+        "work_sources": 10,
+        "work_buildings": 3,
+        "work_pois": 7,
+        "edge_id": "1301896987:1301896990:0",
+        "edge_u": "1301896987",
+        "edge_v": "1301896990",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 45.0,
+        "max_snap_m": 80.4,
+        "coverage_radius_m": 186.8,
+        "coverage_p90_m": 154.3,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4886147,
+          55.95013939999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z04_A02",
+        "zone_id": "Z04",
+        "zone_name": "Лихачи — Парковая и Заводская",
+        "name": "смешанный доступ: unclassified",
+        "role": "mixed",
+        "departure_weight": 0.009467,
+        "arrival_weight": 0.071712,
+        "res_weight_m2": 4655.6,
+        "work_weight_m2": 1387.6,
+        "source_count": 3,
+        "res_sources": 2,
+        "work_sources": 1,
+        "work_buildings": 1,
+        "work_pois": 0,
+        "edge_id": "1301867101:1301897003:0",
+        "edge_u": "1301867101",
+        "edge_v": "1301897003",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "unclassified",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 107.1,
+        "max_snap_m": 113.9,
+        "coverage_radius_m": 4.3,
+        "coverage_p90_m": 4.3,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4864223,
+          55.95491139999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z04_A03",
+        "zone_id": "Z04",
+        "zone_name": "Лихачи — Парковая и Заводская",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.755765,
+        "arrival_weight": 0.206717,
+        "res_weight_m2": 371677.3,
+        "work_weight_m2": 4000.0,
+        "source_count": 29,
+        "res_sources": 13,
+        "work_sources": 16,
+        "work_buildings": 0,
+        "work_pois": 16,
+        "edge_id": "11296053248:11296053250:0",
+        "edge_u": "11296053248",
+        "edge_v": "11296053250",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 31.4,
+        "max_snap_m": 177.4,
+        "coverage_radius_m": 164.6,
+        "coverage_p90_m": 135.0,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4847728,
+          55.950606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z04_A04",
+        "zone_id": "Z04",
+        "zone_name": "Лихачи — Парковая и Заводская",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.164157,
+        "arrival_weight": 0.069424,
+        "res_weight_m2": 80730.5,
+        "work_weight_m2": 1343.4,
+        "source_count": 13,
+        "res_sources": 9,
+        "work_sources": 4,
+        "work_buildings": 1,
+        "work_pois": 3,
+        "edge_id": "1301897011:1301897024:0",
+        "edge_u": "1301897011",
+        "edge_v": "1301897024",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 17.2,
+        "max_snap_m": 69.9,
+        "coverage_radius_m": 157.9,
+        "coverage_p90_m": 140.0,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4896314,
+          55.9528516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z05_A01",
+        "zone_id": "Z05",
+        "zone_name": "Котово — станция Водники",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.251139,
+        "arrival_weight": 0.843276,
+        "res_weight_m2": 10375.0,
+        "work_weight_m2": 2657.9,
+        "source_count": 21,
+        "res_sources": 17,
+        "work_sources": 4,
+        "work_buildings": 3,
+        "work_pois": 1,
+        "edge_id": "11331824958:11331824960:0",
+        "edge_u": "11331824958",
+        "edge_v": "11331824960",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 18.7,
+        "max_snap_m": 31.2,
+        "coverage_radius_m": 239.7,
+        "coverage_p90_m": 185.1,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50482594960525,
+          55.948504262511925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z05_A02",
+        "zone_id": "Z05",
+        "zone_name": "Котово — станция Водники",
+        "name": "смешанный доступ: 1-я Станционная улица",
+        "role": "mixed",
+        "departure_weight": 0.149534,
+        "arrival_weight": 0.005984,
+        "res_weight_m2": 6177.5,
+        "work_weight_m2": 18.9,
+        "source_count": 19,
+        "res_sources": 18,
+        "work_sources": 1,
+        "work_buildings": 1,
+        "work_pois": 0,
+        "edge_id": "1233852275:1233858615:0",
+        "edge_u": "1233852275",
+        "edge_v": "1233858615",
+        "edge_key": "0",
+        "road_name": "1-я Станционная улица",
+        "highway": "residential",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 31.6,
+        "max_snap_m": 73.6,
+        "coverage_radius_m": 318.4,
+        "coverage_p90_m": 311.3,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.509809077110425,
+          55.95337751268462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z05_A03",
+        "zone_id": "Z05",
+        "zone_name": "Котово — станция Водники",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.599327,
+        "arrival_weight": 0.15074,
+        "res_weight_m2": 24759.3,
+        "work_weight_m2": 475.1,
+        "source_count": 82,
+        "res_sources": 81,
+        "work_sources": 1,
+        "work_buildings": 1,
+        "work_pois": 0,
+        "edge_id": "1301845295:1301845314:0",
+        "edge_u": "1301845295",
+        "edge_v": "1301845314",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 23.6,
+        "max_snap_m": 56.4,
+        "coverage_radius_m": 314.0,
+        "coverage_p90_m": 220.3,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50392868987566,
+          55.950105665258604
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z06_A01",
+        "zone_id": "Z06",
+        "zone_name": "Парк культуры — Лаврентьева",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.821,
+        "arrival_weight": 0.561205,
+        "res_weight_m2": 103632.8,
+        "work_weight_m2": 19678.4,
+        "source_count": 33,
+        "res_sources": 9,
+        "work_sources": 24,
+        "work_buildings": 8,
+        "work_pois": 16,
+        "edge_id": "1658844166:464780791:0",
+        "edge_u": "1658844166",
+        "edge_v": "464780791",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 22.6,
+        "max_snap_m": 50.2,
+        "coverage_radius_m": 620.2,
+        "coverage_p90_m": 445.0,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50104544351238,
+          55.94686353395296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z06_A02",
+        "zone_id": "Z06",
+        "zone_name": "Парк культуры — Лаврентьева",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.179,
+        "arrival_weight": 0.438795,
+        "res_weight_m2": 22594.8,
+        "work_weight_m2": 15386.1,
+        "source_count": 7,
+        "res_sources": 1,
+        "work_sources": 6,
+        "work_buildings": 4,
+        "work_pois": 2,
+        "edge_id": "5223906076:5251254580:0",
+        "edge_u": "5223906076",
+        "edge_v": "5251254580",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 21.5,
+        "max_snap_m": 35.1,
+        "coverage_radius_m": 333.4,
+        "coverage_p90_m": 235.3,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50537518293996,
+          55.94705026938397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z07_A01",
+        "zone_id": "Z07",
+        "zone_name": "Новый бульвар — Ракетостроителей",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.41258,
+        "arrival_weight": 0.409919,
+        "res_weight_m2": 582709.0,
+        "work_weight_m2": 91384.4,
+        "source_count": 89,
+        "res_sources": 18,
+        "work_sources": 71,
+        "work_buildings": 6,
+        "work_pois": 65,
+        "edge_id": "5199550901:5199550910:1",
+        "edge_u": "5199550901",
+        "edge_v": "5199550910",
+        "edge_key": "1",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 35.6,
+        "max_snap_m": 81.8,
+        "coverage_radius_m": 383.9,
+        "coverage_p90_m": 321.2,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.5075263866238,
+          55.93569058347402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z07_A02",
+        "zone_id": "Z07",
+        "zone_name": "Новый бульвар — Ракетостроителей",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.27218,
+        "arrival_weight": 0.219471,
+        "res_weight_m2": 384414.2,
+        "work_weight_m2": 48927.1,
+        "source_count": 58,
+        "res_sources": 14,
+        "work_sources": 44,
+        "work_buildings": 8,
+        "work_pois": 36,
+        "edge_id": "11948944988:11948945034:0",
+        "edge_u": "11948944988",
+        "edge_v": "11948945034",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 26.0,
+        "max_snap_m": 67.6,
+        "coverage_radius_m": 342.8,
+        "coverage_p90_m": 316.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4984262,
+          55.9365256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z07_A03",
+        "zone_id": "Z07",
+        "zone_name": "Новый бульвар — Ракетостроителей",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.31524,
+        "arrival_weight": 0.37061,
+        "res_weight_m2": 445229.7,
+        "work_weight_m2": 82620.9,
+        "source_count": 114,
+        "res_sources": 17,
+        "work_sources": 97,
+        "work_buildings": 7,
+        "work_pois": 90,
+        "edge_id": "11943137780:11943137791:0",
+        "edge_u": "11943137780",
+        "edge_v": "11943137791",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 21.3,
+        "max_snap_m": 43.5,
+        "coverage_radius_m": 387.8,
+        "coverage_p90_m": 262.6,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.496755,
+          55.9329544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z08_A01",
+        "zone_id": "Z08",
+        "zone_name": "ДНПП — ДКБА и стадион Салют",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.223706,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 60592.5,
+        "source_count": 14,
+        "res_sources": 0,
+        "work_sources": 14,
+        "work_buildings": 14,
+        "work_pois": 0,
+        "edge_id": "9092658767:9092658768:0",
+        "edge_u": "9092658767",
+        "edge_v": "9092658768",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 46.5,
+        "max_snap_m": 126.3,
+        "coverage_radius_m": 475.7,
+        "coverage_p90_m": 474.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50511924609044,
+          55.924514121300916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z08_A02",
+        "zone_id": "Z08",
+        "zone_name": "ДНПП — ДКБА и стадион Салют",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.209845,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 56838.3,
+        "source_count": 34,
+        "res_sources": 0,
+        "work_sources": 34,
+        "work_buildings": 34,
+        "work_pois": 0,
+        "edge_id": "3055640486:3055640491:0",
+        "edge_u": "3055640486",
+        "edge_v": "3055640491",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 57.4,
+        "max_snap_m": 195.3,
+        "coverage_radius_m": 430.2,
+        "coverage_p90_m": 388.6,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4967042,
+          55.9282683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z08_A03",
+        "zone_id": "Z08",
+        "zone_name": "ДНПП — ДКБА и стадион Салют",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.566449,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 153427.4,
+        "source_count": 54,
+        "res_sources": 0,
+        "work_sources": 54,
+        "work_buildings": 54,
+        "work_pois": 0,
+        "edge_id": "1328305592:1328305674:0",
+        "edge_u": "1328305592",
+        "edge_v": "1328305674",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 63.7,
+        "max_snap_m": 158.2,
+        "coverage_radius_m": 771.0,
+        "coverage_p90_m": 347.6,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.510059000000005,
+          55.92958089999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z09_A01",
+        "zone_id": "Z09",
+        "zone_name": "Центральная больница — Октябрьская",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.549308,
+        "arrival_weight": 0.374773,
+        "res_weight_m2": 145540.0,
+        "work_weight_m2": 22632.2,
+        "source_count": 66,
+        "res_sources": 37,
+        "work_sources": 29,
+        "work_buildings": 8,
+        "work_pois": 21,
+        "edge_id": "4415741763:4415741765:0",
+        "edge_u": "4415741763",
+        "edge_v": "4415741765",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 21.1,
+        "max_snap_m": 39.3,
+        "coverage_radius_m": 390.4,
+        "coverage_p90_m": 293.0,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.5112474,
+          55.9443537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z09_A02",
+        "zone_id": "Z09",
+        "zone_name": "Центральная больница — Октябрьская",
+        "name": "смешанный доступ: Октябрьская улица",
+        "role": "mixed",
+        "departure_weight": 0.450692,
+        "arrival_weight": 0.625227,
+        "res_weight_m2": 119411.6,
+        "work_weight_m2": 37756.9,
+        "source_count": 75,
+        "res_sources": 30,
+        "work_sources": 45,
+        "work_buildings": 16,
+        "work_pois": 29,
+        "edge_id": "1296590576:1296590609:0",
+        "edge_u": "1296590576",
+        "edge_v": "1296590609",
+        "edge_key": "0",
+        "road_name": "Октябрьская улица",
+        "highway": "tertiary",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 22.3,
+        "max_snap_m": 34.2,
+        "coverage_radius_m": 324.8,
+        "coverage_p90_m": 239.4,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.513781781280755,
+          55.9411480296803
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z10_A01",
+        "zone_id": "Z10",
+        "zone_name": "МФТИ — основной кампус",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.832839,
+        "arrival_weight": 0.6291,
+        "res_weight_m2": 75801.7,
+        "work_weight_m2": 82638.8,
+        "source_count": 24,
+        "res_sources": 9,
+        "work_sources": 15,
+        "work_buildings": 13,
+        "work_pois": 2,
+        "edge_id": "1096711309:1272248627:0",
+        "edge_u": "1096711309",
+        "edge_v": "1272248627",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 35.7,
+        "max_snap_m": 107.3,
+        "coverage_radius_m": 289.3,
+        "coverage_p90_m": 197.5,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.52233930297408,
+          55.93005811582275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z10_A02",
+        "zone_id": "Z10",
+        "zone_name": "МФТИ — основной кампус",
+        "name": "смешанный доступ: Научный переулок",
+        "role": "mixed",
+        "departure_weight": 0.167161,
+        "arrival_weight": 0.3709,
+        "res_weight_m2": 15214.3,
+        "work_weight_m2": 48721.6,
+        "source_count": 18,
+        "res_sources": 1,
+        "work_sources": 17,
+        "work_buildings": 16,
+        "work_pois": 1,
+        "edge_id": "11830400618:11832995379:0",
+        "edge_u": "11830400618",
+        "edge_v": "11832995379",
+        "edge_key": "0",
+        "road_name": "Научный переулок",
+        "highway": "unclassified",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 55.5,
+        "max_snap_m": 116.2,
+        "coverage_radius_m": 395.5,
+        "coverage_p90_m": 395.5,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51930410778367,
+          55.92782171032334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z11_A01",
+        "zone_id": "Z11",
+        "zone_name": "Пацаева — Сельхозшкола",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.514086,
+        "arrival_weight": 0.673853,
+        "res_weight_m2": 121616.2,
+        "work_weight_m2": 11392.4,
+        "source_count": 39,
+        "res_sources": 9,
+        "work_sources": 30,
+        "work_buildings": 13,
+        "work_pois": 17,
+        "edge_id": "1251118238:1251118345:0",
+        "edge_u": "1251118238",
+        "edge_v": "1251118345",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 16.7,
+        "max_snap_m": 26.4,
+        "coverage_radius_m": 430.2,
+        "coverage_p90_m": 379.8,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49362122517425,
+          55.949959907102155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z11_A02",
+        "zone_id": "Z11",
+        "zone_name": "Пацаева — Сельхозшкола",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.485914,
+        "arrival_weight": 0.326147,
+        "res_weight_m2": 114951.4,
+        "work_weight_m2": 5514.0,
+        "source_count": 18,
+        "res_sources": 6,
+        "work_sources": 12,
+        "work_buildings": 2,
+        "work_pois": 10,
+        "edge_id": "11946055153:11946055154:0",
+        "edge_u": "11946055153",
+        "edge_v": "11946055154",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 17.1,
+        "max_snap_m": 29.4,
+        "coverage_radius_m": 249.7,
+        "coverage_p90_m": 249.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4935551,
+          55.952068999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z12_A01",
+        "zone_id": "Z12",
+        "zone_name": "Мысово — усадьба и парк",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.19294,
+        "arrival_weight": 0.50422,
+        "res_weight_m2": 2118.0,
+        "work_weight_m2": 7273.1,
+        "source_count": 7,
+        "res_sources": 4,
+        "work_sources": 3,
+        "work_buildings": 3,
+        "work_pois": 0,
+        "edge_id": "4114401004:6566676141:0",
+        "edge_u": "4114401004",
+        "edge_v": "6566676141",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 28.6,
+        "max_snap_m": 39.7,
+        "coverage_radius_m": 187.0,
+        "coverage_p90_m": 179.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49422238567332,
+          55.95376464480311
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z12_A02",
+        "zone_id": "Z12",
+        "zone_name": "Мысово — усадьба и парк",
+        "name": "смешанный доступ: Парковая улица",
+        "role": "mixed",
+        "departure_weight": 0.065242,
+        "arrival_weight": 0.159128,
+        "res_weight_m2": 716.2,
+        "work_weight_m2": 2295.3,
+        "source_count": 5,
+        "res_sources": 2,
+        "work_sources": 3,
+        "work_buildings": 1,
+        "work_pois": 2,
+        "edge_id": "1233858615:778357295:0",
+        "edge_u": "1233858615",
+        "edge_v": "778357295",
+        "edge_key": "0",
+        "road_name": "Парковая улица",
+        "highway": "residential",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 20.1,
+        "max_snap_m": 43.5,
+        "coverage_radius_m": 248.7,
+        "coverage_p90_m": 248.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.5098599948878,
+          55.95423586206618
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z12_A03",
+        "zone_id": "Z12",
+        "zone_name": "Мысово — усадьба и парк",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.336652,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 4856.1,
+        "source_count": 6,
+        "res_sources": 0,
+        "work_sources": 6,
+        "work_buildings": 5,
+        "work_pois": 1,
+        "edge_id": "1666839278:243326466:0",
+        "edge_u": "1666839278",
+        "edge_v": "243326466",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 26.0,
+        "max_snap_m": 39.3,
+        "coverage_radius_m": 245.7,
+        "coverage_p90_m": 245.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50324918879958,
+          55.951374991370976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z12_A04",
+        "zone_id": "Z12",
+        "zone_name": "Мысово — усадьба и парк",
+        "name": "жилой выезд: service",
+        "role": "residential",
+        "departure_weight": 0.741818,
+        "arrival_weight": 0.0,
+        "res_weight_m2": 8143.2,
+        "work_weight_m2": 0.0,
+        "source_count": 28,
+        "res_sources": 28,
+        "work_sources": 0,
+        "work_buildings": 0,
+        "work_pois": 0,
+        "edge_id": "1512392016:6566676092:0",
+        "edge_u": "1512392016",
+        "edge_v": "6566676092",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 32.3,
+        "max_snap_m": 63.9,
+        "coverage_radius_m": 196.3,
+        "coverage_p90_m": 153.2,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.500398065167055,
+          55.95201766556017
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z13_A01",
+        "zone_id": "Z13",
+        "zone_name": "Гранитный — Физтех-колледж",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.422687,
+        "arrival_weight": 0.352345,
+        "res_weight_m2": 141718.1,
+        "work_weight_m2": 10318.6,
+        "source_count": 45,
+        "res_sources": 21,
+        "work_sources": 24,
+        "work_buildings": 4,
+        "work_pois": 20,
+        "edge_id": "1301898796:1301898819:0",
+        "edge_u": "1301898796",
+        "edge_v": "1301898819",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 19.5,
+        "max_snap_m": 27.7,
+        "coverage_radius_m": 285.2,
+        "coverage_p90_m": 213.4,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.487360925058255,
+          55.94690793116616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z13_A02",
+        "zone_id": "Z13",
+        "zone_name": "Гранитный — Физтех-колледж",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.577313,
+        "arrival_weight": 0.647655,
+        "res_weight_m2": 193561.1,
+        "work_weight_m2": 18966.8,
+        "source_count": 66,
+        "res_sources": 14,
+        "work_sources": 52,
+        "work_buildings": 5,
+        "work_pois": 47,
+        "edge_id": "9048147423:9364549315:0",
+        "edge_u": "9048147423",
+        "edge_v": "9364549315",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 20.5,
+        "max_snap_m": 63.1,
+        "coverage_radius_m": 219.0,
+        "coverage_p90_m": 163.8,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4837638539163,
+          55.94769160501424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z14_A01",
+        "zone_id": "Z14",
+        "zone_name": "Молодёжная — гимназия №13",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.482851,
+        "arrival_weight": 0.768035,
+        "res_weight_m2": 109311.8,
+        "work_weight_m2": 19841.6,
+        "source_count": 18,
+        "res_sources": 8,
+        "work_sources": 10,
+        "work_buildings": 3,
+        "work_pois": 7,
+        "edge_id": "1301929899:1301929906:0",
+        "edge_u": "1301929899",
+        "edge_v": "1301929906",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 39.4,
+        "max_snap_m": 99.5,
+        "coverage_radius_m": 242.0,
+        "coverage_p90_m": 160.2,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4882083,
+          55.94145559999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z14_A02",
+        "zone_id": "Z14",
+        "zone_name": "Молодёжная — гимназия №13",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.517149,
+        "arrival_weight": 0.231965,
+        "res_weight_m2": 117076.3,
+        "work_weight_m2": 5992.6,
+        "source_count": 31,
+        "res_sources": 10,
+        "work_sources": 21,
+        "work_buildings": 5,
+        "work_pois": 16,
+        "edge_id": "12817100901:1301938036:0",
+        "edge_u": "12817100901",
+        "edge_v": "1301938036",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 19.3,
+        "max_snap_m": 29.1,
+        "coverage_radius_m": 247.8,
+        "coverage_p90_m": 215.9,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4905076893688,
+          55.94001651906526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z15_A01",
+        "zone_id": "Z15",
+        "zone_name": "Центральный — Спортивная и Железнякова",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.547136,
+        "arrival_weight": 0.508035,
+        "res_weight_m2": 325974.9,
+        "work_weight_m2": 32180.2,
+        "source_count": 106,
+        "res_sources": 23,
+        "work_sources": 83,
+        "work_buildings": 8,
+        "work_pois": 75,
+        "edge_id": "1660086793:4310148457:0",
+        "edge_u": "1660086793",
+        "edge_v": "4310148457",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 21.4,
+        "max_snap_m": 50.0,
+        "coverage_radius_m": 373.7,
+        "coverage_p90_m": 310.2,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4960015,
+          55.9414015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z15_A02",
+        "zone_id": "Z15",
+        "zone_name": "Центральный — Спортивная и Железнякова",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.452864,
+        "arrival_weight": 0.491965,
+        "res_weight_m2": 269808.7,
+        "work_weight_m2": 31162.3,
+        "source_count": 89,
+        "res_sources": 23,
+        "work_sources": 66,
+        "work_buildings": 18,
+        "work_pois": 48,
+        "edge_id": "1274192201:1274192202:0",
+        "edge_u": "1274192201",
+        "edge_v": "1274192202",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 21.8,
+        "max_snap_m": 52.3,
+        "coverage_radius_m": 391.1,
+        "coverage_p90_m": 266.8,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4959515,
+          55.94676959999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z16_A01",
+        "zone_id": "Z16",
+        "zone_name": "Лаврентьева — детская поликлиника",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.758257,
+        "arrival_weight": 0.724669,
+        "res_weight_m2": 252562.2,
+        "work_weight_m2": 27277.4,
+        "source_count": 60,
+        "res_sources": 12,
+        "work_sources": 48,
+        "work_buildings": 3,
+        "work_pois": 45,
+        "edge_id": "6855544762:6855544765:1",
+        "edge_u": "6855544762",
+        "edge_v": "6855544765",
+        "edge_key": "1",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 18.1,
+        "max_snap_m": 28.3,
+        "coverage_radius_m": 253.8,
+        "coverage_p90_m": 193.4,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50741600820077,
+          55.939816256366356
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z16_A02",
+        "zone_id": "Z16",
+        "zone_name": "Лаврентьева — детская поликлиника",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.241743,
+        "arrival_weight": 0.275331,
+        "res_weight_m2": 80520.3,
+        "work_weight_m2": 10363.8,
+        "source_count": 48,
+        "res_sources": 16,
+        "work_sources": 32,
+        "work_buildings": 1,
+        "work_pois": 31,
+        "edge_id": "1139465969:1139466001:0",
+        "edge_u": "1139465969",
+        "edge_v": "1139466001",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 18.7,
+        "max_snap_m": 56.4,
+        "coverage_radius_m": 251.5,
+        "coverage_p90_m": 185.8,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.506409309922866,
+          55.94292371191458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z17_A01",
+        "zone_id": "Z17",
+        "zone_name": "Спортивная — Новый бульвар",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.500672,
+        "arrival_weight": 0.604157,
+        "res_weight_m2": 20276.5,
+        "work_weight_m2": 1990.6,
+        "source_count": 12,
+        "res_sources": 9,
+        "work_sources": 3,
+        "work_buildings": 3,
+        "work_pois": 0,
+        "edge_id": "11956348637:11956348642:0",
+        "edge_u": "11956348637",
+        "edge_v": "11956348642",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 46.6,
+        "max_snap_m": 118.7,
+        "coverage_radius_m": 217.4,
+        "coverage_p90_m": 158.8,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4993675,
+          55.94098079999997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z17_A02",
+        "zone_id": "Z17",
+        "zone_name": "Спортивная — Новый бульвар",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.499328,
+        "arrival_weight": 0.395843,
+        "res_weight_m2": 20222.1,
+        "work_weight_m2": 1304.2,
+        "source_count": 19,
+        "res_sources": 16,
+        "work_sources": 3,
+        "work_buildings": 2,
+        "work_pois": 1,
+        "edge_id": "1809616765:1809616771:0",
+        "edge_u": "1809616765",
+        "edge_v": "1809616771",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 35.2,
+        "max_snap_m": 103.4,
+        "coverage_radius_m": 313.2,
+        "coverage_p90_m": 193.6,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50304232853701,
+          55.940709857581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z18_A01",
+        "zone_id": "Z18",
+        "zone_name": "МЦД Водники — школа №9",
+        "name": "смешанный доступ: living_street",
+        "role": "mixed",
+        "departure_weight": 0.441609,
+        "arrival_weight": 0.855149,
+        "res_weight_m2": 76039.1,
+        "work_weight_m2": 28704.1,
+        "source_count": 22,
+        "res_sources": 11,
+        "work_sources": 11,
+        "work_buildings": 7,
+        "work_pois": 4,
+        "edge_id": "366185467:366186174:0",
+        "edge_u": "366185467",
+        "edge_v": "366186174",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "living_street",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 44.5,
+        "max_snap_m": 80.9,
+        "coverage_radius_m": 289.7,
+        "coverage_p90_m": 202.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.511281746642354,
+          55.94804678380066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z18_A02",
+        "zone_id": "Z18",
+        "zone_name": "МЦД Водники — школа №9",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.558391,
+        "arrival_weight": 0.144851,
+        "res_weight_m2": 96147.3,
+        "work_weight_m2": 4862.1,
+        "source_count": 28,
+        "res_sources": 8,
+        "work_sources": 20,
+        "work_buildings": 5,
+        "work_pois": 15,
+        "edge_id": "366186171:623068784:0",
+        "edge_u": "366186171",
+        "edge_v": "623068784",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 19.4,
+        "max_snap_m": 27.9,
+        "coverage_radius_m": 186.3,
+        "coverage_p90_m": 186.3,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51138119610635,
+          55.949601027502254
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z19_A01",
+        "zone_id": "Z19",
+        "zone_name": "Старый город — Первомайская и Циолковского",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.331448,
+        "arrival_weight": 0.353892,
+        "res_weight_m2": 122654.9,
+        "work_weight_m2": 32706.5,
+        "source_count": 74,
+        "res_sources": 26,
+        "work_sources": 48,
+        "work_buildings": 17,
+        "work_pois": 31,
+        "edge_id": "1300577871:1300577876:0",
+        "edge_u": "1300577871",
+        "edge_v": "1300577876",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 21.6,
+        "max_snap_m": 57.5,
+        "coverage_radius_m": 360.1,
+        "coverage_p90_m": 265.9,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.516712563945084,
+          55.93444073093891
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z19_A02",
+        "zone_id": "Z19",
+        "zone_name": "Старый город — Первомайская и Циолковского",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.391057,
+        "arrival_weight": 0.417535,
+        "res_weight_m2": 144714.1,
+        "work_weight_m2": 38588.3,
+        "source_count": 149,
+        "res_sources": 41,
+        "work_sources": 108,
+        "work_buildings": 38,
+        "work_pois": 70,
+        "edge_id": "1298213062:1304689544:0",
+        "edge_u": "1298213062",
+        "edge_v": "1304689544",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 18.4,
+        "max_snap_m": 59.4,
+        "coverage_radius_m": 360.1,
+        "coverage_p90_m": 285.2,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51602777996173,
+          55.9387749158226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z19_A03",
+        "zone_id": "Z19",
+        "zone_name": "Старый город — Первомайская и Циолковского",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 0.277495,
+        "arrival_weight": 0.228573,
+        "res_weight_m2": 102689.2,
+        "work_weight_m2": 21124.6,
+        "source_count": 50,
+        "res_sources": 16,
+        "work_sources": 34,
+        "work_buildings": 4,
+        "work_pois": 30,
+        "edge_id": "1252309350:1269589593:0",
+        "edge_u": "1252309350",
+        "edge_v": "1269589593",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 22.6,
+        "max_snap_m": 45.3,
+        "coverage_radius_m": 328.6,
+        "coverage_p90_m": 215.1,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.519815136338714,
+          55.931827791708024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z20_A01",
+        "zone_id": "Z20",
+        "zone_name": "Новодачная — МЦД и жилой квартал",
+        "name": "смешанный доступ: улица Менделеева",
+        "role": "mixed",
+        "departure_weight": 1.0,
+        "arrival_weight": 1.0,
+        "res_weight_m2": 12223.6,
+        "work_weight_m2": 1659.4,
+        "source_count": 48,
+        "res_sources": 44,
+        "work_sources": 4,
+        "work_buildings": 2,
+        "work_pois": 2,
+        "edge_id": "663685188:900810056:0",
+        "edge_u": "663685188",
+        "edge_v": "900810056",
+        "edge_key": "0",
+        "road_name": "улица Менделеева",
+        "highway": "living_street",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 18.1,
+        "max_snap_m": 39.5,
+        "coverage_radius_m": 206.9,
+        "coverage_p90_m": 197.1,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.52579211331121,
+          55.92443983629521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z21_A01",
+        "zone_id": "Z21",
+        "zone_name": "Лихачёво — южная промзона",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.135798,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 23651.5,
+        "source_count": 17,
+        "res_sources": 0,
+        "work_sources": 17,
+        "work_buildings": 17,
+        "work_pois": 0,
+        "edge_id": "1814603869:5334451059:0",
+        "edge_u": "1814603869",
+        "edge_v": "5334451059",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 32.5,
+        "max_snap_m": 97.9,
+        "coverage_radius_m": 246.9,
+        "coverage_p90_m": 219.9,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49544423473695,
+          55.91950114997879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z21_A02",
+        "zone_id": "Z21",
+        "zone_name": "Лихачёво — южная промзона",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.632264,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 110119.1,
+        "source_count": 28,
+        "res_sources": 0,
+        "work_sources": 28,
+        "work_buildings": 28,
+        "work_pois": 0,
+        "edge_id": "14250080736:5334451023:0",
+        "edge_u": "14250080736",
+        "edge_v": "5334451023",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 61.3,
+        "max_snap_m": 146.8,
+        "coverage_radius_m": 401.2,
+        "coverage_p90_m": 233.6,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50223351700704,
+          55.92167263174548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z21_A03",
+        "zone_id": "Z21",
+        "zone_name": "Лихачёво — южная промзона",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.231938,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 40395.9,
+        "source_count": 40,
+        "res_sources": 0,
+        "work_sources": 40,
+        "work_buildings": 40,
+        "work_pois": 0,
+        "edge_id": "5309814465:5309814466:0",
+        "edge_u": "5309814465",
+        "edge_v": "5309814466",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 49.1,
+        "max_snap_m": 123.8,
+        "coverage_radius_m": 418.8,
+        "coverage_p90_m": 418.8,
+        "status": "manual",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.4939454,
+          55.9242883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z22_A01",
+        "zone_id": "Z22",
+        "zone_name": "Физтех-лицей — Лётная улица",
+        "name": "рабочий въезд: Лётная улица",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.753354,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 72460.2,
+        "source_count": 10,
+        "res_sources": 0,
+        "work_sources": 10,
+        "work_buildings": 8,
+        "work_pois": 2,
+        "edge_id": "1798355910:4117424272:0",
+        "edge_u": "1798355910",
+        "edge_v": "4117424272",
+        "edge_key": "0",
+        "road_name": "Лётная улица",
+        "highway": "tertiary",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 42.6,
+        "max_snap_m": 58.2,
+        "coverage_radius_m": 239.4,
+        "coverage_p90_m": 217.7,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.5000741011726,
+          55.92986483087538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z22_A02",
+        "zone_id": "Z22",
+        "zone_name": "Физтех-лицей — Лётная улица",
+        "name": "рабочий въезд: Лихачёвский проспект",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.246646,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 23723.3,
+        "source_count": 1,
+        "res_sources": 0,
+        "work_sources": 1,
+        "work_buildings": 1,
+        "work_pois": 0,
+        "edge_id": "4993602244:4993602237:0",
+        "edge_u": "4993602244",
+        "edge_v": "4993602237",
+        "edge_key": "0",
+        "road_name": "Лихачёвский проспект",
+        "highway": "secondary",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 64.0,
+        "max_snap_m": 64.0,
+        "coverage_radius_m": 0.0,
+        "coverage_p90_m": 0.0,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.49310737280196,
+          55.929400593969376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z23_A01",
+        "zone_id": "Z23",
+        "zone_name": "ЦАО — Новодачная",
+        "name": "смешанный доступ: service",
+        "role": "mixed",
+        "departure_weight": 1.0,
+        "arrival_weight": 0.115947,
+        "res_weight_m2": 33388.2,
+        "work_weight_m2": 9348.5,
+        "source_count": 16,
+        "res_sources": 2,
+        "work_sources": 14,
+        "work_buildings": 13,
+        "work_pois": 1,
+        "edge_id": "10736957669:1306000905:0",
+        "edge_u": "10736957669",
+        "edge_v": "1306000905",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 75.6,
+        "max_snap_m": 147.9,
+        "coverage_radius_m": 385.3,
+        "coverage_p90_m": 169.2,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51571440000001,
+          55.921892699999994
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z23_A02",
+        "zone_id": "Z23",
+        "zone_name": "ЦАО — Новодачная",
+        "name": "рабочий въезд: улица Жуковского",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.884053,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 71278.7,
+        "source_count": 15,
+        "res_sources": 0,
+        "work_sources": 15,
+        "work_buildings": 15,
+        "work_pois": 0,
+        "edge_id": "11337725778:253368287:0",
+        "edge_u": "11337725778",
+        "edge_v": "253368287",
+        "edge_key": "0",
+        "road_name": "улица Жуковского",
+        "highway": "unclassified",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 44.4,
+        "max_snap_m": 87.9,
+        "coverage_radius_m": 311.4,
+        "coverage_p90_m": 240.0,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.52271415975642,
+          55.92602906461805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z24_A01",
+        "zone_id": "Z24",
+        "zone_name": "Промзона Жуковского — Промышленный проезд",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.615766,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 52933.8,
+        "source_count": 22,
+        "res_sources": 0,
+        "work_sources": 22,
+        "work_buildings": 22,
+        "work_pois": 0,
+        "edge_id": "5140389328:8344925262:0",
+        "edge_u": "5140389328",
+        "edge_v": "8344925262",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 26.3,
+        "max_snap_m": 64.6,
+        "coverage_radius_m": 258.5,
+        "coverage_p90_m": 211.8,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.51377041734443,
+          55.92229523233387
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "access_id": "Z24_A02",
+        "zone_id": "Z24",
+        "zone_name": "Промзона Жуковского — Промышленный проезд",
+        "name": "рабочий въезд: service",
+        "role": "work",
+        "departure_weight": 0.0,
+        "arrival_weight": 0.384234,
+        "res_weight_m2": 0.0,
+        "work_weight_m2": 33030.4,
+        "source_count": 28,
+        "res_sources": 0,
+        "work_sources": 28,
+        "work_buildings": 28,
+        "work_pois": 0,
+        "edge_id": "5334450903:5334450905:0",
+        "edge_u": "5334450903",
+        "edge_v": "5334450905",
+        "edge_key": "0",
+        "road_name": "",
+        "highway": "service",
+        "point_snap_m": 0.0,
+        "mean_snap_m": 34.4,
+        "max_snap_m": 121.8,
+        "coverage_radius_m": 288.0,
+        "coverage_p90_m": 222.1,
+        "status": "draft",
+        "basis": "Положение проверено вручную; веса пересчитаны по зданиям, POI и контексту landuse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.50671562845197,
+          55.92087841273236
+        ]
+      }
+    }
+  ]
+}
