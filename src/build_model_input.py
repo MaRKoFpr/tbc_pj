@@ -59,6 +59,56 @@ def directional_tag(tags, name):
     return tags.get(name), name
 
 
+def lane_factor(lanes, config):
+    """Скидка на перестроение: доля суммарной пропускной способности направления.
+
+    Берётся из config["lane_change_discount"]["by_lanes"]; для дробного числа
+    полос линейная интерполяция; вне диапазона берётся ближайшее значение.
+    Если скидка в конфиге не задана, возвращается 1.0 (без скидки).
+    """
+    table = config.get("lane_change_discount", {}).get("by_lanes")
+    if not table:
+        return 1.0
+    points = sorted((float(key), float(value)) for key, value in table.items())
+    if lanes <= points[0][0]:
+        return points[0][1]
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if lanes <= x1:
+            return y0 + (y1 - y0) * (lanes - x0) / (x1 - x0)
+    return points[-1][1]
+
+
+def edge_capacity(lanes, config):
+    """Пропускная способность направления, авто/ч, с учётом скидки на перестроение."""
+    return lanes * config["capacity_per_lane_vph"] * lane_factor(lanes, config)
+
+
+def apply_override(params, override, config):
+    """Ручная правка ребра по результатам аудита (model_config.json -> edge_overrides)."""
+    params = dict(params)
+    if "lanes" in override:
+        lanes = float(override["lanes"])
+        if not math.isfinite(lanes) or lanes <= 0:
+            raise ValueError(f"Неверное число полос в edge_overrides: {override}")
+        params["lanes_direction"] = lanes
+        params["lanes_source"] = "manual_review"
+    if "speed_kph" in override:
+        speed = float(override["speed_kph"])
+        if not math.isfinite(speed) or speed <= 0:
+            raise ValueError(f"Неверная скорость в edge_overrides: {override}")
+        params["speed_kph"] = speed
+        params["speed_source"] = "manual_review"
+    params["capacity_vph"] = edge_capacity(params["lanes_direction"], config)
+    return params
+
+
+def check_overrides(config, edges):
+    """Все рёбра из edge_overrides должны существовать в графе."""
+    unknown = set(config.get("edge_overrides", {})) - {edge["id"] for edge in edges}
+    if unknown:
+        raise ValueError(f"В edge_overrides есть рёбра, которых нет в графе: {sorted(unknown)}")
+
+
 def road_parameters(tags, config):
     classes = tag_values(tags["highway"])
     default_speed = min(config["default_speed_kph"][kind] for kind in classes)
@@ -86,7 +136,7 @@ def road_parameters(tags, config):
     return {
         "speed_kph": speed,
         "lanes_direction": lanes,
-        "capacity_vph": lanes * config["capacity_per_lane_vph"],
+        "capacity_vph": edge_capacity(lanes, config),
         "speed_source": speed_source,
         "lanes_source": lanes_source,
     }
@@ -114,6 +164,9 @@ def load_roads(path, config):
             line = LineString(list(line.coords)[::-1])
         edge_id = f"{u}:{v}:{key}"
         params = road_parameters(tags, config)
+        override = config.get("edge_overrides", {}).get(edge_id)
+        if override:
+            params = apply_override(params, override, config)
         length = float(tags["length"])
         edges.append({"id": edge_id, "u": u, "v": v, "length_m": length,
                       "name": tags.get("name", ""), "highway": tags["highway"],
@@ -456,6 +509,7 @@ def city_input(internal_trips, calibration, weights):
     """Собрать сеть команды для калибровки."""
     config = json.loads((ROOT / "data/input/model_config.json").read_text(encoding="utf-8"))
     _, nodes, edges, geometries = load_roads(GRAPH, config)
+    check_overrides(config, edges)
     config = resolve_point_edges(ROOT / "data/input/points.csv", config, edges, geometries)
     point_geometries, _ = bind_points(
         ROOT / "data/input/points.csv", ROOT / "data/osm/boundary.geojson",
@@ -485,6 +539,7 @@ def main():
     config = json.loads(config_path.read_text(encoding="utf-8"))
     graph_path = GRAPH
     _, nodes, edges, geometries = load_roads(graph_path, config)
+    check_overrides(config, edges)
     config = resolve_point_edges(input_dir / "points.csv", config, edges, geometries)
     point_geometries, point_report = bind_points(
         input_dir / "points.csv", ROOT / "data" / "osm" / "boundary.geojson",
@@ -511,6 +566,8 @@ def main():
                 "capacity_units": "vehicles_per_hour", "time_units": "seconds",
                 "output_units": "vehicles_per_hour", "metric_crs": METRIC_CRS,
                 "capacity_per_lane_vph": config["capacity_per_lane_vph"],
+                "lane_change_discount": config.get("lane_change_discount", {}).get("by_lanes"),
+                "edge_overrides": len(config.get("edge_overrides", {})),
                 "connector_speed_kph": config["connector_speed_kph"],
                 "internal_trips_vph": INTERNAL_TRIPS, "gateway_demand": GATEWAYS,
                 "gateway_method": "split_at_measurement",
