@@ -167,6 +167,7 @@ def run(data, output, *, progress=False):
         columns = reader.fieldnames
         rows = list(reader)
     periods = columns[1:]
+    edge_rows = []
     if progress:
         from tqdm import tqdm
 
@@ -180,6 +181,10 @@ def run(data, output, *, progress=False):
             tqdm.write(message)
         else:
             print(message)
+        edge_rows.extend(
+            {"edge_id": edge["id"], "period": period,
+             "flow_vehicles_per_half_hour": round(flow, 6)}
+            for edge, flow in zip(network.edges, flows))
         for row in rows:
             edges = data["point_edges"][row["id"]]
             if not edges or len(edges) != len(set(edges)):
@@ -189,6 +194,12 @@ def run(data, output, *, progress=False):
         writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    with output.with_name("edge_flows.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(
+            stream, fieldnames=["edge_id", "period", "flow_vehicles_per_half_hour"],
+            lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(edge_rows)
 
 
 if __name__ == "__main__":

@@ -213,6 +213,7 @@ class ModelInputTests(unittest.TestCase):
         with (ROOT / "data/processed/external_demand.csv").open(newline="") as stream:
             external = {(r["period"], r["gateway"], r["direction"]): r for r in csv.DictReader(stream)}
 
+        edges = {edge["id"]: edge for edge in self.data["edges"]}
         periods = self.data["periods"]
         totals = [sum(demand["departures"].values()) for demand in periods.values()]
         self.assertEqual(len(set(totals)), 4)
@@ -223,6 +224,14 @@ class ModelInputTests(unittest.TestCase):
                     point = bindings[direction]
                     self.assertEqual(point, gate[4:] + ("B" if direction == "in" else "A"))
                     self.assertEqual(row["point_id"], point)
+                    edge = edges[self.data["point_edges"][point][0]]
+                    capacity = float(row["direction_capacity_vph"])
+                    self.assertEqual(capacity, edge["capacity_vph"])
+                    ref_point = self.config["gateways"]["EXT_P02"][direction]
+                    ref_edge = edges[self.data["point_edges"][ref_point][0]]
+                    ratio = capacity / ref_edge["capacity_vph"]
+                    self.assertAlmostEqual(float(row["capacity_ratio"]), ratio)
+                    self.assertAlmostEqual(float(row["factor"]), min(ratio, float(row["catchment_ratio"])))
                     self.assertEqual(float(row["vehicles_per_half_hour"]), demand[key][gate])
             self.assertNotEqual(demand["departures"]["EXT_P03"], demand["departures"]["EXT_P06"])
             self.assertNotEqual(demand["arrivals"]["EXT_P03"], demand["arrivals"]["EXT_P06"])
@@ -277,6 +286,8 @@ class ModelInputTests(unittest.TestCase):
             self.assertEqual(len(values), 120)
             self.assertTrue(all(math.isfinite(value) and value >= 0 for value in values))
             self.assertEqual(path.read_bytes(), (ROOT / "outputs/flows.csv").read_bytes())
+            self.assertEqual(path.with_name("edge_flows.csv").read_bytes(),
+                             (ROOT / "outputs/edge_flows.csv").read_bytes())
             by_id = {row["id"]: row for row in rows}
             self.assertAlmostEqual(float(by_id["P02A"]["07:00"]),
                                    2 * self.data["periods"]["07:00"]["arrivals"]["EXT_P02"], places=3)
