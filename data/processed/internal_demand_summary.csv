@@ -1,5 +1,5 @@
 metric,estimate,low,high,unit,benchmark,difference_pct,status
 population,119170.1,102618.9,153553.4,persons,118760,0.35,spatial_proxy_validated_against_municipal_total
 jobs,43569.8,23639.1,97722.7,jobs,,,provisional_floor_area_proxy_needs_employment_validation
-internal_auto_demand_0700_0900,8000,,,vehicles/2h,,,existing_model_placeholder_not_validated
-intrazonal_trip_share,,,,share,,,pending_travel_survey_or_scenario
+internal_auto_demand_0700_0900,4773.3,0,19165.6,vehicles/2h,4514.6,-5.42,fleet_residual_scenario
+intrazonal_trip_share,0.098766,,,share of internal trips,,,estimated_by_gravity

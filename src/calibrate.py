@@ -7,11 +7,9 @@ from itertools import product
 
 from tqdm import tqdm
 
-from .build_model_input import city_input, expand_demand, expand_periods, write_input
-from .model import OUTPUT_DIR, Network, gravity, run
-from .transport_demand.build_periods import (
-    GATEWAYS, HOURS, INTERNAL_TRIPS, build_calibration_periods, load_demand_inputs, period_demand,
-)
+from .build_model_input import city_network, expand_periods, write_input
+from .model import OUTPUT_DIR, Network, run
+from .transport_demand.build_periods import HALF_HOURS, HOURS, build_zone_periods
 
 
 # P02 задаёт объёмы измеренных ворот. Сравнение с ним идёт в отчёт отдельно.
@@ -27,12 +25,6 @@ class Parameters:
     external_in_scale: float
     external_out_scale: float
 
-    def internal_trips(self):
-        return {hour: base * self.internal_scale for hour, base in INTERNAL_TRIPS.items()}
-
-    def external_scales(self):
-        return {"external_in_scale": self.external_in_scale, "external_out_scale": self.external_out_scale}
-
     def label(self):
         return f"внутр ×{self.internal_scale:g}, въезд ×{self.external_in_scale:g}, выезд ×{self.external_out_scale:g}"
 
@@ -40,28 +32,35 @@ class Parameters:
 BASELINE = Parameters(1.0, 1.0, 1.0)
 
 
-def evaluate(network, times, point_indices, params, calibration, weights, access_weights):
+def evaluate(network, times, point_indices, params, context, access_weights):
     result = {"parameters": asdict(params), "hours": {}}
-    internal = params.internal_trips()
+    calibration = context["calibration"]
+    periods = expand_periods(build_zone_periods(context, **asdict(params)), access_weights)
+    gates = [gate for gate, zone in network.zones.items() if zone["external"]]
     for index, hour in enumerate(HOURS):
-        demand = expand_demand(
-            period_demand(index, internal[hour], calibration, weights, **params.external_scales()),
-            access_weights,
-        )
-        try:
-            matrix = gravity(network.zones, times, **demand)
-            flows, gap, iterations = network.equilibrium(matrix)
-        except (ValueError, RuntimeError) as error:
-            return {**result, "failed_hour": hour, "error": str(error)}
+        forecast = dict.fromkeys(point_indices, 0.0)
+        internal = external_in = external_out = gap = iterations = 0
+        for period in HALF_HOURS[2 * index:2 * index + 2]:
+            demand = periods[period]
+            try:
+                matrix = network.od_matrix(times, demand)
+                flows, period_gap, steps = network.equilibrium(matrix)
+            except (ValueError, RuntimeError) as error:
+                return {**result, "failed_hour": hour, "failed_period": period, "error": str(error)}
 
-        # Оба получаса имеют одинаковые входы, поэтому интенсивность одного равна средней за час.
-        forecast = {point: 2 * sum(flows[edge] for edge in indices)
-                    for point, indices in point_indices.items()}
+            # Сумма поездок за два получаса дает интенсивность за час.
+            for point, indices in point_indices.items():
+                forecast[point] += math.fsum(flows[edge] for edge in indices)
+            inbound = math.fsum(demand["departures"][gate] for gate in gates)
+            outbound = math.fsum(demand["arrivals"][gate] for gate in gates)
+            internal += math.fsum(demand["departures"].values()) - inbound - outbound
+            external_in += inbound
+            external_out += outbound
+            gap = max(gap, period_gap)
+            iterations += steps
         mae = sum(abs(forecast[point] - calibration[point][index]) for point in FIT_POINTS) / len(FIT_POINTS)
         result["hours"][hour] = {
-            "internal_vph": internal[hour],
-            "external_in_vph": 2 * sum(demand["departures"][gate] for gate in GATEWAYS),
-            "external_out_vph": 2 * sum(demand["arrivals"][gate] for gate in GATEWAYS),
+            "internal_vph": internal, "external_in_vph": external_in, "external_out_vph": external_out,
             "mae_vph": mae, "forecast_vph": forecast, "relative_gap": gap, "iterations": iterations,
         }
     result["mae_vph"] = sum(hour["mae_vph"] for hour in result["hours"].values()) / len(HOURS)
@@ -110,21 +109,22 @@ def geh(modelled, observed):
 
 
 def main():
-    calibration, weights = load_demand_inputs()
-    baseline = city_input(INTERNAL_TRIPS, calibration, weights)
+    baseline, context, _, _ = city_network()
+    calibration = context["calibration"]
+    baseline["periods"] = expand_periods(build_zone_periods(context), baseline["access_weights"])
     network = Network(baseline["edges"], baseline["zones"])
     times = network.free_times()
     edge_indices = {edge["id"]: index for index, edge in enumerate(network.edges)}
     point_indices = {point: [edge_indices[edge] for edge in baseline["point_edges"][point]]
                      for point in FIT_POINTS + DIAGNOSTIC_POINTS}
     selected, trials = search(lambda params: evaluate(
-        network, times, point_indices, params, calibration, weights, baseline["access_weights"]
+        network, times, point_indices, params, context, baseline["access_weights"]
     ))
     original, best = trials[BASELINE], trials[selected]
     if "mae_vph" not in original:
         raise RuntimeError(f"Базовый сценарий не сошёлся: {original['error']}")
-    calibrated = {**baseline, "periods": expand_periods(build_calibration_periods(
-        selected.internal_trips(), calibration, weights, **selected.external_scales(),
+    calibrated = {**baseline, "periods": expand_periods(build_zone_periods(
+        context, **asdict(selected),
     ), baseline["access_weights"])}
 
     print(f"Выбрано: {selected.label()} · MAE {original['mae_vph']:.1f} → {best['mae_vph']:.1f} авто/ч", flush=True)

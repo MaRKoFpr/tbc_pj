@@ -3,6 +3,7 @@
 import ast
 import copy
 import csv
+from collections import Counter, defaultdict
 import hashlib
 import json
 import math
@@ -10,12 +11,17 @@ from pathlib import Path
 
 import geopandas as gpd
 import networkx as nx
+import pandas as pd
 from shapely import wkt
 from shapely.geometry import LineString, Point
 from shapely.ops import substring
 
-from src.model import Network, gravity
-from src.transport_demand.build_periods import GATEWAYS, INTERNAL_TRIPS, build_periods, build_calibration_periods
+from src.model import Network
+from src.transport_demand.build_periods import (
+    CATCHMENTS_PATH, PARAMETERS_PATH, build_zone_periods, load_demand_inputs,
+)
+from src.transport_demand.od_report import save_od_reports
+from src.transport_demand.zone_stats import demand_summary, parameter_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 METRIC_CRS = "EPSG:32637"
@@ -316,7 +322,8 @@ def connect_reviewed_access(access_path, zones_path, edges, nodes, config):
     network = nx.DiGraph()
     network.add_edges_from((edge["u"], edge["v"]) for edge in edges)
     core = max(nx.strongly_connected_components(network), key=len)
-    zone_frame = gpd.read_file(zones_path)
+    zone_frame = gpd.read_file(zones_path).to_crs(METRIC_CRS)
+    zone_areas = dict(zip(zone_frame["zone_id"], zone_frame.area))
     zone_names = dict(zip(zone_frame["zone_id"], zone_frame["name"]))
     access = gpd.read_file(access_path).to_crs(METRIC_CRS).sort_values("access_id")
     required = {"access_id", "zone_id", "departure_weight", "arrival_weight", "edge_u", "edge_v"}
@@ -329,6 +336,7 @@ def connect_reviewed_access(access_path, zones_path, edges, nodes, config):
 
     speed_mps = config["connector_speed_kph"] / 3.6
     zones, weights, report = {}, {}, []
+    access_counts = Counter(access["zone_id"])
     for row in access.itertuples():
         candidates = [str(node) for node in (row.edge_u, row.edge_v) if str(node) in core]
         if not candidates:
@@ -345,6 +353,9 @@ def connect_reviewed_access(access_path, zones_path, edges, nodes, config):
             "parent_zone": row.zone_id,
             "access_role": getattr(row, "role", ""),
         }
+        if access_counts[row.zone_id] == 1:
+            # При единственном подключении местная поездка остается внутри зоны.
+            zones[row.access_id]["intrazonal_time_s"] = math.sqrt(zone_areas[row.zone_id] / math.pi) / speed_mps
         weights[row.access_id] = {
             "zone_id": row.zone_id,
             "departure_weight": float(row.departure_weight),
@@ -367,57 +378,27 @@ def connect_reviewed_access(access_path, zones_path, edges, nodes, config):
 
 
 def expand_demand(demand, access_weights):
-    """Split zone-level demand over reviewed access points without changing totals."""
+    """Split zone-level demand over reviewed access points without changing zonal totals."""
     parent_zones = {item["zone_id"] for item in access_weights.values()}
-    departures = {
-        zone_id: value for zone_id, value in demand["departures"].items()
-        if zone_id not in parent_zones
-    }
-    arrivals = {
-        zone_id: value for zone_id, value in demand["arrivals"].items()
-        if zone_id not in parent_zones
-    }
-    for access_id, item in access_weights.items():
-        parent = item["zone_id"]
-        departures[access_id] = demand["departures"][parent] * item["departure_weight"]
-        arrivals[access_id] = demand["arrivals"][parent] * item["arrival_weight"]
-    if not math.isclose(math.fsum(departures.values()), math.fsum(demand["departures"].values()), rel_tol=1e-9):
-        raise ValueError("Веса точек изменили сумму отправлений")
-    if not math.isclose(math.fsum(arrivals.values()), math.fsum(demand["arrivals"].values()), rel_tol=1e-9):
-        raise ValueError("Веса точек изменили сумму прибытий")
-    return {"departures": departures, "arrivals": arrivals}
+    result = {}
+    for key, weight_key in (("departures", "departure_weight"), ("arrivals", "arrival_weight")):
+        values = {zone: value for zone, value in demand[key].items() if zone not in parent_zones}
+        by_parent = defaultdict(list)
+        for access_id, item in access_weights.items():
+            parent, weight = item["zone_id"], item[weight_key]
+            if not math.isfinite(weight) or weight < 0:
+                raise ValueError(f"Некорректный вес {weight_key} для {access_id}")
+            values[access_id] = demand[key][parent] * weight
+            by_parent[parent].append(values[access_id])
+        for parent, split in by_parent.items():
+            if not math.isclose(math.fsum(split), demand[key][parent], rel_tol=1e-9, abs_tol=1e-9):
+                raise ValueError(f"Веса точек изменили {key} для {parent}")
+        result[key] = values
+    return result
 
 
 def expand_periods(periods, access_weights):
     return {period: expand_demand(demand, access_weights) for period, demand in periods.items()}
-
-
-def intrazonal_report(data):
-    """Summarize trips routed between distinct access points of one parent zone."""
-    network = Network(data["edges"], data["zones"])
-    times = network.free_times()
-    zone_ids = list(data["zones"])
-    rows = []
-    for period, demand in data["periods"].items():
-        matrix = gravity(data["zones"], times, demand["departures"], demand["arrivals"])
-        totals = {}
-        for i, origin in enumerate(zone_ids):
-            parent = data["zones"][origin].get("parent_zone")
-            if not parent:
-                continue
-            for j, destination in enumerate(zone_ids):
-                if i != j and data["zones"][destination].get("parent_zone") == parent:
-                    totals[parent] = totals.get(parent, 0.0) + matrix[i][j]
-        overall = math.fsum(map(math.fsum, matrix))
-        for parent in sorted({item["zone_id"] for item in data["access_weights"].values()}):
-            trips = totals.get(parent, 0.0)
-            rows.append({
-                "period": period,
-                "zone_id": parent,
-                "intrazonal_vehicles_per_half_hour": round(trips, 6),
-                "share_of_all_trips": round(trips / overall if overall else 0.0, 8),
-            })
-    return rows
 
 
 def validate(data, expected_point_ids=None, expected_periods=None):
@@ -434,15 +415,12 @@ def validate(data, expected_point_ids=None, expected_periods=None):
             raise ValueError(f"Неверные ребра для {point}")
     network = Network(edges, zones)
     times = network.free_times()
-    for i, start in enumerate(zones.values()):
-        for j, end in enumerate(zones.values()):
-            if i != j and not (start.get("external") and end.get("external")):
-                if not math.isfinite(times[i][j]) or times[i][j] <= 0:
-                    raise ValueError("Между зонами нет допустимого маршрута")
+    matrices = {}
     for period, demand in data["periods"].items():
         if set(demand["departures"]) != set(zones) or set(demand["arrivals"]) != set(zones):
             raise ValueError(f"Набор зон спроса не совпадает за {period}")
-        gravity(zones, times, demand["departures"], demand["arrivals"])
+        matrices[period] = network.od_matrix(times, demand)
+    return network, matrices
 
 
 def write_csv(path, rows):
@@ -452,25 +430,31 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def city_input(internal_trips, calibration, weights):
-    """Собрать сеть команды для калибровки."""
-    config = json.loads((ROOT / "data/input/model_config.json").read_text(encoding="utf-8"))
+def city_network(*, stats_path=None, calibration_path=None):
+    """Собрать дорожный граф и исходные данные спроса."""
+    input_dir = ROOT / "data/input"
+    config = json.loads((input_dir / "model_config.json").read_text(encoding="utf-8"))
     _, nodes, edges, geometries = load_roads(GRAPH, config)
-    config = resolve_point_edges(ROOT / "data/input/points.csv", config, edges, geometries)
-    point_geometries, _ = bind_points(
-        ROOT / "data/input/points.csv", ROOT / "data/osm/boundary.geojson",
+    config = resolve_point_edges(input_dir / "points.csv", config, edges, geometries)
+    point_geometries, point_report = bind_points(
+        input_dir / "points.csv", ROOT / "data/osm/boundary.geojson",
         config, edges, geometries,
     )
     external, terminal_nodes = split_gateways(edges, geometries, point_geometries, config)
     nodes.update(terminal_nodes)
-    zones, access_weights, _ = connect_reviewed_access(
+    zones, access_weights, zone_report = connect_reviewed_access(
         REVIEWED_ACCESS, ROOT / "data/processed/zones_primary.geojson", edges, nodes, config)
     zones.update(external)
-    periods = expand_periods(build_calibration_periods(internal_trips, calibration, weights), access_weights)
-    data = {"edges": edges, "zones": zones, "periods": periods,
-            "access_weights": access_weights, "point_edges": config["point_edges"]}
-    validate(data)
-    return data
+    by_id = {edge["id"]: edge for edge in edges}
+    capacities = {
+        gate: {direction: by_id[config["point_edges"][point][0]]["capacity_vph"]
+               for direction, point in points.items()}
+        for gate, points in config["gateways"].items()
+    }
+    context = load_demand_inputs(config["gateways"], capacities, stats_path, calibration_path)
+    data = {"edges": edges, "zones": zones, "access_weights": access_weights,
+            "point_edges": config["point_edges"]}
+    return data, context, (config, geometries), (point_report, zone_report)
 
 
 def write_input(data):
@@ -481,54 +465,41 @@ def write_input(data):
 
 def main():
     input_dir, processed = ROOT / "data" / "input", ROOT / "data" / "processed"
-    config_path = input_dir / "model_config.json"
-    config = json.loads(config_path.read_text(encoding="utf-8"))
-    graph_path = GRAPH
-    _, nodes, edges, geometries = load_roads(graph_path, config)
-    config = resolve_point_edges(input_dir / "points.csv", config, edges, geometries)
-    point_geometries, point_report = bind_points(
-        input_dir / "points.csv", ROOT / "data" / "osm" / "boundary.geojson",
-        config, edges, geometries)
-    external, terminal_nodes = split_gateways(edges, geometries, point_geometries, config)
-    nodes.update(terminal_nodes)
-    zones, access_weights, zone_report = connect_reviewed_access(
-        REVIEWED_ACCESS, processed / "zones_primary.geojson", edges, nodes, config)
-    zones.update(external)
-    zone_periods = build_periods()
-    periods = expand_periods(zone_periods, access_weights)
-    sources = [graph_path, config_path, processed / "zones_primary.geojson",
+    data, context, (config, geometries), (point_report, zone_report) = city_network()
+    zone_periods = build_zone_periods(context)
+    periods = expand_periods(zone_periods, data["access_weights"])
+    sources = [GRAPH, input_dir / "model_config.json", processed / "zones_primary.geojson",
                processed / "zone_stats.csv", REVIEWED_ACCESS,
                processed / "building_classification_reviewed.geojson",
-               input_dir / "points.csv",
+               input_dir / "points.csv", PARAMETERS_PATH, CATCHMENTS_PATH,
                input_dir / "calibration.csv", input_dir / "flows_template.csv",
-               ROOT / "data" / "osm" / "boundary.geojson", REFERENCE_GRAPH,
-               Path(__file__), ROOT / "src" / "transport_demand" / "build_periods.py"]
-    data = {"edges": edges, "zones": zones, "periods": periods,
-            "access_weights": access_weights,
-            "point_edges": config["point_edges"],
-            "metadata": {
-                "status": "uncalibrated_baseline", "demand_units": "vehicles_per_half_hour",
-                "capacity_units": "vehicles_per_hour", "time_units": "seconds",
-                "output_units": "vehicles_per_hour", "metric_crs": METRIC_CRS,
-                "capacity_per_lane_vph": config["capacity_per_lane_vph"],
-                "connector_speed_kph": config["connector_speed_kph"],
-                "internal_trips_vph": INTERNAL_TRIPS, "gateway_demand": GATEWAYS,
-                "gateway_method": "split_at_measurement",
-                "internal_connector_method": "reviewed_access_points_to_reviewed_edge_endpoint",
-                "internal_access_points": len(access_weights),
-                "parent_transport_zones": len({item["zone_id"] for item in access_weights.values()}),
-                "intrazonal_trips": True,
-                "intrazonal_method": "gravity_between_distinct_reviewed_access_points",
-                "external_transit": False,
-                "identical_half_hours_within_hour": True,
-                "source_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-                                  for path in sources},
-            }}
+               ROOT / "data/osm/boundary.geojson", REFERENCE_GRAPH, Path(__file__),
+               ROOT / "src/model.py", ROOT / "src/transport_demand/build_periods.py",
+               ROOT / "src/transport_demand/od_report.py", ROOT / "src/transport_demand/zone_stats.py"]
+    data.update(periods=periods, metadata={
+        "status": "uncalibrated_baseline", "demand_units": "vehicles_per_half_hour",
+        "capacity_units": "vehicles_per_hour", "time_units": "seconds",
+        "output_units": "vehicles_per_hour", "metric_crs": METRIC_CRS,
+        "capacity_per_lane_vph": config["capacity_per_lane_vph"],
+        "connector_speed_kph": config["connector_speed_kph"],
+        "internal_trips_0700_0900": context["internal"]["internal"],
+        "gateway_demand": config["gateways"],
+        "gateway_method": "split_at_measurement",
+        "internal_connector_method": "reviewed_access_points_to_reviewed_edge_endpoint",
+        "internal_access_points": len(data["access_weights"]),
+        "parent_transport_zones": len(context["weights"]),
+        "intrazonal_trips": True,
+        "intrazonal_method": "distinct_access_points_or_local_single_access",
+        "external_transit": False,
+        "temporal_profile": "linear_between_p02_hour_midpoints",
+        "source_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                          for path in sources},
+    })
     with (input_dir / "flows_template.csv").open(encoding="utf-8-sig", newline="") as stream:
         template = csv.DictReader(stream)
         columns = template.fieldnames
         point_ids = [row["id"] for row in template]
-    validate(data, point_ids, columns[1:])
+    network, matrices = validate(data, point_ids, columns[1:])
     processed.mkdir(exist_ok=True, parents=True)
     for filename, result in [("model_input.json", data), ("periods.json", periods),
                              ("periods_zone_level.json", zone_periods)]:
@@ -536,15 +507,34 @@ def main():
             json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     write_csv(processed / "point_bindings.csv", point_report)
     write_csv(processed / "zone_connections.csv", zone_report)
-    write_csv(processed / "intrazonal_demand.csv", intrazonal_report(data))
+    summary, intrazonal = save_od_reports(processed, network, matrices, zone_periods, config["gateways"])
+    write_csv(processed / "od_summary.csv", summary)
+    write_csv(processed / "intrazonal_demand.csv", intrazonal)
+    write_csv(processed / "external_demand.csv", context["gateway_report"])
+    parameter_registry().to_csv(processed / "internal_demand_parameters.csv", index=False, lineterminator="\n")
+    internal = context["internal"]
+    table = demand_summary(pd.read_csv(processed / "zone_stats.csv")).to_dict("records")
+    table.extend([
+        {"metric": "internal_auto_demand_0700_0900", "estimate": round(internal["internal"], 1),
+         "low": round(max(0, internal["sensitivity_low"]), 1), "high": round(internal["sensitivity_high"], 1),
+         "unit": "vehicles/2h", "benchmark": round(internal["internal_from_people"], 1),
+         "difference_pct": round(100 * (internal["internal_from_people"] / internal["internal"] - 1), 2)
+                           if internal["internal"] else "",
+         "status": "fleet_residual_scenario"},
+        {"metric": "intrazonal_trip_share", "estimate": round(
+            summary[-1]["intrazonal"] / summary[-1]["internal_total"], 6)
+            if summary[-1]["internal_total"] else 0,
+         "unit": "share of internal trips", "status": "estimated_by_gravity"},
+    ])
+    write_csv(processed / "internal_demand_summary.csv", table)
     # Геометрии пригодятся для просмотра привязок в QGIS.
     layer = gpd.GeoDataFrame([
         {"point_id": row["point_id"], "edge_id": row["edge_id"],
          "geometry": geometries[row["edge_id"]]} for row in point_report
     ], crs=METRIC_CRS).to_crs(4326)
     (processed / "point_bindings.geojson").write_text(layer.to_json() + "\n", encoding="utf-8")
-    print(f"Готово: {len(edges)} ребер, {len(access_weights)} точек доступа, "
-          f"{len(external)} внешних ворот, {len(point_ids)} направлений, {len(periods)} периода")
+    print(f'Готово: {len(data["edges"])} ребер, {len(data["access_weights"])} точек доступа, '
+          f'{len(config["gateways"])} внешних ворот, {len(point_ids)} направлений, {len(periods)} периода')
 
 
 if __name__ == "__main__":

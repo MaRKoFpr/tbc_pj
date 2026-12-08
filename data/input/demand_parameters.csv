@@ -1,0 +1,8 @@
+parameter,value,unit,low,high,status,reference_year,method,source
+passenger_cars_per_1000,321.6,cars/1000 persons,300,345,official_regional_proxy,2023,Московская область. Диапазон для проверки чувствительности,https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2024.pdf#page=265
+vehicle_trips_per_car,2,vehicle trips/car/day,1.4,2.4,scenario,,В будний день ориентир две поездки на зарегистрированный автомобиль с учетом неиспользуемых машин. NHTS дает только порядок величины,https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf
+morning_share,0.22,share,0.16,0.28,scenario,,Доля суточных поездок с 07:00 до 09:00 в рабочий день. Аналог NHTS в табл. 8-1 относится к другому окну и другой стране,https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf
+car_mode_share,0.38,share of person trips,0.25,0.50,scenario,,Доля поездок людей водителем или пассажиром частного авто. Опрос НАФИ про поездки на работу дает нижний ориентир для сценария,https://nafi.ru/polls/probki-10-ballov-posle-snyatiya-ogranicheniy-zhiteli-stolichnogo-regiona-vye/
+car_occupancy,1.5,persons/car,1.2,1.8,external_benchmark,2022,Включая водителя. Среднее по легковым авто домохозяйств США как ориентир,https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf
+person_trips_per_resident,2.5,person trips/person/day,2,3,scenario,,Подвижность жителя за будний день для сверки с расчетом по автопарку,https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf
+resident_share_of_exit,1,share,0.7,1,scenario,,Утренний выезд принимаем за поездки жителей. При меньшей доле внутренний остаток будет выше,calibration.csv и описание сценария в docs/DEMAND.md
