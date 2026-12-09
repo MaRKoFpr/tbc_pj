@@ -59,7 +59,7 @@ def gravity(zones, times, departures, arrivals, gamma=2):
             if total:
                 for row in matrix:
                     row[j] *= target / total
-        if all(abs(sum(row) - target) <= 1e-7 * max(1, target)
+        if all(abs(sum(row) - target) <= 1e-10 * max(1, target)
                for row, target in zip(matrix, rows)):
             return matrix
     raise ValueError("Балансировка OD не сошлась. Проверьте суммы и допустимые пары.")
@@ -82,14 +82,30 @@ class Network:
         for origin, start in self.zones.items():
             distances, _ = shortest_paths(start["departure"], self.adjacency, costs)
             result.append([
+                start.get("intrazonal_time_s", math.inf) if origin == destination else
+                math.inf if start.get("external") and end.get("external") else
                 distances.get(end["arrival"], math.inf)
                 + start.get("departure_s", 0) + end.get("arrival_s", 0)
-                if origin != destination
-                and not (start.get("external") and end.get("external"))
-                else math.inf
                 for destination, end in self.zones.items()
             ])
         return result
+
+    def od_matrix(self, times, demand):
+        matrix = gravity(self.zones, times, demand["departures"], demand["arrivals"])
+        zone_ids = list(self.zones)
+        for i, origin in enumerate(zone_ids):
+            for j, destination in enumerate(zone_ids):
+                trips = matrix[i][j]
+                if not math.isfinite(trips) or trips < 0:
+                    raise ValueError(f"Некорректный спрос OD {origin} -> {destination}")
+                if trips and not 0 < times[i][j] < math.inf:
+                    raise ValueError(f"Недоступная пара OD {origin} -> {destination}")
+        for key, totals in (("departures", map(math.fsum, matrix)),
+                            ("arrivals", map(math.fsum, zip(*matrix)))):
+            for zone, total in zip(zone_ids, totals):
+                if not math.isclose(total, demand[key].get(zone, 0), rel_tol=1e-9, abs_tol=1e-9):
+                    raise ValueError(f"Не сохранился спрос {key} для {zone}")
+        return matrix
 
     def costs(self, flows):
         # Потоки внутри расчёта измеряются в машинах за получас.
@@ -158,7 +174,7 @@ def run(data, output, *, progress=False):
         periods = tqdm(periods, desc="Городской расчёт", unit="получас")
     for period in periods:
         demand = data["periods"][period]
-        matrix = gravity(network.zones, times, demand["departures"], demand["arrivals"])
+        matrix = network.od_matrix(times, demand)
         flows, gap, iterations = network.equilibrium(matrix)
         message = f"{period}: {iterations} iterations, relative gap={gap:.6g}"
         if progress:

@@ -7,6 +7,8 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
+from .build_periods import PARAMETERS_PATH as AUTO_PARAMETERS_PATH
+
 from .building_classification import (
     LANDUSE_PATH,
     METRIC_CRS,
@@ -115,7 +117,7 @@ def build_zone_statistics() -> tuple[pd.DataFrame, gpd.GeoDataFrame, pd.DataFram
 
 
 def parameter_registry() -> pd.DataFrame:
-    return pd.DataFrame([
+    spatial = pd.DataFrame([
         {
             "parameter": "housing_m2_per_person", "value": HOUSING_M2_PER_PERSON,
             "unit": "m2/person", "low": HOUSING_M2_PER_PERSON_LOW,
@@ -148,15 +150,9 @@ def parameter_registry() -> pd.DataFrame:
             "method": "Only POIs not covered by a classified work building",
             "source": "project assumption",
         },
-        {
-            "parameter": "passenger_cars_per_1000", "value": 321.6,
-            "unit": "cars/1000 persons", "low": 300.0, "high": 345.0,
-            "status": "official_regional_proxy",
-            "reference_year": 2023,
-            "method": "Moscow Oblast, 2023; needed later for total auto demand",
-            "source": "https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2024.pdf#page=265",
-        },
     ])
+    auto = pd.read_csv(AUTO_PARAMETERS_PATH, keep_default_na=False)
+    return pd.concat([spatial, auto], ignore_index=True)
 
 
 def demand_summary(table: pd.DataFrame) -> pd.DataFrame:
@@ -176,17 +172,6 @@ def demand_summary(table: pd.DataFrame) -> pd.DataFrame:
             "high": round(table["jobs_high"].sum(), 1), "unit": "jobs",
             "benchmark": "", "difference_pct": "",
             "status": "provisional_floor_area_proxy_needs_employment_validation",
-        },
-        {
-            "metric": "internal_auto_demand_0700_0900", "estimate": 8000,
-            "low": "", "high": "", "unit": "vehicles/2h",
-            "benchmark": "", "difference_pct": "",
-            "status": "existing_model_placeholder_not_validated",
-        },
-        {
-            "metric": "intrazonal_trip_share", "estimate": "", "low": "",
-            "high": "", "unit": "share", "benchmark": "",
-            "difference_pct": "", "status": "pending_travel_survey_or_scenario",
         },
     ])
 
