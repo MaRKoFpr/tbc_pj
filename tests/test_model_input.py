@@ -272,6 +272,19 @@ class ModelInputTests(unittest.TestCase):
                     edge = self.data["point_edges"][points[direction]][0]
                     self.assertEqual(flows[edge_index[edge]], 1)
 
+    def test_only_turn_preserves_legal_ramp_and_other_approaches(self):
+        segments = [("main", "fork", "junction"), ("ramp", "fork", "east"),
+                    ("straight", "junction", "north"), ("right", "junction", "east"),
+                    ("cross", "west", "junction")]
+        edges = [{"id": name, "u": u, "v": v, "time_s": 10 if name == "ramp" else 1,
+                  "capacity_vph": 1000} for name, u, v in segments]
+        zones = {node: {"departure": node, "arrival": node}
+                 for node in ("fork", "west", "east", "north")}
+        network = Network(edges, zones, only_turns={"main": "straight"})
+        matrix = [[0, 0, 5, 7], [0, 0, 11, 13], [0, 0, 0, 0], [0, 0, 0, 0]]
+        flows, _ = network.assign(matrix, [edge["time_s"] for edge in edges])
+        self.assertEqual(flows, [7, 5, 20, 11, 24])
+
     def test_export_is_reproducible_and_uses_hourly_units(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "flows.csv"

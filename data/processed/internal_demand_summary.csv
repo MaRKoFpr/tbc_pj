@@ -1,5 +1,5 @@
 metric,estimate,low,high,unit,benchmark,difference_pct,status
-population,119170.1,102618.9,153553.4,persons,118760,0.35,spatial_proxy_validated_against_municipal_total
-jobs,43569.8,23639.1,97722.7,jobs,,,provisional_floor_area_proxy_needs_employment_validation
-internal_auto_demand_0700_0900,4512.0,0,18982.7,vehicles/2h,4253.3,-5.73,fleet_residual_scenario
-intrazonal_trip_share,0.099651,,,share of internal trips,,,estimated_by_gravity
+population,118760.0,102618.9,153553.4,persons,118760,0.0,normalized_to_municipal_population
+jobs,41367.6,22354.5,93868.9,jobs,,,provisional_floor_area_proxy_needs_employment_validation
+internal_auto_demand_0700_0900,3697.8,0,18887.6,vehicles/2h,4196.2,13.48,fleet_residual_scenario
+intrazonal_trip_share,0.098167,,,share of internal trips,,,estimated_by_gravity
