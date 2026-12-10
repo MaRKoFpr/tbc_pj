@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import geopandas as gpd
@@ -12,7 +13,9 @@ from .build_periods import PARAMETERS_PATH as AUTO_PARAMETERS_PATH
 from .building_classification import (
     LANDUSE_PATH,
     METRIC_CRS,
-    POINT_WORK_EQUIVALENT_M2,
+    POINT_WORK_FALLBACK_M2,
+    RETAIL_FLOOR_AREA_SOURCE,
+    RETAIL_POINT_FALLBACK_M2,
     build_classification,
     load_features,
     load_landuse,
@@ -28,13 +31,16 @@ CLASSIFICATION_PATH = PROCESSED / "building_classification.geojson"
 PARAMETERS_PATH = PROCESSED / "internal_demand_parameters.csv"
 SUMMARY_PATH = PROCESSED / "internal_demand_summary.csv"
 
-HOUSING_M2_PER_PERSON = 43.4
 HOUSING_M2_PER_PERSON_LOW = 34.0
 HOUSING_M2_PER_PERSON_HIGH = 50.0
 WORK_M2_PER_JOB = 35.0
 WORK_M2_PER_JOB_LOW = 20.0
 WORK_M2_PER_JOB_HIGH = 60.0
 OFFICIAL_POPULATION_2025 = 118_760
+OFFICIAL_POPULATION_SOURCE = (
+    "https://77.rosstat.gov.ru/storage/mediabank/"
+    "Московская%20область%20в%20цифрах%202024.pdf#page=16"
+)
 
 
 def _assign_zone(objects: gpd.GeoDataFrame, zones: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
@@ -69,9 +75,8 @@ def build_zone_statistics() -> tuple[pd.DataFrame, gpd.GeoDataFrame, pd.DataFram
             )
 
     table["work_points"] = pois.groupby("zone").size().reindex(table.index).fillna(0).astype(int)
-    table["work_equivalent_m2"] = (
-        table["work_floor_m2"] + table["work_points"] * POINT_WORK_EQUIVALENT_M2
-    )
+    table["work_points_m2"] = pois.groupby("zone")["work_equivalent_m2"].sum().reindex(table.index).fillna(0.0)
+    table["work_equivalent_m2"] = table["work_floor_m2"] + table["work_points_m2"]
     table["unclassified_buildings"] = (
         zoned[zoned["kind"].eq("unclassified")].groupby("zone").size()
         .reindex(table.index).fillna(0).astype(int)
@@ -81,24 +86,28 @@ def build_zone_statistics() -> tuple[pd.DataFrame, gpd.GeoDataFrame, pd.DataFram
         .groupby("zone").size().reindex(table.index).fillna(0).astype(int)
     )
 
-    table["population_est"] = table["res_floor_m2"] / HOUSING_M2_PER_PERSON
+    residential_area = table["res_floor_m2"].sum()
+    if not math.isfinite(residential_area) or residential_area <= 0:
+        raise ValueError("Суммарная площадь жилых зданий должна быть конечной и положительной")
+    housing_m2_per_person = residential_area / OFFICIAL_POPULATION_2025
+    table["population_est"] = table["res_floor_m2"] / housing_m2_per_person
     table["population_low"] = table["res_floor_m2_low"] / HOUSING_M2_PER_PERSON_HIGH
     table["population_high"] = table["res_floor_m2_high"] / HOUSING_M2_PER_PERSON_LOW
     table["jobs_est"] = table["work_equivalent_m2"] / WORK_M2_PER_JOB
     table["jobs_low"] = (
-        table["work_floor_m2_low"] + table["work_points"] * POINT_WORK_EQUIVALENT_M2
+        table["work_floor_m2_low"] + table["work_points_m2"]
     ) / WORK_M2_PER_JOB_HIGH
     table["jobs_high"] = (
-        table["work_floor_m2_high"] + table["work_points"] * POINT_WORK_EQUIVALENT_M2
+        table["work_floor_m2_high"] + table["work_points_m2"]
     ) / WORK_M2_PER_JOB_LOW
 
-    table["res_share"] = table["res_floor_m2"] / table["res_floor_m2"].sum()
+    table["res_share"] = table["res_floor_m2"] / residential_area
     table["work_share"] = table["work_equivalent_m2"] / table["work_equivalent_m2"].sum()
     order = [
         "res_buildings", "res_floor_m2", "res_floor_m2_low", "res_floor_m2_high",
         "population_est", "population_low", "population_high", "res_share",
         "work_buildings", "work_floor_m2", "work_floor_m2_low", "work_floor_m2_high",
-        "work_points", "work_equivalent_m2", "jobs_est", "jobs_low", "jobs_high",
+        "work_points", "work_points_m2", "work_equivalent_m2", "jobs_est", "jobs_low", "jobs_high",
         "work_share", "landuse_classified_buildings", "unclassified_buildings",
     ]
     table = table[order]
@@ -113,26 +122,27 @@ def build_zone_statistics() -> tuple[pd.DataFrame, gpd.GeoDataFrame, pd.DataFram
     classified_output = buildings.copy()
     zone_lookup = zoned[["id", "zone"]].drop_duplicates("id").set_index("id")["zone"]
     classified_output["zone_id"] = classified_output["id"].map(zone_lookup)
-    return table, classified_output.to_crs(4326), parameter_registry()
+    return table, classified_output.to_crs(4326), parameter_registry(table)
 
 
-def parameter_registry() -> pd.DataFrame:
+def parameter_registry(table: pd.DataFrame) -> pd.DataFrame:
+    housing_m2_per_person = table["res_floor_m2"].sum() / OFFICIAL_POPULATION_2025
     spatial = pd.DataFrame([
         {
-            "parameter": "housing_m2_per_person", "value": HOUSING_M2_PER_PERSON,
+            "parameter": "housing_m2_per_person", "value": round(housing_m2_per_person, 6),
             "unit": "m2/person", "low": HOUSING_M2_PER_PERSON_LOW,
-            "high": HOUSING_M2_PER_PERSON_HIGH, "status": "official_proxy",
-            "reference_year": 2023,
-            "method": "Moscow Oblast housing stock per resident; sensitivity range",
-            "source": "https://32.rosstat.gov.ru/storage/mediabank/JKH2023_1.pdf#page=6",
+            "high": HOUSING_M2_PER_PERSON_HIGH, "status": "normalized_to_municipal_population",
+            "reference_year": 2025,
+            "method": "OSM residential floor area in model zones divided by official municipal population; bounds are sensitivity scenarios",
+            "source": OFFICIAL_POPULATION_SOURCE,
         },
         {
             "parameter": "official_population", "value": OFFICIAL_POPULATION_2025,
             "unit": "persons", "low": OFFICIAL_POPULATION_2025,
-            "high": OFFICIAL_POPULATION_2025, "status": "validation_benchmark",
+            "high": OFFICIAL_POPULATION_2025, "status": "normalization_target",
             "reference_year": 2025,
             "method": "Dolgoprudny municipal population on 1 January 2025",
-            "source": "https://77.rosstat.gov.ru/storage/mediabank/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%20%D0%B2%20%D1%86%D0%B8%D1%84%D1%80%D0%B0%D1%85%202024%281%29_1097909.pdf#page=16",
+            "source": OFFICIAL_POPULATION_SOURCE,
         },
         {
             "parameter": "work_m2_per_job", "value": WORK_M2_PER_JOB,
@@ -143,12 +153,19 @@ def parameter_registry() -> pd.DataFrame:
             "source": "project assumption",
         },
         {
-            "parameter": "standalone_poi_work_equivalent", "value": POINT_WORK_EQUIVALENT_M2,
-            "unit": "m2/POI", "low": 0.0, "high": 500.0,
+            "parameter": "standalone_poi_other_fallback", "value": POINT_WORK_FALLBACK_M2,
+            "unit": "m2/POI", "low": "", "high": "",
             "status": "provisional_assumption",
             "reference_year": "",
-            "method": "Only POIs not covered by a classified work building",
+            "method": "Fallback for POIs without enough OSM comparables, excluding small retail and pharmacies",
             "source": "project assumption",
+        },
+        {
+            "parameter": "standalone_poi_retail_fallback", "value": round(RETAIL_POINT_FALLBACK_M2, 6),
+            "unit": "m2/POI", "low": "", "high": "", "status": "municipal_retail_proxy",
+            "reference_year": 2024,
+            "method": "77 891.1 m2 / 607 outlets; small retail and pharmacies without enough OSM comparables",
+            "source": RETAIL_FLOOR_AREA_SOURCE,
         },
     ])
     auto = pd.read_csv(AUTO_PARAMETERS_PATH, keep_default_na=False)
@@ -164,7 +181,7 @@ def demand_summary(table: pd.DataFrame) -> pd.DataFrame:
             "high": round(table["population_high"].sum(), 1), "unit": "persons",
             "benchmark": OFFICIAL_POPULATION_2025,
             "difference_pct": round(100 * (population / OFFICIAL_POPULATION_2025 - 1), 2),
-            "status": "spatial_proxy_validated_against_municipal_total",
+            "status": "normalized_to_municipal_population",
         },
         {
             "metric": "jobs", "estimate": round(table["jobs_est"].sum(), 1),
