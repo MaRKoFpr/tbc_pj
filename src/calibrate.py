@@ -46,7 +46,7 @@ def evaluate(network, times, point_indices, params, context, access_weights, *, 
             demand = periods[period]
             try:
                 matrix = network.od_matrix(times, demand)
-                flows, period_gap, steps = network.equilibrium(matrix)
+                flows, period_gap, steps = network.equilibrium(matrix, period=period)
             except (ValueError, RuntimeError) as error:
                 return {**result, "failed_hour": hour, "failed_period": period, "error": str(error)}
 
