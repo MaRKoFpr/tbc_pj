@@ -2,6 +2,7 @@
 
 import json
 import math
+from collections import defaultdict
 from itertools import product
 
 from .build_model_input import city_network, expand_periods, write_csv, write_input
@@ -13,8 +14,38 @@ from .visualization.network_loads import export_loads
 
 
 OD_GAMMA = 4.0
-INTERNAL_TRIP_CANDIDATES = (2000, 3500, 5000, 6000, 7500)
-UNMEASURED_GATE_SCALES = (1.0, 0.9, 0.75, 0.6)
+INTERNAL_TRIP_CANDIDATES = (3500, 5000, 6000)
+UNMEASURED_GATE_SCALES = (0.45, 0.60, 0.75)
+WORKPLACE_DEPARTURE_FLOOR = 1.0
+
+
+def enable_workplace_departures(model, context):
+    workplace_only = {zone for zone, (res, work) in context["weights"].items() if res == 0 and work > 0}
+    for weights in model["access_weights"].values():
+        if weights["zone_id"] in workplace_only:
+            weights["departure_weight"] = weights["arrival_weight"]
+    return {**context, "workplace_departure_floor": WORKPLACE_DEPARTURE_FLOOR}
+
+
+def allocate_unmeasured_gates(context):
+    """Preserve the combined demand in each interval and direction, weighting by capacity."""
+    rows = context["gateway_report"]
+    groups = defaultdict(list)
+    for row in rows:
+        if row["source"] != "calibration.csv":
+            groups[row["period"], row["direction"]].append(row)
+    volumes = {}
+    for group in groups.values():
+        total = math.fsum(row["vehicles_per_half_hour"] for row in group)
+        capacity = math.fsum(row["direction_capacity_vph"] for row in group)
+        for row in group:
+            volumes[row["period"], row["direction"], row["gateway"]] = (
+                total * row["direction_capacity_vph"] / capacity)
+    return {**context, "gateway_report": [
+        {**row, "vehicles_per_half_hour": volumes[key], "source": "allocated_by_direction_capacity"}
+        if (key := (row["period"], row["direction"], row["gateway"])) in volumes else row
+        for row in rows
+    ]}
 
 
 def p02_approach(model):
@@ -46,6 +77,8 @@ def mean_geh(trial, hours):
 
 def main():
     model, context, (config, geometries), _ = city_network(estimate_internal=False)
+    context = allocate_unmeasured_gates(context)
+    context = enable_workplace_departures(model, context)
     p02_approach(model)
     edge_index = {edge["id"]: i for i, edge in enumerate(model["edges"])}
     points = {point: [edge_index[edge] for edge in model["point_edges"][point]]
@@ -101,6 +134,9 @@ def main():
     export_loads(output, network, geometries)
     (output / "calibration.json").write_text(json.dumps({
         "fit_points": FIT_POINTS, "diagnostic_points": DIAGNOSTIC_POINTS, "od_gamma": OD_GAMMA,
+        "unmeasured_gate_allocation": "proportional_to_direction_capacity",
+        "unmeasured_gate_total_reference": "combined_catchment_and_direction_capacity",
+        "workplace_departure_floor_per_half_hour": WORKPLACE_DEPARTURE_FLOOR,
         "selected": selected, "time_checks": time_checks, "trials": trials,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

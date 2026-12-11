@@ -128,13 +128,19 @@ def build_zone_periods(context, *, internal_scale=1.0, external_in_scale=1.0,
     weights = context["weights"]
     res_total = math.fsum(res for res, _ in weights.values())
     work_total = math.fsum(work for _, work in weights.values())
+    workplace_departure_floor = context.get("workplace_departure_floor", 0.0)
+    workplace_only = {zone for zone, (res, work) in weights.items() if res == 0 and work > 0}
     for period, demand in periods.items():
         internal = internal_trips * profile[period] / profile_total
         departures, arrivals = demand["departures"], demand["arrivals"]
         total_departures = internal + math.fsum(arrivals.values())
         total_arrivals = internal + math.fsum(departures.values())
+        secondary_departures = min(workplace_departure_floor,
+                                   total_departures / len(workplace_only)) if workplace_only else 0.0
+        residential_departures = total_departures - secondary_departures * len(workplace_only)
         for zone, (res, work) in weights.items():
-            departures[zone] = total_departures * res / res_total
+            departures[zone] = (secondary_departures if zone in workplace_only
+                                else residential_departures * res / res_total)
             arrivals[zone] = total_arrivals * work / work_total
         if any(not math.isfinite(x) or x < 0 for x in (*departures.values(), *arrivals.values())):
             raise ValueError(f"Некорректный спрос за {period}")
