@@ -8,20 +8,22 @@
     "P02B"
   ],
   "od_gamma": 4.0,
+  "unmeasured_gate_allocation": "proportional_to_direction_capacity",
+  "unmeasured_gate_total_reference": "combined_catchment_and_direction_capacity",
   "selected": {
-    "unmeasured_gate_scale": 0.6,
-    "internal_trips": 5000,
+    "unmeasured_gate_scale": 0.45,
+    "internal_trips": 3500,
     "measurements": {
       "07:00-08:00": {
         "P08A": {
           "observed_vph": 2221.0,
-          "predicted_vph": 2499.4263215567894,
-          "geh": 5.731056313604244
+          "predicted_vph": 2341.9630111067504,
+          "geh": 2.5324688538744073
         },
         "P14B": {
           "observed_vph": 718.0,
-          "predicted_vph": 776.0515439162333,
-          "geh": 2.123958281125829
+          "predicted_vph": 762.78943225925,
+          "geh": 1.6460533315717403
         },
         "P02A": {
           "observed_vph": 3188.0,
@@ -30,66 +32,66 @@
         },
         "P02B": {
           "observed_vph": 1334.0,
-          "predicted_vph": 1333.9999998713176,
-          "geh": 3.523230841059364e-09
+          "predicted_vph": 1333.9999998942715,
+          "geh": 2.8947714870275266e-09
         }
       },
       "08:00-09:00": {
         "P08A": {
           "observed_vph": 2291.0,
-          "predicted_vph": 2691.213983167012,
-          "geh": 8.018554182959198
+          "predicted_vph": 2536.2665420227877,
+          "geh": 4.99232288531032
         },
         "P14B": {
           "observed_vph": 1100.0,
-          "predicted_vph": 1126.6547738107597,
-          "geh": 0.7988469019422958
+          "predicted_vph": 1099.477389105406,
+          "geh": 0.015759183263373066
         },
         "P02A": {
           "observed_vph": 3474.0,
-          "predicted_vph": 3474.0,
-          "geh": 0.0
+          "predicted_vph": 3474.0000000000005,
+          "geh": 7.715343577718273e-15
         },
         "P02B": {
           "observed_vph": 1878.0,
-          "predicted_vph": 1877.9999998514484,
-          "geh": 3.42791182473514e-09
+          "predicted_vph": 1877.9999998597339,
+          "geh": 3.23671936679126e-09
         }
       }
     },
-    "mean_geh": 4.1681039199078915
+    "mean_geh": 2.29665106350496
   },
   "time_checks": [
     {
       "fit_hour": "07:00-08:00",
       "check_hour": "08:00-09:00",
-      "internal_trips": 5000,
-      "unmeasured_gate_scale": 0.6,
-      "check_mean_geh": 4.408700542450747
+      "internal_trips": 3500,
+      "unmeasured_gate_scale": 0.45,
+      "check_mean_geh": 2.5040410342868467
     },
     {
       "fit_hour": "08:00-09:00",
       "check_hour": "07:00-08:00",
-      "internal_trips": 5000,
-      "unmeasured_gate_scale": 0.6,
-      "check_mean_geh": 3.927507297365036
+      "internal_trips": 3500,
+      "unmeasured_gate_scale": 0.45,
+      "check_mean_geh": 2.0892610927230737
     }
   ],
   "trials": [
     {
-      "unmeasured_gate_scale": 1.0,
-      "internal_trips": 2000,
+      "unmeasured_gate_scale": 0.45,
+      "internal_trips": 3500,
       "measurements": {
         "07:00-08:00": {
           "P08A": {
             "observed_vph": 2221.0,
-            "predicted_vph": 2477.821950071258,
-            "geh": 5.298496388998539
+            "predicted_vph": 2341.9630111067504,
+            "geh": 2.5324688538744073
           },
           "P14B": {
             "observed_vph": 718.0,
-            "predicted_vph": 937.5683029018498,
-            "geh": 7.631520786824198
+            "predicted_vph": 762.78943225925,
+            "geh": 1.6460533315717403
           },
           "P02A": {
             "observed_vph": 3188.0,
@@ -98,122 +100,71 @@
           },
           "P02B": {
             "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998701378,
-            "geh": 3.555534070198816e-09
+            "predicted_vph": 1333.9999998942715,
+            "geh": 2.8947714870275266e-09
           }
         },
         "08:00-09:00": {
           "P08A": {
             "observed_vph": 2291.0,
-            "predicted_vph": 2771.364988704565,
-            "geh": 9.54793859516469
+            "predicted_vph": 2536.2665420227877,
+            "geh": 4.99232288531032
           },
           "P14B": {
             "observed_vph": 1100.0,
-            "predicted_vph": 1339.2248958620398,
-            "geh": 6.850076948276487
+            "predicted_vph": 1099.477389105406,
+            "geh": 0.015759183263373066
           },
           "P02A": {
             "observed_vph": 3474.0,
-            "predicted_vph": 3473.999999999999,
-            "geh": 1.5430687155436547e-14
+            "predicted_vph": 3474.0000000000005,
+            "geh": 7.715343577718273e-15
           },
           "P02B": {
             "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998225371,
-            "geh": 4.095054925861885e-09
+            "predicted_vph": 1877.9999998597339,
+            "geh": 3.23671936679126e-09
           }
         }
       },
-      "mean_geh": 7.332008179815978
+      "mean_geh": 2.29665106350496
     },
     {
-      "unmeasured_gate_scale": 0.9,
-      "internal_trips": 2000,
+      "unmeasured_gate_scale": 0.6,
+      "internal_trips": 3500,
       "measurements": {
         "07:00-08:00": {
           "P08A": {
             "observed_vph": 2221.0,
-            "predicted_vph": 2419.954317261733,
-            "geh": 4.130139481670234
+            "predicted_vph": 2349.506041345778,
+            "geh": 2.68816795353055
           },
           "P14B": {
             "observed_vph": 718.0,
-            "predicted_vph": 925.1039260338732,
-            "geh": 7.225548374913319
+            "predicted_vph": 772.6301437089444,
+            "geh": 2.0010705070387065
           },
           "P02A": {
             "observed_vph": 3188.0,
-            "predicted_vph": 3188.000000000001,
-            "geh": 1.610797760294678e-14
+            "predicted_vph": 3188.0,
+            "geh": 0.0
           },
           "P02B": {
             "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998861335,
-            "geh": 3.1175822162858973e-09
+            "predicted_vph": 1333.9999998747592,
+            "geh": 3.429004270187458e-09
           }
         },
         "08:00-09:00": {
           "P08A": {
             "observed_vph": 2291.0,
-            "predicted_vph": 2630.1278417984363,
-            "geh": 6.836693657382898
+            "predicted_vph": 2545.0760962469594,
+            "geh": 5.1669260150738365
           },
           "P14B": {
             "observed_vph": 1100.0,
-            "predicted_vph": 1323.056697577345,
-            "geh": 6.4083832658738515
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.999999999999,
-            "geh": 1.5430687155436547e-14
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998182516,
-            "geh": 4.193946129137407e-09
-          }
-        }
-      },
-      "mean_geh": 6.150191194960076
-    },
-    {
-      "unmeasured_gate_scale": 0.75,
-      "internal_trips": 2000,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2396.8432979421723,
-            "geh": 3.6594955421131723
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 907.0407508607252,
-            "geh": 6.631905105606698
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0000000000005,
-            "geh": 8.05398880147339e-15
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.999999887247,
-            "geh": 3.087096783043471e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2600.169078519269,
-            "geh": 6.2517947503086075
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1299.3484943619396,
-            "geh": 5.755476589945284
+            "predicted_vph": 1113.012286460569,
+            "geh": 0.39118005266711653
           },
           "P02A": {
             "observed_vph": 3474.0,
@@ -222,165 +173,12 @@
           },
           "P02B": {
             "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998176638,
-            "geh": 4.207509040876976e-09
+            "predicted_vph": 1877.9999998442122,
+            "geh": 3.594890418974343e-09
           }
         }
       },
-      "mean_geh": 5.5746679969934405
-    },
-    {
-      "unmeasured_gate_scale": 0.6,
-      "internal_trips": 2000,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2377.648229450123,
-            "geh": 3.266821412192363
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 889.0303237590323,
-            "geh": 6.033593953048452
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0000000000005,
-            "geh": 8.05398880147339e-15
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.999999874979,
-            "geh": 3.422984377611277e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2578.8956849912693,
-            "geh": 5.834321056789213
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1274.5045104723781,
-            "geh": 5.064483437370705
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.999999999999,
-            "geh": 1.5430687155436547e-14
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998190324,
-            "geh": 4.175928705959972e-09
-          }
-        }
-      },
-      "mean_geh": 5.049804964850184
-    },
-    {
-      "unmeasured_gate_scale": 1.0,
-      "internal_trips": 3500,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2533.0530112562533,
-            "geh": 6.400462620224021
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 882.4959869950856,
-            "geh": 5.814910176501723
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998857174,
-            "geh": 3.128974567283172e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2806.339130682688,
-            "geh": 10.207898758195997
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1262.4758764838311,
-            "geh": 4.727376533117228
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3474.000000000001,
-            "geh": 1.5430687155436547e-14
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998345374,
-            "geh": 3.818140668303301e-09
-          }
-        }
-      },
-      "mean_geh": 6.787662022009743
-    },
-    {
-      "unmeasured_gate_scale": 0.9,
-      "internal_trips": 3500,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2463.349648905384,
-            "geh": 5.007635858252651
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 867.9252956912635,
-            "geh": 5.324128744860588
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998747048,
-            "geh": 3.430492123678365e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2667.5261260135967,
-            "geh": 7.561950164107457
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1245.5956688974813,
-            "geh": 4.2514480664065895
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.9999999999995,
-            "geh": 7.715343577718273e-15
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998229912,
-            "geh": 4.0845771174503245e-09
-          }
-        }
-      },
-      "mean_geh": 5.536290708406821
+      "mean_geh": 2.5618361320775525
     },
     {
       "unmeasured_gate_scale": 0.75,
@@ -389,64 +187,13 @@
         "07:00-08:00": {
           "P08A": {
             "observed_vph": 2221.0,
-            "predicted_vph": 2438.863731648443,
-            "geh": 4.513498760623146
+            "predicted_vph": 2358.9255487964583,
+            "geh": 2.8822424445391936
           },
           "P14B": {
             "observed_vph": 718.0,
-            "predicted_vph": 846.8818192377774,
-            "geh": 4.6075057207085965
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3187.9999999999995,
-            "geh": 8.05398880147339e-15
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.999999877593,
-            "geh": 3.3514180021658415e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2635.5575401911583,
-            "geh": 6.942325565656632
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1219.7405664711296,
-            "geh": 3.515900674335049
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.9999999999995,
-            "geh": 7.715343577718273e-15
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.999999847113,
-            "geh": 3.527952071596339e-09
-          }
-        }
-      },
-      "mean_geh": 4.894807680330856
-    },
-    {
-      "unmeasured_gate_scale": 0.6,
-      "internal_trips": 3500,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2418.9488516868064,
-            "geh": 4.109711995152552
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 826.4692165545787,
-            "geh": 3.9032994724439645
+            "predicted_vph": 781.4764021366353,
+            "geh": 2.3182351309355123
           },
           "P02A": {
             "observed_vph": 3188.0,
@@ -455,20 +202,20 @@
           },
           "P02B": {
             "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998934145,
-            "geh": 2.9182347498191126e-09
+            "predicted_vph": 1333.9999998809958,
+            "geh": 3.258249737124507e-09
           }
         },
         "08:00-09:00": {
           "P08A": {
             "observed_vph": 2291.0,
-            "predicted_vph": 2614.1028904782684,
-            "geh": 6.52426781684082
+            "predicted_vph": 2556.199636278365,
+            "geh": 5.386944094522924
           },
           "P14B": {
             "observed_vph": 1100.0,
-            "predicted_vph": 1191.982828816494,
-            "geh": 2.7171654245751857
+            "predicted_vph": 1124.8526867771534,
+            "geh": 0.7451397194309781
           },
           "P02A": {
             "observed_vph": 3474.0,
@@ -477,27 +224,27 @@
           },
           "P02B": {
             "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998410535,
-            "geh": 3.6677786084849237e-09
+            "predicted_vph": 1877.9999998349099,
+            "geh": 3.80954645188964e-09
           }
         }
       },
-      "mean_geh": 4.31361117725313
+      "mean_geh": 2.833140347357152
     },
     {
-      "unmeasured_gate_scale": 1.0,
+      "unmeasured_gate_scale": 0.45,
       "internal_trips": 5000,
       "measurements": {
         "07:00-08:00": {
           "P08A": {
             "observed_vph": 2221.0,
-            "predicted_vph": 2626.803457979349,
-            "geh": 8.24248640004383
+            "predicted_vph": 2435.2561662131966,
+            "geh": 4.440479759707264
           },
           "P14B": {
             "observed_vph": 718.0,
-            "predicted_vph": 838.4715780253955,
-            "geh": 4.3184609776759695
+            "predicted_vph": 709.52865364699,
+            "geh": 0.3170845044223229
           },
           "P02A": {
             "observed_vph": 3188.0,
@@ -506,71 +253,20 @@
           },
           "P02B": {
             "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998995795,
-            "geh": 2.749441195207696e-09
+            "predicted_vph": 1333.9999998854773,
+            "geh": 3.135548514088158e-09
           }
         },
         "08:00-09:00": {
           "P08A": {
             "observed_vph": 2291.0,
-            "predicted_vph": 2900.255331311818,
-            "geh": 11.958539460749838
+            "predicted_vph": 2627.474789157438,
+            "geh": 6.785038287048586
           },
           "P14B": {
             "observed_vph": 1100.0,
-            "predicted_vph": 1198.2633172624096,
-            "geh": 2.8987217323595935
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.999999999999,
-            "geh": 1.5430687155436547e-14
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.999999838824,
-            "geh": 3.7192284779307387e-09
-          }
-        }
-      },
-      "mean_geh": 6.854552142707308
-    },
-    {
-      "unmeasured_gate_scale": 0.9,
-      "internal_trips": 5000,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2546.9152103462256,
-            "geh": 6.675062944260509
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 822.4501231908172,
-            "geh": 3.763571175872625
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0000000000005,
-            "geh": 8.05398880147339e-15
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998857566,
-            "geh": 3.1279038107959965e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2753.6759101191683,
-            "geh": 9.212452262368368
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1183.7436752612198,
-            "geh": 2.47823984865268
+            "predicted_vph": 1033.8400550449358,
+            "geh": 2.0254857935951844
           },
           "P02A": {
             "observed_vph": 3474.0,
@@ -579,12 +275,63 @@
           },
           "P02B": {
             "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998390429,
-            "geh": 3.7141758342150203e-09
+            "predicted_vph": 1877.9999998375156,
+            "geh": 3.749418417640239e-09
           }
         }
       },
-      "mean_geh": 5.532331557788545
+      "mean_geh": 3.3920220861933394
+    },
+    {
+      "unmeasured_gate_scale": 0.6,
+      "internal_trips": 5000,
+      "measurements": {
+        "07:00-08:00": {
+          "P08A": {
+            "observed_vph": 2221.0,
+            "predicted_vph": 2446.2232538077997,
+            "geh": 4.662286294413199
+          },
+          "P14B": {
+            "observed_vph": 718.0,
+            "predicted_vph": 721.3327147547305,
+            "geh": 0.12423173305054767
+          },
+          "P02A": {
+            "observed_vph": 3188.0,
+            "predicted_vph": 3188.0,
+            "geh": 0.0
+          },
+          "P02B": {
+            "observed_vph": 1334.0,
+            "predicted_vph": 1333.999999878879,
+            "geh": 3.316207544657222e-09
+          }
+        },
+        "08:00-09:00": {
+          "P08A": {
+            "observed_vph": 2291.0,
+            "predicted_vph": 2641.5047443307312,
+            "geh": 7.057894183233308
+          },
+          "P14B": {
+            "observed_vph": 1100.0,
+            "predicted_vph": 1049.4954535306406,
+            "geh": 1.5405550001406496
+          },
+          "P02A": {
+            "observed_vph": 3474.0,
+            "predicted_vph": 3474.0,
+            "geh": 0.0
+          },
+          "P02B": {
+            "observed_vph": 1878.0,
+            "predicted_vph": 1877.999999821115,
+            "geh": 4.12787349952955e-09
+          }
+        }
+      },
+      "mean_geh": 3.346241802709426
     },
     {
       "unmeasured_gate_scale": 0.75,
@@ -593,13 +340,13 @@
         "07:00-08:00": {
           "P08A": {
             "observed_vph": 2221.0,
-            "predicted_vph": 2520.404881939482,
-            "geh": 6.149224573079893
+            "predicted_vph": 2458.951176537006,
+            "geh": 4.919060829942777
           },
           "P14B": {
             "observed_vph": 718.0,
-            "predicted_vph": 799.0111913979495,
-            "geh": 2.94147813641488
+            "predicted_vph": 732.2763520832723,
+            "geh": 0.5301598870527078
           },
           "P02A": {
             "observed_vph": 3188.0,
@@ -608,71 +355,20 @@
           },
           "P02B": {
             "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998849394,
-            "geh": 3.15027764111524e-09
+            "predicted_vph": 1333.999999874266,
+            "geh": 3.4425070075170727e-09
           }
         },
         "08:00-09:00": {
           "P08A": {
             "observed_vph": 2291.0,
-            "predicted_vph": 2714.5415144647777,
-            "geh": 8.466140064720099
+            "predicted_vph": 2657.9087733269675,
+            "geh": 7.3759568979245556
           },
           "P14B": {
             "observed_vph": 1100.0,
-            "predicted_vph": 1157.5680941068845,
-            "geh": 1.713469664898241
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.999999999999,
-            "geh": 1.5430687155436547e-14
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998370959,
-            "geh": 3.759103963122295e-09
-          }
-        }
-      },
-      "mean_geh": 4.817578109778278
-    },
-    {
-      "unmeasured_gate_scale": 0.6,
-      "internal_trips": 5000,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2499.4263215567894,
-            "geh": 5.731056313604244
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 776.0515439162333,
-            "geh": 2.123958281125829
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998713176,
-            "geh": 3.523230841059364e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2691.213983167012,
-            "geh": 8.018554182959198
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1126.6547738107597,
-            "geh": 0.7988469019422958
+            "predicted_vph": 1063.7510584662837,
+            "geh": 1.102063657235221
           },
           "P02A": {
             "observed_vph": 3474.0,
@@ -681,27 +377,27 @@
           },
           "P02B": {
             "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998514484,
-            "geh": 3.42791182473514e-09
+            "predicted_vph": 1877.999999838725,
+            "geh": 3.721510824780518e-09
           }
         }
       },
-      "mean_geh": 4.1681039199078915
+      "mean_geh": 3.481810318038815
     },
     {
-      "unmeasured_gate_scale": 1.0,
+      "unmeasured_gate_scale": 0.45,
       "internal_trips": 6000,
       "measurements": {
         "07:00-08:00": {
           "P08A": {
             "observed_vph": 2221.0,
-            "predicted_vph": 2710.2010406360414,
-            "geh": 9.852036580288615
+            "predicted_vph": 2512.5825126064656,
+            "geh": 5.993513610916941
           },
           "P14B": {
             "observed_vph": 718.0,
-            "predicted_vph": 810.9891712818581,
-            "geh": 3.3631417340167755
+            "predicted_vph": 676.2129954185052,
+            "geh": 1.5826747559826084
           },
           "P02A": {
             "observed_vph": 3188.0,
@@ -710,49 +406,100 @@
           },
           "P02B": {
             "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998842457,
-            "geh": 3.1692711181057884e-09
+            "predicted_vph": 1333.99999988347,
+            "geh": 3.1905057133253158e-09
           }
         },
         "08:00-09:00": {
           "P08A": {
             "observed_vph": 2291.0,
-            "predicted_vph": 2992.393849414554,
-            "geh": 13.646474181929552
+            "predicted_vph": 2707.187246260815,
+            "geh": 8.325254225600906
           },
           "P14B": {
             "observed_vph": 1100.0,
-            "predicted_vph": 1156.1915624869584,
-            "geh": 1.6730083976248944
+            "predicted_vph": 992.5379879197696,
+            "geh": 3.322257498020018
           },
           "P02A": {
             "observed_vph": 3474.0,
-            "predicted_vph": 3474.000000000001,
-            "geh": 1.5430687155436547e-14
+            "predicted_vph": 3474.0,
+            "geh": 0.0
           },
           "P02B": {
             "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998422345,
-            "geh": 3.640526862421142e-09
+            "predicted_vph": 1877.9999998565622,
+            "geh": 3.309906622440474e-09
           }
         }
       },
-      "mean_geh": 7.133665223464959
+      "mean_geh": 4.8059250226301184
     },
     {
-      "unmeasured_gate_scale": 0.9,
+      "unmeasured_gate_scale": 0.6,
       "internal_trips": 6000,
       "measurements": {
         "07:00-08:00": {
           "P08A": {
             "observed_vph": 2221.0,
-            "predicted_vph": 2620.352062770457,
-            "geh": 8.11685143521969
+            "predicted_vph": 2524.684952965968,
+            "geh": 6.234316118211144
           },
           "P14B": {
             "observed_vph": 718.0,
-            "predicted_vph": 794.2657888412546,
-            "geh": 2.7735161607011554
+            "predicted_vph": 689.1690079894875,
+            "geh": 1.086929692415874
+          },
+          "P02A": {
+            "observed_vph": 3188.0,
+            "predicted_vph": 3188.0,
+            "geh": 0.0
+          },
+          "P02B": {
+            "observed_vph": 1334.0,
+            "predicted_vph": 1333.9999998789667,
+            "geh": 3.3138045678894844e-09
+          }
+        },
+        "08:00-09:00": {
+          "P08A": {
+            "observed_vph": 2291.0,
+            "predicted_vph": 2723.788006763558,
+            "geh": 8.642988314821611
+          },
+          "P14B": {
+            "observed_vph": 1100.0,
+            "predicted_vph": 1009.4774796756058,
+            "geh": 2.7873030385507147
+          },
+          "P02A": {
+            "observed_vph": 3474.0,
+            "predicted_vph": 3474.0,
+            "geh": 0.0
+          },
+          "P02B": {
+            "observed_vph": 1878.0,
+            "predicted_vph": 1877.9999998399971,
+            "geh": 3.6921551221954295e-09
+          }
+        }
+      },
+      "mean_geh": 4.687884290999836
+    },
+    {
+      "unmeasured_gate_scale": 0.75,
+      "internal_trips": 6000,
+      "measurements": {
+        "07:00-08:00": {
+          "P08A": {
+            "observed_vph": 2221.0,
+            "predicted_vph": 2538.39082096139,
+            "geh": 6.506293884698296
+          },
+          "P14B": {
+            "observed_vph": 718.0,
+            "predicted_vph": 701.357355858451,
+            "geh": 0.6247286864700511
           },
           "P02A": {
             "observed_vph": 3188.0,
@@ -761,20 +508,20 @@
           },
           "P02B": {
             "observed_vph": 1334.0,
-            "predicted_vph": 1333.999999883034,
-            "geh": 3.202445893223018e-09
+            "predicted_vph": 1333.9999998937737,
+            "geh": 2.9083987309253185e-09
           }
         },
         "08:00-09:00": {
           "P08A": {
             "observed_vph": 2291.0,
-            "predicted_vph": 2833.1670962027156,
-            "geh": 10.711160157513232
+            "predicted_vph": 2742.541439243108,
+            "geh": 9.000689637433936
           },
           "P14B": {
             "observed_vph": 1100.0,
-            "predicted_vph": 1145.4672827189684,
-            "geh": 1.356939960158095
+            "predicted_vph": 1025.1847595879826,
+            "geh": 2.2951270275975606
           },
           "P02A": {
             "observed_vph": 3474.0,
@@ -783,318 +530,12 @@
           },
           "P02B": {
             "observed_vph": 1878.0,
-            "predicted_vph": 1877.999999822427,
-            "geh": 4.097594364655674e-09
+            "predicted_vph": 1877.999999826558,
+            "geh": 4.002270967950043e-09
           }
         }
       },
-      "mean_geh": 5.739616928398043
-    },
-    {
-      "unmeasured_gate_scale": 0.75,
-      "internal_trips": 6000,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2590.1025689770086,
-            "geh": 7.525576205230307
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 769.5818395831882,
-            "geh": 1.8913477642284
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3187.9999999999995,
-            "geh": 8.05398880147339e-15
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998927537,
-            "geh": 2.9363255541896e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2787.1281216999264,
-            "geh": 9.845936157247753
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1110.6307608568536,
-            "geh": 0.31975786978333304
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.9999999999995,
-            "geh": 7.715343577718273e-15
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998432086,
-            "geh": 3.6180496810316143e-09
-          }
-        }
-      },
-      "mean_geh": 4.895654499122448
-    },
-    {
-      "unmeasured_gate_scale": 0.6,
-      "internal_trips": 6000,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2569.2077422017483,
-            "geh": 7.115021992716233
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 745.1564363895475,
-            "geh": 1.0040200733226872
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3187.999999999999,
-            "geh": 1.610797760294678e-14
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998855315,
-            "geh": 3.1340668859256707e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2762.5196252174082,
-            "geh": 9.380322995665148
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1087.4620775409387,
-            "geh": 0.37911442656411676
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3474.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.999999823602,
-            "geh": 4.0704842814996746e-09
-          }
-        }
-      },
-      "mean_geh": 4.469619872067046
-    },
-    {
-      "unmeasured_gate_scale": 1.0,
-      "internal_trips": 7500,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2852.6423068602917,
-            "geh": 12.540830146061898
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 765.7878979444017,
-            "geh": 1.7544743086964458
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0000000000005,
-            "geh": 8.05398880147339e-15
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999999022389,
-            "geh": 2.6766297540801656e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 3140.546191943691,
-            "geh": 16.301976273175846
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1090.595848953581,
-            "geh": 0.28415379698682147
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.999999999999,
-            "geh": 1.5430687155436547e-14
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998601702,
-            "geh": 3.226650806780451e-09
-          }
-        }
-      },
-      "mean_geh": 7.720358631230253
-    },
-    {
-      "unmeasured_gate_scale": 0.9,
-      "internal_trips": 7500,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2739.108616643757,
-            "geh": 10.40375747117431
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 754.3920270022786,
-            "geh": 1.3412493217394974
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998995117,
-            "geh": 2.751296343075002e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2992.8035454133974,
-            "geh": 13.653915938062243
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1071.3781862459202,
-            "geh": 0.8686491798179308
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3473.999999999999,
-            "geh": 1.5430687155436547e-14
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998562582,
-            "geh": 3.316921559769533e-09
-          }
-        }
-      },
-      "mean_geh": 6.566892977698496
-    },
-    {
-      "unmeasured_gate_scale": 0.75,
-      "internal_trips": 7500,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2709.5492842264507,
-            "geh": 9.839561103994704
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 728.3518752463153,
-            "geh": 0.38494354889271176
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998869966,
-            "geh": 3.0939508696270743e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2917.458681989324,
-            "geh": 12.275885205863013
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1052.839874531267,
-            "geh": 1.4374213307106816
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3474.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998373996,
-            "geh": 3.752094272567567e-09
-          }
-        }
-      },
-      "mean_geh": 5.984452797365278
-    },
-    {
-      "unmeasured_gate_scale": 0.6,
-      "internal_trips": 7500,
-      "measurements": {
-        "07:00-08:00": {
-          "P08A": {
-            "observed_vph": 2221.0,
-            "predicted_vph": 2688.79556017942,
-            "geh": 9.44146503301286
-          },
-          "P14B": {
-            "observed_vph": 718.0,
-            "predicted_vph": 702.3343787428763,
-            "geh": 0.5878510805068267
-          },
-          "P02A": {
-            "observed_vph": 3188.0,
-            "predicted_vph": 3188.000000000001,
-            "geh": 1.610797760294678e-14
-          },
-          "P02B": {
-            "observed_vph": 1334.0,
-            "predicted_vph": 1333.9999998866117,
-            "geh": 3.104490350631654e-09
-          }
-        },
-        "08:00-09:00": {
-          "P08A": {
-            "observed_vph": 2291.0,
-            "predicted_vph": 2890.750743062098,
-            "geh": 11.78277360953321
-          },
-          "P14B": {
-            "observed_vph": 1100.0,
-            "predicted_vph": 1032.455653265608,
-            "geh": 2.0685403618489104
-          },
-          "P02A": {
-            "observed_vph": 3474.0,
-            "predicted_vph": 3474.0,
-            "geh": 0.0
-          },
-          "P02B": {
-            "observed_vph": 1878.0,
-            "predicted_vph": 1877.9999998596804,
-            "geh": 3.2379523587675705e-09
-          }
-        }
-      },
-      "mean_geh": 5.9701575212254525
+      "mean_geh": 4.606709809049961
     }
   ]
 }
