@@ -22,7 +22,7 @@ def export_loads(output, network, geometries):
 
     rows = []
     for period, flows in periods.items():
-        loaded_times = network.costs([flows[edge["id"]] for edge in network.edges])
+        loaded_times = network.costs([flows[edge["id"]] for edge in network.edges], period=period)
         for edge, loaded in zip(network.edges, loaded_times):
             flow = 2 * flows[edge["id"]]
             ratio = flow / edge["capacity_vph"]

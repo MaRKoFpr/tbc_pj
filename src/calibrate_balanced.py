@@ -10,6 +10,13 @@ from .calibrate import DIAGNOSTIC_POINTS, FIT_POINTS, Parameters, evaluate, geh
 from .model import OUTPUT_DIR, Network, run
 from .transport_demand.build_periods import HOURS, build_zone_periods
 from .transport_demand.od_report import save_od_reports
+from .transport_demand.queue_calibration import (
+    NOMINAL_SPEED_KPH,
+    calibrate_queue,
+    load_queue_observation,
+    make_delays,
+    map_slowdown,
+)
 from .visualization.network_loads import export_loads
 
 
@@ -131,11 +138,22 @@ def main():
     zone_periods = build_zone_periods(
         context, external_in_scale=scale, external_out_scale=scale, internal_trips=selected["internal_trips"],
     )
-    calibrated = {**model, "od_gamma": OD_GAMMA,
+    footprints = map_slowdown(model["edges"], load_queue_observation())
+    delays = make_delays(footprints, NOMINAL_SPEED_KPH)
+    final_network = Network(model["edges"], model["zones"], gamma=OD_GAMMA,
+                            only_turns=model["only_turns"], period_delays=delays)
+    final_result = evaluate(final_network, times, points, Parameters(1, scale, scale), context,
+                            model["access_weights"], internal_trips=selected["internal_trips"])
+    if "error" in final_result:
+        raise RuntimeError(f"Назначение с наблюдаемым замедлением: {final_result['error']}")
+    final = {**selected, "measurements": measurements(final_result, context["calibration"])}
+    final["mean_geh"] = mean_geh(final, HOURS)
+    calibrated = {**model, "od_gamma": OD_GAMMA, "period_delays": delays,
                   "periods": expand_periods(zone_periods, model["access_weights"])}
     output = OUTPUT_DIR / "calibrated"
     output.mkdir(parents=True, exist_ok=True)
     run(calibrated, output / "flows.csv")
+    queue = calibrate_queue(output / "edge_flows.csv")
     write_input(calibrated)
     matrices = {period: network.od_matrix(times, demand) for period, demand in calibrated["periods"].items()}
     summary, intrazonal = save_od_reports(output, network, matrices, zone_periods, config["gateways"])
@@ -146,7 +164,7 @@ def main():
          "outbound_trips": demand["arrivals"][gate]}
         for period, demand in zone_periods.items() for gate in config["gateways"]
     ])
-    export_loads(output, network, geometries)
+    export_loads(output, final_network, geometries)
     (output / "calibration.json").write_text(json.dumps({
         "fit_points": FIT_POINTS, "diagnostic_points": DIAGNOSTIC_POINTS, "od_gamma": OD_GAMMA,
         "unmeasured_gate_allocation": "proportional_to_direction_capacity",
@@ -154,7 +172,10 @@ def main():
         "workplace_departure_floor_per_half_hour": WORKPLACE_DEPARTURE_FLOOR,
         "coarse_trial_count": len(coarse_trials),
         "refined_trial_count": len(refined_trials),
-        "selected": selected, "time_checks": time_checks, "trials": trials,
+        "queue_calibration": queue,
+        "observed_slowdown": {"scenario_speed_kph": NOMINAL_SPEED_KPH, "footprints": footprints,
+                              "edge_delays_s": delays},
+        "selected": final, "time_checks": time_checks, "trials": trials,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
