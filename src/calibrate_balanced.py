@@ -14,8 +14,8 @@ from .visualization.network_loads import export_loads
 
 
 OD_GAMMA = 4.0
-INTERNAL_TRIP_CANDIDATES = (3500, 5000, 6000)
-UNMEASURED_GATE_SCALES = (0.45, 0.60, 0.75)
+INTERNAL_TRIP_CANDIDATES = tuple(range(0, 6001, 500))
+UNMEASURED_GATE_SCALES = (0.0, 0.10, 0.20, 0.30, 0.40, 0.45, 0.50, 0.60, 0.75)
 WORKPLACE_DEPARTURE_FLOOR = 1.0
 
 
@@ -75,6 +75,17 @@ def mean_geh(trial, hours):
     return math.fsum(scores) / len(scores)
 
 
+def refine_candidates(best):
+    trips = best["internal_trips"]
+    # Use integer thousandths to keep the refined and coarse scales comparable.
+    scale = round(best["unmeasured_gate_scale"] * 1000)
+    max_scale = round(max(UNMEASURED_GATE_SCALES) * 1000)
+    trip_values = range(max(0, trips - 500),
+                        min(max(INTERNAL_TRIP_CANDIDATES), trips + 500) + 1, 100)
+    scale_values = range(max(0, scale - 100), min(max_scale, scale + 100) + 1, 25)
+    return product(trip_values, (value / 1000 for value in scale_values))
+
+
 def main():
     model, context, (config, geometries), _ = city_network(estimate_internal=False)
     context = allocate_unmeasured_gates(context)
@@ -85,28 +96,32 @@ def main():
               for point in FIT_POINTS + DIAGNOSTIC_POINTS}
     network = Network(model["edges"], model["zones"], gamma=OD_GAMMA, only_turns=model["only_turns"])
     times = network.free_times()
-    trials = []
-    for internal_trips, scale in product(INTERNAL_TRIP_CANDIDATES, UNMEASURED_GATE_SCALES):
+
+    def run_trial(internal_trips, scale):
         result = evaluate(network, times, points, Parameters(1, scale, scale), context,
                           model["access_weights"], internal_trips=internal_trips)
         trial = {"unmeasured_gate_scale": scale, "internal_trips": internal_trips}
         label = f"внутренние поездки {internal_trips}, множитель ворот {scale:g}"
         if "error" in result:
-            trials.append({**trial, "error": result["error"]})
             print(f"{label}: {result['error']}", flush=True)
-            continue
+            return {**trial, "error": result["error"]}
         trial["measurements"] = measurements(result, context["calibration"])
         trial["mean_geh"] = mean_geh(trial, HOURS)
-        trials.append(trial)
         print(f"{label}: средний GEH {trial['mean_geh']:.2f}", flush=True)
+        return trial
 
-    successful = [trial for trial in trials if "mean_geh" in trial]
-    if not successful:
+    coarse_pairs = set(product(INTERNAL_TRIP_CANDIDATES, UNMEASURED_GATE_SCALES))
+    coarse_trials = [run_trial(*pair) for pair in sorted(coarse_pairs)]
+    coarse_successful = [trial for trial in coarse_trials if "mean_geh" in trial]
+    if not coarse_successful:
         raise RuntimeError("Ни один сценарий не сошёлся")
-    selected = min(successful, key=lambda trial: trial["mean_geh"])
+    coarse_best = min(coarse_successful, key=lambda trial: trial["mean_geh"])
+    refined_trials = [run_trial(*pair) for pair in refine_candidates(coarse_best) if pair not in coarse_pairs]
+    trials = coarse_trials + refined_trials
+    selected = min((trial for trial in trials if "mean_geh" in trial), key=lambda trial: trial["mean_geh"])
     time_checks = []
     for fit_hour, check_hour in (HOURS, HOURS[::-1]):
-        best = min(successful, key=lambda trial: mean_geh(trial, (fit_hour,)))
+        best = min(coarse_successful, key=lambda trial: mean_geh(trial, (fit_hour,)))
         time_checks.append({"fit_hour": fit_hour, "check_hour": check_hour,
                             "internal_trips": best["internal_trips"],
                             "unmeasured_gate_scale": best["unmeasured_gate_scale"],
@@ -137,6 +152,8 @@ def main():
         "unmeasured_gate_allocation": "proportional_to_direction_capacity",
         "unmeasured_gate_total_reference": "combined_catchment_and_direction_capacity",
         "workplace_departure_floor_per_half_hour": WORKPLACE_DEPARTURE_FLOOR,
+        "coarse_trial_count": len(coarse_trials),
+        "refined_trial_count": len(refined_trials),
         "selected": selected, "time_checks": time_checks, "trials": trials,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
