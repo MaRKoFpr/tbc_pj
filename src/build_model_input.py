@@ -518,6 +518,11 @@ def write_input(data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + chr(10), encoding="utf-8")
 
 
+def source_sha256(path):
+    """Хеш текстового исходника с одинаковыми окончаниями строк на всех ОС."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def main():
     input_dir, processed = ROOT / "data" / "input", ROOT / "data" / "processed"
     data, context, (config, geometries), (point_report, zone_report) = city_network()
@@ -549,8 +554,7 @@ def main():
         "intrazonal_method": "distinct_access_points_or_local_single_access",
         "external_transit": False,
         "temporal_profile": "linear_between_p02_hour_midpoints",
-        "source_sha256": {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-                          for path in sources},
+        "source_sha256": {path.relative_to(ROOT).as_posix(): source_sha256(path) for path in sources},
     })
     with (input_dir / "flows_template.csv").open(encoding="utf-8-sig", newline="") as stream:
         template = csv.DictReader(stream)

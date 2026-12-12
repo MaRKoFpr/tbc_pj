@@ -3,7 +3,6 @@
 import contextlib
 import copy
 import csv
-import hashlib
 import io
 import json
 import math
@@ -16,7 +15,7 @@ import networkx as nx
 
 from src.build_model_input import (
     ROOT, bind_points, expand_periods, load_roads, resolve_point_edges,
-    road_parameters, split_gateways, validate,
+    road_parameters, source_sha256, split_gateways, validate,
 )
 from src.model import Network, run
 from src.transport_demand.build_periods import build_periods
@@ -73,8 +72,18 @@ class ModelInputTests(unittest.TestCase):
 
     def test_source_hashes_are_current(self):
         for relative, expected in self.data["metadata"]["source_sha256"].items():
-            self.assertEqual(hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(), expected,
+            self.assertEqual(source_sha256(ROOT / relative), expected,
                              f"Пересоберите model_input.json после изменения {relative}")
+
+    def test_source_hash_is_stable_across_line_endings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "source.csv"
+            path.write_bytes(b"period,flow\n07:00,42\n")
+            expected = source_sha256(path)
+            path.write_bytes(b"period,flow\r\n07:00,42\r\n")
+            self.assertEqual(source_sha256(path), expected)
+            path.write_bytes(b"period,flow\r\n07:00,43\r\n")
+            self.assertNotEqual(source_sha256(path), expected)
 
     def test_all_bindings_have_correct_geometry_and_direction(self):
         _, _, edges, geometries = load_roads(ROOT / "data/osm/roads_review.graphml", self.config)
