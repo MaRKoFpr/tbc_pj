@@ -32,10 +32,12 @@ class Parameters:
 BASELINE = Parameters(1.0, 1.0, 1.0)
 
 
-def evaluate(network, times, point_indices, params, context, access_weights):
+def evaluate(network, times, point_indices, params, context, access_weights, *, internal_trips=None):
     result = {"parameters": asdict(params), "hours": {}}
     calibration = context["calibration"]
-    periods = expand_periods(build_zone_periods(context, **asdict(params)), access_weights)
+    periods = expand_periods(
+        build_zone_periods(context, **asdict(params), internal_trips=internal_trips), access_weights,
+    )
     gates = [gate for gate, zone in network.zones.items() if zone["external"]]
     for index, hour in enumerate(HOURS):
         forecast = dict.fromkeys(point_indices, 0.0)
@@ -44,7 +46,7 @@ def evaluate(network, times, point_indices, params, context, access_weights):
             demand = periods[period]
             try:
                 matrix = network.od_matrix(times, demand)
-                flows, period_gap, steps = network.equilibrium(matrix)
+                flows, period_gap, steps = network.equilibrium(matrix, period=period)
             except (ValueError, RuntimeError) as error:
                 return {**result, "failed_hour": hour, "failed_period": period, "error": str(error)}
 

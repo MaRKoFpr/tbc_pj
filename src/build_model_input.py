@@ -483,7 +483,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def city_network(*, stats_path=None, calibration_path=None):
+def city_network(*, stats_path=None, calibration_path=None, estimate_internal=True):
     """Собрать дорожный граф и исходные данные спроса."""
     input_dir = ROOT / "data/input"
     config = json.loads((input_dir / "model_config.json").read_text(encoding="utf-8"))
@@ -505,7 +505,8 @@ def city_network(*, stats_path=None, calibration_path=None):
                for direction, point in points.items()}
         for gate, points in config["gateways"].items()
     }
-    context = load_demand_inputs(config["gateways"], capacities, stats_path, calibration_path)
+    context = load_demand_inputs(config["gateways"], capacities, stats_path, calibration_path,
+                                 estimate_internal=estimate_internal)
     data = {"edges": edges, "zones": zones, "access_weights": access_weights,
             "point_edges": config["point_edges"]}
     return data, context, (config, geometries), (point_report, zone_report)
@@ -567,9 +568,11 @@ def main():
     write_csv(processed / "od_summary.csv", summary)
     write_csv(processed / "intrazonal_demand.csv", intrazonal)
     write_csv(processed / "external_demand.csv", context["gateway_report"])
-    parameter_registry().to_csv(processed / "internal_demand_parameters.csv", index=False, lineterminator="\n")
+    zone_stats = pd.read_csv(processed / "zone_stats.csv")
+    parameter_registry(zone_stats).to_csv(
+        processed / "internal_demand_parameters.csv", index=False, lineterminator="\n")
     internal = context["internal"]
-    table = demand_summary(pd.read_csv(processed / "zone_stats.csv")).to_dict("records")
+    table = demand_summary(zone_stats).to_dict("records")
     table.extend([
         {"metric": "internal_auto_demand_0700_0900", "estimate": round(internal["internal"], 1),
          "low": round(max(0, internal["sensitivity_low"]), 1), "high": round(internal["sensitivity_high"], 1),

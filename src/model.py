@@ -66,15 +66,36 @@ def gravity(zones, times, departures, arrivals, gamma=2):
 
 
 class Network:
-    def __init__(self, edges, zones):
+    def __init__(self, edges, zones, *, gamma=2, only_turns=None, period_delays=None):
+        if not math.isfinite(gamma) or gamma <= 0:
+            raise ValueError("Показатель гравитационной модели должен быть положительным")
         self.edges = edges
         self.zones = zones
+        self.gamma = gamma
         self.adjacency = defaultdict(list)
+        only_turns = only_turns or {}
+        by_id = {edge["id"]: i for i, edge in enumerate(edges)}
+        self.period_delays = {}
+        for period, delays in (period_delays or {}).items():
+            if any(not math.isfinite(delay) or delay < 0 for delay in delays.values()):
+                raise ValueError("Поправки времени должны быть конечными и неотрицательными")
+            vector = [0.0] * len(edges)
+            for edge_id, delay in delays.items():
+                vector[by_id[edge_id]] = delay
+            self.period_delays[period] = vector
+        restricted_nodes = {edge_id: f"@after:{edge_id}" for edge_id in only_turns}
         for index, edge in enumerate(edges):
             if any(not math.isfinite(edge[key]) or edge[key] <= 0
                    for key in ("time_s", "capacity_vph")):
                 raise ValueError("Время и пропускная способность должны быть положительными")
-            self.adjacency[edge["u"]].append((edge["v"], index))
+            self.adjacency[edge["u"]].append((restricted_nodes.get(edge["id"], edge["v"]), index))
+        for incoming, outgoing in only_turns.items():
+            index = by_id[outgoing]
+            edge = edges[index]
+            if edges[by_id[incoming]]["v"] != edge["u"]:
+                raise ValueError(f"Рёбра поворота {incoming} → {outgoing} не соединены")
+            self.adjacency[restricted_nodes[incoming]].append(
+                (restricted_nodes.get(outgoing, edge["v"]), index))
 
     def free_times(self):
         costs = [edge["time_s"] for edge in self.edges]
@@ -91,7 +112,7 @@ class Network:
         return result
 
     def od_matrix(self, times, demand):
-        matrix = gravity(self.zones, times, demand["departures"], demand["arrivals"])
+        matrix = gravity(self.zones, times, demand["departures"], demand["arrivals"], self.gamma)
         zone_ids = list(self.zones)
         for i, origin in enumerate(zone_ids):
             for j, destination in enumerate(zone_ids):
@@ -107,10 +128,12 @@ class Network:
                     raise ValueError(f"Не сохранился спрос {key} для {zone}")
         return matrix
 
-    def costs(self, flows):
+    def costs(self, flows, *, period=None):
         # Потоки внутри расчёта измеряются в машинах за получас.
-        return [edge["time_s"] * (1 + 0.15 * (2 * flow / edge["capacity_vph"]) ** 4)
-                for edge, flow in zip(self.edges, flows)]
+        times = [edge["time_s"] * (1 + 0.15 * (2 * flow / edge["capacity_vph"]) ** 4)
+                 for edge, flow in zip(self.edges, flows)]
+        delays = self.period_delays.get(period)
+        return times if delays is None else [time + delay for time, delay in zip(times, delays)]
 
     def assign(self, matrix, costs):
         flows = [0.0] * len(self.edges)
@@ -130,10 +153,10 @@ class Network:
                     flows[edge] += trips
         return flows, shortest_total
 
-    def equilibrium(self, matrix, tolerance=1e-4, max_iterations=3000):
-        flows, _ = self.assign(matrix, self.costs([0] * len(self.edges)))
+    def equilibrium(self, matrix, tolerance=1e-4, max_iterations=3000, *, period=None):
+        flows, _ = self.assign(matrix, self.costs([0] * len(self.edges), period=period))
         for iteration in range(max_iterations + 1):
-            costs = self.costs(flows)
+            costs = self.costs(flows, period=period)
             target, shortest = self.assign(matrix, costs)
             total = sum(flow * cost for flow, cost in zip(flows, costs))
             gap = max(0, 1 - shortest / total) if total else 0
@@ -147,7 +170,7 @@ class Network:
             for _ in range(36):
                 step = (low + high) / 2
                 trial = [x + step * d for x, d in zip(flows, direction)]
-                derivative = sum(d * c for d, c in zip(direction, self.costs(trial)))
+                derivative = sum(d * c for d, c in zip(direction, self.costs(trial, period=period)))
                 if derivative < 0:
                     low = step
                 else:
@@ -157,7 +180,8 @@ class Network:
 
 
 def run(data, output, *, progress=False):
-    network = Network(data["edges"], data["zones"])
+    network = Network(data["edges"], data["zones"], gamma=data.get("od_gamma", 2),
+                      only_turns=data.get("only_turns"), period_delays=data.get("period_delays"))
     times = network.free_times()
     edge_index = {edge["id"]: index for index, edge in enumerate(network.edges)}
     if len(edge_index) != len(network.edges):
@@ -175,7 +199,7 @@ def run(data, output, *, progress=False):
     for period in periods:
         demand = data["periods"][period]
         matrix = network.od_matrix(times, demand)
-        flows, gap, iterations = network.equilibrium(matrix)
+        flows, gap, iterations = network.equilibrium(matrix, period=period)
         message = f"{period}: {iterations} iterations, relative gap={gap:.6g}"
         if progress:
             tqdm.write(message)

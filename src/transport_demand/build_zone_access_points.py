@@ -314,7 +314,7 @@ def build_access_points(roads_path=ROADS_PATH, graph_path=GRAPH_PATH) -> gpd.Geo
                 "coverage_radius_m": round(cluster["coverage_radius_m"], 1),
                 "coverage_p90_m": round(cluster["coverage_p90_m"], 1),
                 "status": "draft",
-                "basis": "Автоматически по площади зданий; POI=250 м² только для распределения внутри зоны; требуется ручная проверка",
+                "basis": "Автоматически по площади зданий и весам POI; требуется ручная проверка",
                 "geometry": cluster["geometry"],
             })
 

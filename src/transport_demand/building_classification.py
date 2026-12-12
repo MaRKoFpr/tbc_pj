@@ -18,7 +18,12 @@ FEATURES_PATH = OSM_DIR / "features.geojson"
 LANDUSE_PATH = OSM_DIR / "landuse.geojson"
 MANUAL_CLASSIFICATION_PATH = PROCESSED_DIR / "building_classification_reviewed.geojson"
 METRIC_CRS = "EPSG:32637"
-POINT_WORK_EQUIVALENT_M2 = 250.0
+POINT_WORK_FALLBACK_M2 = 250.0
+RETAIL_POINT_FALLBACK_M2 = 77_891.1 / 607
+RETAIL_FLOOR_AREA_SOURCE = (
+    "https://xn----ftbcbzjqccclm3bf0j.xn--p1ai/wp-content/uploads/2025/05/OM-PKR-g.o.-Dolgoprudnyj-2024.pdf#page=9"
+)
+MIN_BUILDING_COMPARABLES = 5
 
 RESIDENTIAL_BUILDINGS = {
     "apartments", "residential", "house", "detached", "semidetached_house",
@@ -269,6 +274,16 @@ def build_classification(
     return apply_manual_overrides(classify_buildings(features, landuse), manual_path)
 
 
+def job_poi_category(features: gpd.GeoDataFrame) -> pd.Series:
+    categories = pd.Series(None, index=features.index, dtype=object)
+    for column in ("amenity", "shop", "office"):
+        tags = features[column].map(lambda value: next(iter(tag_values(value)), None))
+        if column == "amenity":
+            tags = tags.where(tags.isin(JOB_AMENITIES))
+        categories = categories.fillna(column + ":" + tags)
+    return categories
+
+
 def standalone_job_pois(
     features: gpd.GeoDataFrame,
     classified_buildings: gpd.GeoDataFrame,
@@ -281,13 +296,23 @@ def standalone_job_pois(
     )
     pois = features[is_job].copy()
     if pois.empty:
+        pois["work_equivalent_m2"] = pd.Series(dtype=float)
         return pois
     pois.geometry = pois.geometry.representative_point()
     pois = pois.drop_duplicates(subset="id")
-    work = classified_buildings[classified_buildings["kind"].eq("work")][["geometry"]]
+    work = classified_buildings[classified_buildings["kind"].eq("work")]
     if len(work):
-        covered = gpd.sjoin(pois[["geometry"]], work, predicate="within", how="left")
+        covered = gpd.sjoin(pois[["geometry"]], work[["geometry"]], predicate="within", how="left")
         uncovered = covered[covered["index_right"].isna()].index.unique()
         pois = pois.loc[uncovered].copy()
-    pois["work_equivalent_m2"] = POINT_WORK_EQUIVALENT_M2
+    comparable = work.loc[work["floor_m2"].gt(0)].copy()
+    comparable["category"] = job_poi_category(comparable)
+    summary = comparable.groupby("category")["floor_m2"].agg(["count", "median"])
+    medians = summary.loc[summary["count"].ge(MIN_BUILDING_COMPARABLES), "median"]
+    categories = job_poi_category(pois)
+    retail = categories.str.startswith("shop:", na=False) | categories.eq("amenity:pharmacy")
+    retail &= ~categories.isin({"shop:supermarket", "shop:mall", "shop:department_store"})
+    fallback = pd.Series(POINT_WORK_FALLBACK_M2, index=pois.index)
+    fallback.loc[retail] = RETAIL_POINT_FALLBACK_M2
+    pois["work_equivalent_m2"] = categories.map(medians).fillna(fallback)
     return pois

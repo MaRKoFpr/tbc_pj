@@ -103,7 +103,12 @@ def internal_estimates(zones, parameters, departures_through_gates):
             "sensitivity_low": bounds[0], "sensitivity_high": bounds[1]}
 
 
-def build_zone_periods(context, *, internal_scale=1.0, external_in_scale=1.0, external_out_scale=1.0):
+def build_zone_periods(context, *, internal_scale=1.0, external_in_scale=1.0,
+                       external_out_scale=1.0, internal_trips=None):
+    if internal_trips is None:
+        internal_trips = context["internal"]["internal"] * internal_scale
+    if not math.isfinite(internal_trips) or internal_trips < 0:
+        raise ValueError("Внутренний спрос должен быть конечным и неотрицательным")
     direction_key = {"in": "departures", "out": "arrivals"}
     scales = {"in": external_in_scale, "out": external_out_scale}
     periods = {period: {"departures": {}, "arrivals": {}} for period in HALF_HOURS}
@@ -123,13 +128,19 @@ def build_zone_periods(context, *, internal_scale=1.0, external_in_scale=1.0, ex
     weights = context["weights"]
     res_total = math.fsum(res for res, _ in weights.values())
     work_total = math.fsum(work for _, work in weights.values())
+    workplace_departure_floor = context.get("workplace_departure_floor", 0.0)
+    workplace_only = {zone for zone, (res, work) in weights.items() if res == 0 and work > 0}
     for period, demand in periods.items():
-        internal = context["internal"]["internal"] * internal_scale * profile[period] / profile_total
+        internal = internal_trips * profile[period] / profile_total
         departures, arrivals = demand["departures"], demand["arrivals"]
         total_departures = internal + math.fsum(arrivals.values())
         total_arrivals = internal + math.fsum(departures.values())
+        secondary_departures = min(workplace_departure_floor,
+                                   total_departures / len(workplace_only)) if workplace_only else 0.0
+        residential_departures = total_departures - secondary_departures * len(workplace_only)
         for zone, (res, work) in weights.items():
-            departures[zone] = total_departures * res / res_total
+            departures[zone] = (secondary_departures if zone in workplace_only
+                                else residential_departures * res / res_total)
             arrivals[zone] = total_arrivals * work / work_total
         if any(not math.isfinite(x) or x < 0 for x in (*departures.values(), *arrivals.values())):
             raise ValueError(f"Некорректный спрос за {period}")
@@ -138,7 +149,7 @@ def build_zone_periods(context, *, internal_scale=1.0, external_in_scale=1.0, ex
     return periods
 
 
-def load_demand_inputs(gateways, capacities, stats_path=None, calibration_path=None):
+def load_demand_inputs(gateways, capacities, stats_path=None, calibration_path=None, *, estimate_internal=True):
     calibration = {row["id"]: [float(row[hour]) for hour in HOURS]
                    for row in read_rows(calibration_path or INPUT_DIR / "calibration.csv")}
     zones = read_rows(stats_path or PROCESSED_DIR / "zone_stats.csv")
@@ -150,9 +161,11 @@ def load_demand_inputs(gateways, capacities, stats_path=None, calibration_path=N
     if not all(map(sum, zip(*weights.values()))):
         raise ValueError("Нужны положительные суммы жилых и рабочих весов")
     report = gateway_demand(calibration, gateways, capacities)
-    exit_total = math.fsum(row["vehicles_per_half_hour"] for row in report if row["direction"] == "out")
-    return {"calibration": calibration, "weights": weights, "gateway_report": report,
-            "internal": internal_estimates(zones, load_parameters(), exit_total)}
+    context = {"calibration": calibration, "weights": weights, "gateway_report": report}
+    if estimate_internal:
+        exit_total = math.fsum(row["vehicles_per_half_hour"] for row in report if row["direction"] == "out")
+        context["internal"] = internal_estimates(zones, load_parameters(), exit_total)
+    return context
 
 
 def build_periods(stats_path=None, calibration_path=None):

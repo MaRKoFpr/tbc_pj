@@ -1,0 +1,1 @@
+period,edge_id,name,length_m,lanes_direction,capacity_vph,flow_vph,time_free_s,time_loaded_s,speed_loaded_kph,v_c,load_level,over_capacity
