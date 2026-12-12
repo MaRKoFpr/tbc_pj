@@ -43576,10 +43576,10 @@
       "osmid": "314575482",
       "time_s": 8.578077584839145,
       "speed_kph": 60.0,
-      "lanes_direction": 4.0,
-      "capacity_vph": 4800.0,
+      "lanes_direction": 2.0,
+      "capacity_vph": 2700.0,
       "speed_source": "maxspeed",
-      "lanes_source": "manual_review"
+      "lanes_source": "lanes:backward"
     },
     {
       "id": "3206181614:60452077:0",

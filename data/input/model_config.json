@@ -98,14 +98,6 @@
       "source": "",
       "status": "assumption"
     },
-    "3206181614:3206181601:0": {
-      "lanes": 4,
-      "was_lanes": 2,
-      "street": "",
-      "reason": "по факту 4 полосы",
-      "source": "Яндекс.Карты",
-      "status": "confirmed"
-    },
     "3055640459:1748352960:0": {
       "lanes": 2,
       "was_lanes": 4,

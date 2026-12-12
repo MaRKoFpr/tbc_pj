@@ -43576,10 +43576,10 @@
       "osmid": "314575482",
       "time_s": 8.578077584839145,
       "speed_kph": 60.0,
-      "lanes_direction": 4.0,
-      "capacity_vph": 4800.0,
+      "lanes_direction": 2.0,
+      "capacity_vph": 2700.0,
       "speed_source": "maxspeed",
-      "lanes_source": "manual_review"
+      "lanes_source": "lanes:backward"
     },
     {
       "id": "3206181614:60452077:0",
@@ -77361,7 +77361,7 @@
       "3": 0.85,
       "4": 0.8
     },
-    "edge_overrides": 5,
+    "edge_overrides": 4,
     "connector_speed_kph": 20,
     "internal_trips_0700_0900": 3697.753144276672,
     "gateway_demand": {
@@ -77388,10 +77388,10 @@
     "temporal_profile": "linear_between_p02_hour_midpoints",
     "source_sha256": {
       "data/osm/roads_review.graphml": "77dbf1444b6dba6260a5e7fc81bee60800ce88f12280213c49e5c28a7c50d976",
-      "data/input/model_config.json": "d3b2be718b2222f84a1e5e5ef2aba1eee664ef4c2eb8d0d6dbef9c11ac64defa",
+      "data/input/model_config.json": "b67a06e6874f7ed58732e6778199adac2fd41cdc9d8a50e3559a1ada345081e2",
       "data/processed/zones_primary.geojson": "9bc3f52c573a76df1b5fcd91dd8ec37eb9563bd24ad5914937083392c8a92046",
       "data/processed/zone_stats.csv": "700e9af0a336bce113ae9f7494be65f0462098371cb721020089a46fb33a98e9",
-      "data/processed/zone_access_points_reviewed.geojson": "b3fd552571d84b66348deaf0937e29daefa8d25c0ed6d7a79298d371f385a74e",
+      "data/processed/zone_access_points_reviewed.geojson": "6dc2fdf291baf3db07cda559fe549206511744cb23dce7faf10c647d455e1014",
       "data/processed/building_classification_reviewed.geojson": "f48f6fe7509af83fa828e3f5583726fcd5daee355c1fd800bc8c56ef3f9b4a8a",
       "data/input/points.csv": "bcc1fb4eece058a1a9f9b011efd1c57fe1e29acb886dc78b7c70dbc27be12cba",
       "data/input/demand_parameters.csv": "1e2d899e8235c09ccc52a5c25a385bb05ce66dff740cf3039b37f3a046bc9163",
@@ -77400,7 +77400,7 @@
       "data/input/flows_template.csv": "b565aac577078073100399c72365e67d01e8b7f3b4181d005605cc60b1f1f7ef",
       "data/osm/boundary.geojson": "81b3389eaa46f070f993ef72dedf093b82fd0611fc8364c1f111ca97174c0cd0",
       "data/osm/roads.graphml": "b3ad6c49eeed79812e5e69ea364bc15da165b076e2d07dc9ecec045d8a75195a",
-      "src/build_model_input.py": "ea44613330b15e8b7a22377296c556eb22a2263574364286bb6e77efe1e0151a",
+      "src/build_model_input.py": "8ed30683c97666e1f0ba83c6478c252b39c17f937a64c6f0ac528755fda13b54",
       "src/model.py": "ea16cdefb1ae2398be25df4a0fa838419778556f1e94b23811fa910792a9862a",
       "src/transport_demand/build_periods.py": "03579cdbbdfda75ac2b890a6ec5dd6f1c6ab03e47a95bfd8f1d7c2ab71dfaba6",
       "src/transport_demand/od_report.py": "fc5827e8bae88edee65ca438e6b8698961df720898a50e01b44e72488dfa7bbc",
