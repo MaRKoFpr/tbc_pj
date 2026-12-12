@@ -60,8 +60,7 @@ OD-матрицы и назначает потоки с поправкой на 
 Готовый вход модели, предыдущие результаты, запуск ноутбуков и скачивание
 OSM для расчёта не требуются. При первом запуске uv может скачивать зависимости.
 
-[Отчёт (PDF)](output/pdf/dolgoprudny-model.pdf) ·
-[Презентация (PowerPoint)](output/presentation/dolgoprudny-defense.pptx)
+[Отчёт (PDF)](output/pdf/dolgoprudny-model.pdf)
 
 ## Вспомогательные команды: базовый сценарий
 
